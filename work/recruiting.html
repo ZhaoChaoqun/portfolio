@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js" data-motion="gsap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recruiting AI · 2026 招聘系统 AI 建设 · Qihuan Liu</title>
+<meta name="description" content="2026 招聘系统 AI 建设：用一条主链路组织人机分工，AI 执行标准动作，人保留关键判断。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=20261209n">
+<link rel="stylesheet" href="../assets/vendor/lenis.css?v=1.3.29">
+<link rel="stylesheet" href="../assets/lumos.css?v=121">
+<link rel="stylesheet" href="../assets/rc.css?v=57">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove('motion')},3000)}</script>
+<script defer src="../assets/site.js?v=20261131"></script>
+<script defer src="../assets/vendor/gsap.min.js?v=3.15.1"></script>
+<script defer src="../assets/vendor/ScrollTrigger.min.js?v=3.15.1"></script>
+<script defer src="../assets/vendor/SplitText.min.js?v=3.15.1"></script>
+<script defer src="../assets/vendor/lenis.min.js?v=1.3.29"></script>
+<script defer src="../assets/motion.js?v=22"></script>
+<script defer src="../assets/thinking-dots.js?v=5"></script>
+</head>
+<body class="case-page lx rc">
+<a class="skip-link" href="#content">跳至项目内容</a>
+<a class="back" href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>BACK</a>
+
+<main class="case-main" id="content">
+
+  <!-- ===== Hero ===== -->
+  <header class="lx-hero">
+    <p class="eyebrow">Kuaishou · HR Recruiting · Enterprise AI</p>
+    <h1>Recruiting AI · <span class="nw">Human-in-the-loop</span> Design</h1>
+    <p class="sub">让 AI 执行​标准​动作，让​人​保留​关键判断</p>
+    <dl class="lx-meta rc-meta">
+      <div><dt>Role</dt><dd>设计负责人</dd></div>
+      <div><dt>Scope</dt><dd><span class="nw">需求与岗位画像</span> · <span class="nw">候选人获取</span> · <span class="nw">简历评估</span> · <span class="nw">建联与约面</span> · <span class="nw">面试与信息沉淀</span></dd></div>
+      <div><dt>Status</dt><dd><span class="dot" aria-hidden="true"></span>2026 <span class="nw">持续建设中</span></dd></div>
+    </dl>
+  </header>
+
+  <figure class="lx-cover rc-hero-cover"><img src="../assets/img/rc-cover-2400.jpg?v=4" srcset="../assets/img/rc-cover-1200.jpg?v=4 1200w, ../assets/img/rc-cover-2400.jpg?v=4 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1340" alt="招聘系统 AI 建设封面" decoding="async" fetchpriority="high"></figure>
+
+  <section class="lx-sec" id="background" aria-labelledby="s1">
+    <div class="lx-sec-title">
+      <span>01</span>
+      <h2 id="s1">当 AI 第一次进入招聘流程<br><span class="nw">招聘人员如何放心地</span><span class="nw">把工作交给它？</span></h2>
+      <p>2026 年，快​手​招聘​系统​开始​全面​建设 AI 能力。我​作为​设计​负责人，负责​招聘​主链路​五段​的​体验​设计。每​一段​都​既有​可​标准化​的​重复​动作，也​有​需要​经验、由​人​负责​的​关键​判断。项目​确立​的​原则​是：AI 执行​标准​动作，人​保留​关键​判断，招聘人员​也​可以​随时​关闭​任一​环节​的 AI 介入。</p>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Challenges</small>真正的问题：AI 和人，各自该做什么</h3>
+      <p>这​是​招聘人员​第一次​在​日常​流程​中​与 AI 协作，期待​与​疑虑​并存。因此​问题​不是“哪里​还​能​加 AI”，而是​如何​让​他们​低​门槛​地​用​起来、核对​得​了 AI 的​结论、知道​何时​接手，以及​改判​原因​如何​为​后续​评估​提供​参考。拆解​下来​是​三个​挑战：</p>
+      <div class="lx-goals">
+        <article class="reveal"><span>01</span><h4>表单​配置​成本高</h4><p>招聘人员​原本​要​逐项​填写​职位​表单，如何​让 AI 通过​对话​或​参考​简历​代为​填写，同时​让​每一项​都​看得清、改得动？</p></article>
+        <article class="reveal"><span>02</span><h4>结果​难以​被信任</h4><p>一个​匹配度​分数​或​一句“匹配”说服​不了​招聘人员，如何​把 AI 的​判断​依据​呈现​得​可​核对，让​人​敢​采纳​又​不必​逐​份复核？</p></article>
+        <article class="reveal"><span>03</span><h4>人​的​角色​难以界定</h4><p>AI 与​人​在​同​一条​流程​里​交替​推进，如何​让​交接点、改判​入口​和​改判​记录​被​清晰​看见，让​人​始终​掌握主动？</p></article>
+      </div>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Goals</small>设计目标</h3>
+      <p>设计​目标​从​招聘人员​的​三个​疑问​出发：用​起来​省​不​省事？AI 的​结果​能​不能​信？哪些​交给 AI，哪些​由​我​来​定？最后​一​问​拆成​两面：何时​由​人​接手，人​的​判断​如何留下。</p>
+      <div class="lx-goals rc-goals4">
+        <article class="reveal"><span>01</span><h4>用​得轻</h4><p>对话​描述​或​上传​参考​简历​即可​生成​人选要求，每一项​都​可​查看、可修改。</p></article>
+        <article class="reveal"><span>02</span><h4>信得过</h4><p>AI 给出​明确​的​推荐​结论​与​匹配度，并​附上​可​核对​的​依据；采纳​与否，始终​由​人判断。</p></article>
+        <article class="reveal"><span>03</span><h4>控​得住</h4><p>每​一段​的 AI 介入​都​可以​关闭；索要​附件简历​等​关键​动作​前，由​人​确认​或改判。</p></article>
+        <article class="reveal"><span>04</span><h4>可校准</h4><p>人​的​改判​与​原因​被​记录下来，并​以此​持续​调​优 AI 的评估。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lx-sec" id="visual" aria-labelledby="s2">
+    <div class="lx-sec-title">
+      <span>02</span>
+      <h2 id="s2">用一条主链路，<span class="nw">组织 AI 与人的分工</span></h2>
+      <p>招聘人员​从​提出​用人​需求​到​完成​面试​的​完整​路径​分为​五段：需求​与​岗位​画像、候选人​获取、简历​评估、建​联​与​约​面、面试​与​信息​沉淀。我​先​用​四个​交互​策略​统一​每一处 AI 交互​的​界面​模式，再​用​一张​分工​图​界定​每​一段​里 AI 做到​哪里、人​从​哪里接手。</p>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Interaction</small>四个交互策略</h3>
+      <p>四个​目标​最终​要​落到​界面​上。我​把​散落​在​五段​链路​里​的 AI 交互，收敛​成​四种​可​复用​的​界面​模式：</p>
+      <div class="lx-goals lx-goals--sm rc-goals4 rc-strat">
+        <article class="reveal"><h4>对话​输入，表单回填</h4><p>对话​描述​或​上传​简历，AI 按​必备、加​分、排除​给出​建议，勾​选​后填入。</p></article>
+        <article class="reveal"><h4>结论​分层，依据​可展开</h4><p>首​屏​给出​结论、匹配度​与​判定理由，必备、加​分、排除​逐项​展开可查。</p></article>
+        <article class="reveal"><h4>关键​动作​前​留​人工入口</h4><p>索要​附件简历​等​付费​动作​由​人​确认；是否​让 AI 自动​执行，由​人​按​职位决定。</p></article>
+        <article class="reveal"><h4>改判​即记录</h4><p>保留 AI 原判、标出​人机​分歧，原因​以​选项​记录，提交​不​打断流程。</p></article>
+      </div>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Framework</small>五段链路上的人机交接点</h3>
+      <p>上层​是​每​段​由 AI 执行​的​标准​动作，下层​是​必须​由​人​做出​的​关键​判断。两层​之间​的​每​一条​连线，都​是​一个​人机​交接点：AI 在​这里​把​结果​交给​人，人​在​这里​确认、调整​或改判。</p>
+      <figure class="lx-fig rc-chain" data-slot="rc-chain">
+        <div class="rc-chain-stage" aria-hidden="false">
+<svg class="rc-chain-svg" viewBox="-16 0 1106 424" role="img" aria-labelledby="rc-chain-t" aria-describedby="rc-chain-d">
+<title id="rc-chain-t">五段链路上的人机交接点</title>
+<desc id="rc-chain-d">招聘主链路 01–05 段：每段上层为 AI 执行的标准动作，下层为人工保留的关键判断；两层之间的连线是人机交接点，人在这里确认、调整或改判；人工改判的原因被记录，经由“校准”回到需求与岗位画像，人与 AI 的分歧有据可查。</desc>
+<text class="rc-row" x="47" y="115" text-anchor="middle">AI 执行</text><text class="rc-row-en" x="47" y="93" text-anchor="middle">EXECUTE</text>
+<text class="rc-row" x="47" y="369" text-anchor="middle">人工判断</text><text class="rc-row-en" x="47" y="347" text-anchor="middle">DECIDE</text>
+<line class="rc-axis" x1="108" y1="230" x2="1078" y2="230"/>
+<g class="rc-col">
+<rect class="rc-hit" x="114.0" y="44" width="188" height="372" fill="transparent"/>
+<rect class="rc-box rc-box-ai" x="122.0" y="58" width="172" height="92" rx="0"/><text class="rc-t" x="208" y="104">JD 与人选要求配置</text>
+<line class="rc-link" x1="208" y1="150" x2="208" y2="212"/>
+<circle class="rc-node" cx="208" cy="230" r="18"/><text class="rc-num" x="208" y="230">01</text>
+<text class="rc-stage" x="208" y="268">需求与岗位画像</text>
+<line class="rc-link" x1="208" y1="284" x2="208" y2="312"/>
+<rect class="rc-box rc-box-hu" x="122.0" y="312" width="172" height="92" rx="0"/><text class="rc-t" x="208" y="347">明确需求</text><text class="rc-t" x="208" y="369">确认标准</text>
+</g><g class="rc-col">
+<rect class="rc-hit" x="310.0" y="44" width="188" height="372" fill="transparent"/>
+<rect class="rc-box rc-box-ai" x="318.0" y="58" width="172" height="92" rx="0"/><text class="rc-t" x="404" y="93">外部智能寻聘</text><text class="rc-t" x="404" y="115">人才库推荐与激活</text>
+<line class="rc-link" x1="404" y1="150" x2="404" y2="212"/>
+<circle class="rc-node" cx="404" cy="230" r="18"/><text class="rc-num" x="404" y="230">02</text>
+<text class="rc-stage" x="404" y="268">候选人获取</text>
+<line class="rc-link" x1="404" y1="284" x2="404" y2="312"/>
+<rect class="rc-box rc-box-hu" x="318.0" y="312" width="172" height="92" rx="0"/><text class="rc-t" x="404" y="347">调整人选要求</text><text class="rc-t" x="404" y="369">确认后索要附件简历</text>
+</g><g class="rc-col">
+<rect class="rc-hit" x="506.0" y="44" width="188" height="372" fill="transparent"/>
+<rect class="rc-box rc-box-ai" x="514.0" y="58" width="172" height="92" rx="0"/><text class="rc-t" x="600" y="93">匹配度评估</text><text class="rc-t" x="600" y="115">分层推荐与要求调整建议</text>
+<line class="rc-link" x1="600" y1="150" x2="600" y2="212"/>
+<circle class="rc-node" cx="600" cy="230" r="18"/><text class="rc-num" x="600" y="230">03</text>
+<text class="rc-stage" x="600" y="268">简历评估</text>
+<line class="rc-link" x1="600" y1="284" x2="600" y2="312"/>
+<rect class="rc-box rc-box-hu" x="514.0" y="312" width="172" height="92" rx="0"/><text class="rc-t" x="600" y="347">校准标准</text><text class="rc-t" x="600" y="369">采纳或改判 AI 结论</text>
+</g><g class="rc-col">
+<rect class="rc-hit" x="702.0" y="44" width="188" height="372" fill="transparent"/>
+<rect class="rc-box rc-box-ai" x="710.0" y="58" width="172" height="92" rx="0"/><text class="rc-t" x="796" y="93">自动沟通</text><text class="rc-t" x="796" y="115">按规则撮合时间</text>
+<line class="rc-link" x1="796" y1="150" x2="796" y2="212"/>
+<circle class="rc-node" cx="796" cy="230" r="18"/><text class="rc-num" x="796" y="230">04</text>
+<text class="rc-stage" x="796" y="268">建联与约面</text>
+<line class="rc-link" x1="796" y1="284" x2="796" y2="312"/>
+<rect class="rc-box rc-box-hu" x="710.0" y="312" width="172" height="92" rx="0"/><text class="rc-t" x="796" y="347">意向沟通</text><text class="rc-t" x="796" y="369">处理约面异常</text>
+</g><g class="rc-col">
+<rect class="rc-hit" x="898.0" y="44" width="188" height="372" fill="transparent"/>
+<rect class="rc-box rc-box-ai" x="906.0" y="58" width="172" height="92" rx="0"/><text class="rc-t" x="992" y="93">简历与面评注意事项</text><text class="rc-t" x="992" y="115">前序面试概要</text>
+<line class="rc-link" x1="992" y1="150" x2="992" y2="212"/>
+<circle class="rc-node" cx="992" cy="230" r="18"/><text class="rc-num" x="992" y="230">05</text>
+<text class="rc-stage" x="992" y="268">面试与信息沉淀</text>
+<line class="rc-link" x1="992" y1="284" x2="992" y2="312"/>
+<rect class="rc-box rc-box-hu" x="906.0" y="312" width="172" height="92" rx="0"/><text class="rc-t" x="992" y="347">主导面试</text><text class="rc-t" x="992" y="369">核实信息 · 形成评价</text>
+</g>
+<path class="rc-loop" d="M600 58 Q 404 -30 216 54.5"/>
+<path class="rc-loop-head" d="M208 58 L214.6 50.7 L217.8 58.0 Z"/>
+<text class="rc-loop-t" x="404" y="13">校准</text>
+</svg>
+        </div>
+        <ol class="rc-chain-list">
+          <li><b>01 需求与岗位画像</b><span>AI：JD 与人选要求配置</span><span>人：明确需求 · 确认标准</span></li>
+          <li><b>02 候选人获取</b><span>AI：外部智能寻聘 · 人才库推荐与激活</span><span>人：调整人选要求 · 确认后索要附件简历</span></li>
+          <li><b>03 简历评估</b><span>AI：匹配度评估 · 分层推荐与要求调整建议</span><span>人：校准标准 · 采纳或改判 AI 结论</span></li>
+          <li><b>04 建联与约面</b><span>AI：自动沟通 · 按规则撮合时间</span><span>人：意向沟通 · 处理约面异常</span></li>
+          <li><b>05 面试与信息沉淀</b><span>AI：简历与面评注意事项 · 前序面试概要</span><span>人：主导面试 · 核实信息 · 形成评价</span></li>
+          <li class="rc-chain-fb"><b>校准</b><span>改判原因被记录，<span class="nw">人与 AI 的分歧</span><span class="nw">有据可查</span></span></li>
+        </ol>
+      </figure>
+    </div>
+
+
+  </section>
+
+  <section class="lx-sec rc-detail" id="design" aria-labelledby="s3">
+    <div class="lx-sec-title">
+      <span>03 · 用得轻</span>
+      <h2 id="s3">人选要求配置：<span class="nw">从逐项填表，到对话生成</span></h2>
+      <p>职位​人选要求​字​段​多、规则​细，过去​需要​招聘人员​逐项​手动​填写，配置​成本​高，后续​修改​同样​繁琐。自然语言​配置​让 AI 介入​这​一​环节：招聘人员​通过​对话​或​参考​简历​描述​目标​人选，AI 生成​结构化​的​人选要求，帮助​其​更​快​地​完成​填写​与修改。</p>
+    </div>
+
+    <div class="lx-block">
+      <figure class="lx-fig rc-plain reveal"><img src="../assets/img/rc/rc-nlconfig-2400.jpg?v=3" srcset="../assets/img/rc/rc-nlconfig-1200.jpg?v=3 1200w, ../assets/img/rc/rc-nlconfig-2400.jpg?v=3 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1575" alt="自然语言配置界面：右侧对话抽屉生成必备、加分、排除建议，左侧职位表单保持可见" loading="lazy" decoding="async" data-slot="rc-config"></figure>
+      <figure class="lx-fig rc-plain rc-fig-follow reveal"><img src="../assets/img/rc/rc-nlinput1-2400.jpg?v=2" srcset="../assets/img/rc/rc-nlinput1-1200.jpg?v=2 1200w, ../assets/img/rc/rc-nlinput1-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1332" alt="自然语言输入界面：右侧对话抽屉与左侧职位表单并置" loading="lazy" decoding="async"></figure>
+      <ol class="rc-steps rc-steps--4">
+        <li class="reveal"><span>Layout</span><h4>对话​与表单​并置，变更​全程可见</h4><p>采用​右侧​抽屉​承载​对话​与​上传，左侧​表单​始终​可见；AI 生成​的​结果​实时​回填​至​原有​表单​结构。用户​无需​跳出​当前任务，操作​沉浸​连贯，每一处​变更​都​在​视线之内。</p></li>
+        <li class="reveal"><span>Guide</span><h4>渐进式​引导，降低​表达门槛</h4><p>首​屏​以​欢迎​语​明确 AI 的​能力​边界；输入框​预置​必备、加​分、排除​三类​提示​模板，以​结构化​填空​替代​自由​描述，帮助​用户​快速、准确​地​表达需求。</p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/rc/rc-nlinput2-2400.jpg?v=2" srcset="../assets/img/rc/rc-nlinput2-1200.jpg?v=2 1200w, ../assets/img/rc/rc-nlinput2-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1332" alt="自然语言输入界面：欢迎引导与预置必备、加分、排除提示模板的输入框" loading="lazy" decoding="async"></figure></li>
+        <li class="reveal"><span>Transparent</span><h4>过程​白​盒​化，AI 行为​可感知</h4><p>上传​阶段​识别​并​标记​文件格式​与​人才库​链接；确认​卡片​逐条​呈现​解析​结果，并​对​过​严​或​过​宽​的​条件​给出​调整​建议，勾​选​确认​后​才​写入；写入​后​以​回执​卡片​反馈​填充​数量​与​具体​枚举​值。输入、处理、输出​均​对​用户可见。</p></li>
+        <li class="reveal"><span>Structure</span><h4>色彩​编码​与卡片​容器，强化​信息层级</h4><p>以​色彩编码​区分​必备、加​分、排除​三类​条件，以​卡片容器​聚合​同类​信息，建立​清晰​的​视觉​层级，降低​核对​时​的​认知负荷。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lx-sec rc-detail" id="evaluate" aria-labelledby="s4">
+    <div class="lx-sec-title">
+      <span>04 · 信得过</span>
+      <h2 id="s4">评估与面试提示：<span class="nw">AI 的结论可核对</span></h2>
+      <p>候选人​获取​是​一条​逐级​收​窄​的​漏斗：<span class="nw">AI 寻聘 → 初筛 → 用人部门评估</span>，之后​进入​面试。AI 在​每个​环节​给出​评估​结论​或​信息​提示，招聘人员​与​面试官​据此​判断。设计​的​重点​在于​结论​的​呈现方式：以​信息分层​与​渐进披露​组织​评估结论​与​依据，让​判断​可理解、可追溯、可核验。</p>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Evaluation</small>评估结果：<span class="nw">结论在前，依据逐层展开</span></h3>
+      <p>评估​结果​贯穿​寻​聘、初筛​与​用人​部门​评估，三个​环节​的​列表​使用​同​一种​结论标签。界面​遵循​渐进披露：列表​只用​标签​表达​结论，悬停​标签​弹​出​评估浮层，浮​层​内​再​按“匹配度​与​结论 → 判定理由 → 逐项依据”的​顺序展开。</p>
+      <figure class="lx-fig rc-plain"><img src="../assets/img/rc/rc-scr-list-2400.jpg?v=3" srcset="../assets/img/rc/rc-scr-list-1200.jpg?v=3 1200w, ../assets/img/rc/rc-scr-list-2400.jpg?v=3 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1575" alt="候选人初筛列表：候选人卡片带匹配、不匹配、信息不足、评估中等结论标签" loading="lazy" decoding="async"></figure>
+      <ol class="rc-steps rc-steps--3 rc-steps--notop rc-steps--stack">
+        <li class="reveal"><span>Tag</span><h4>轻量​标签，辅助​而​不打断</h4><p>AI 评估​是​辅助决策​的​信息​之一，而​非​替代判断。结论​因此​以​轻量​胶囊标签​附​在​候选人​姓名​之后，作为​原有​候选人​信息​的​补充，不​改变​列表布局​与​浏览路径。招聘​人员​按​原有习惯​扫​读​列表，结论​顺带可得；需要​依据​时，再​从​标签​进入浮层。</p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/rc/rc-eval-result-2400.jpg?v=2" srcset="../assets/img/rc/rc-eval-result-1200.jpg?v=2 1200w, ../assets/img/rc/rc-eval-result-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1332" alt="AI 评估结果在寻聘阶段与初筛、用人部门评估阶段的呈现：候选人卡片上的结论标签与悬停弹出的评估浮层" loading="lazy" decoding="async"></figure></li>
+        <li class="reveal"><span>Depth</span><h4>浮​层​分级，按需深入</h4><p>悬停​标签​即​弹​出​评估浮层，不​离开​列表​就​能​完成​快速核对。但​评估依据​条目​繁多，而​浮​层​空间​有限，因此​按需深入：浮​层​顶部​以​大​号​匹配度​与​结论标签​作为​第一​视觉焦点，其​下​依次​是​判定理由​与​逐项依据；判定理由​默认​收起，需要​核对​时​逐条展开。</p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/rc/rc-eval-state-2400.jpg?v=2" srcset="../assets/img/rc/rc-eval-state-1200.jpg?v=2 1200w, ../assets/img/rc/rc-eval-state-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1104" alt="评估浮层的四种状态：匹配、不匹配显示匹配度与逐项依据，评估中、信息不足显示“暂无结果”" loading="lazy" decoding="async"></figure></li>
+        <li class="reveal"><span>State</span><h4>四种​状态，结论​态​与未​完成​态分级</h4><p>四种​状态​覆盖​评估​的​全部​结果，与上方评估状态​图​一一​对应。匹配​与​不匹配​是​结论态，各​用​一种​彩色，完整​展示​分数​与​逐项依据；信息不足​与​评估中​是​未完成态，统一​为​浅灰，浮​层​以“暂无结果”为​标题，不​出​分、不​列​条件，在​视觉​上​降级，避免​被​误读​为结论。</p></li>
+      </ol>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Interview</small>面试提示：<span class="nw">提示有据，结论留给面试官</span></h3>
+      <p>面试​提示​沿用​评估结果​的​同​一套​设计方法：轻量​标签、浮​层​按需深入、色彩编码。不同​的​是，承载​的​信息​从“结论”变为“提示”，场景​从​列表扫读​变为​候选人​信息页​中​的​辅助阅读。AI 基于​简历解析​与​前序面试​记录​生成​提示，明确​标注“仅供参考”，每​一条​均​可​溯源，最终​评价​由​面试官​独立做出。</p>
+      <figure class="lx-fig rc-plain rc-video"><video data-inview muted loop playsinline preload="metadata" width="2824" height="1768" poster="../assets/video/rc-iv-hint-poster.webp?v=1" aria-label="候选人信息页录屏：左侧简历，右侧“AI 识别 · 仅供参考”卡片按简历注意事项、面评注意事项与前序面试概要分组，悬停标签弹出说明、追问建议与来源浮层，下方为面试纪要"><source src="../assets/video/rc-iv-hint.mp4?v=1" type="video/mp4"><source src="../assets/video/rc-iv-hint.webm?v=1" type="video/webm"></video></figure>
+      <ol class="rc-steps rc-steps--2 rc-steps--notop rc-steps--stack">
+        <li class="reveal"><span>Compact</span><h4>紧凑​呈现，不​挤占​原有信息</h4><p>页面​汇集​了​简历、AI 提示、面试纪要​与​面​评​等​多​类​信息。AI 提示​卡片​保持​紧凑，不​挤占​简历​与​面试纪要​的​阅读空间。说明​收​进​悬停浮层，需要​时​查看，每​条​提示​均​可追溯​至​原始材料；右上角​的​点赞​与​点踩​用于​反馈提示质量。</p></li>
+        <li class="reveal"><span>Color</span><h4>色彩：从结论​类型​到信息性质</h4><p>评估结果​中，颜色​区分​的​是​结论类型；这里​区分​的​是​信息性质。注意事项​使用​橙色，表示​需要​追问​的​风险；前序面试​概要​使用​蓝色，表示​已​讨论​过​的话题。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lx-sec rc-detail" id="control" aria-labelledby="s5">
+    <div class="lx-sec-title">
+      <span>05 · 控得住</span>
+      <h2 id="s5">AI 介入：<span class="nw">人决定它做到哪一步</span></h2>
+      <p>AI 在​寻​聘、初筛​与​用人部门​评估​中​都​会​介入。控​得​住​分为​两层：付费​与​推进​等​关键节点​由​人​确认；各​职位​的 AI 介入​在​职位管理​中​统一​查看，并​可​就​地​进入​编辑、批量调整。</p>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Sourcing</small>关键节点：<span class="nw">付费与推进由人确认</span></h3>
+      <p>AI 按​人选要求​从 BOSS 直​聘、脉脉​等​渠道​寻回​简历，招聘人员​无需​再​逐个​渠道​搜寻。但​渠道​上​索要​附件简历​需要​付费，候选人​能否​进入​初筛​也​需要​人工​确认。设计​要​让​这些​节点​清晰可见，同时​不​打断操作。</p>
+      <figure class="lx-fig rc-plain rc-video"><video data-inview muted loop playsinline preload="metadata" width="2400" height="1340" poster="../assets/video/rc-sourcing-poster.webp?v=1" aria-label="AI 寻聘候选人列表录屏：顶部统计待人工确认、投递成功与已获取简历，悬停候选人卡片出现操作按钮与渠道剩余额度"><source src="../assets/video/rc-sourcing.mp4?v=1" type="video/mp4"><source src="../assets/video/rc-sourcing.webm?v=1" type="video/webm"></video></figure>
+      <ol class="rc-steps rc-steps--3">
+        <li class="reveal"><span>Checkpoint</span><h4>人工​节点​明确标出</h4><p>确认​匹配、索要​附件简历​是​需要​人工​介入​的​节点，在​卡片​状态​与​操作​按钮​中​明确​标出；付费​动作​的​决定权​收拢​至​招聘人员。</p></li>
+        <li class="reveal"><span>Balance</span><h4>额度​内置，不​跳出操作</h4><p>悬停​卡片​时​出现​与​当前​状态​对应​的​操作​按钮，按钮​旁​直接​显示​渠道​剩余​额度，无需​跳出​到​渠道​网站查询。</p></li>
+        <li class="reveal"><span>Priority</span><h4>待​确认优先</h4><p>列表​把​待​人工​确认​的​候选人​排​在​上方；顶部​统计​待​人工​确认、投递​成功​与​已​获取​简历，进度​一目了然。</p></li>
+      </ol>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Job management</small>职位管理：<span class="nw">列表总览，就地进入编辑</span></h3>
+      <p>职位管理​列表​新增“人选要求”与“智能招聘”两列，以​状态标签​回​显​各​职位​的​配置情况​与 AI 介入程度；点击​编辑​即可​进入​该​职位​的​智能招聘​配置页，按​招聘流程​自上而下​设置。全局总览​与​单点编辑​共用​同一​入口，减少跨页查找。</p>
+      <figure class="lx-fig rc-plain"><img src="../assets/img/rc/rc-jobs-ai-2400.jpg?v=3" srcset="../assets/img/rc/rc-jobs-ai-1200.jpg?v=3 1200w, ../assets/img/rc/rc-jobs-ai-2400.jpg?v=3 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1200" alt="职位管理列表：新增“人选要求”列与“智能招聘”列（寻聘、初筛两栏），以状态标签回显未开启、已开启、自动通过、自动淘汰与通过&amp;淘汰，上方为带“新”角标的批量操作栏" loading="lazy" decoding="async"></figure>
+      <ol class="rc-steps rc-steps--3 rc-steps--notop rc-steps--stack">
+        <li class="reveal"><span>Status</span><h4>全局​可见，就​地编辑</h4><p>“智能招聘”列​按​寻​聘​与​初筛​分栏，以​颜色编码​的​状态标签​将​各​职位​的 AI 介入程度​可视化：灰色​表示​未开启，绿色​表示​已开启，初筛​再​细分​为​自动通过、自动淘汰​与​通过 &amp; 淘汰。列式布局​具备​高​可扫视性，招聘人员​一​屏​即可​掌握​全局状态；编辑图标​紧邻​标签，从​当前​列表​一步​进入​该​职位​的​配置，无需​先​打开职位详情。</p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/rc/rc-job-setting-2400.jpg?v=2" srcset="../assets/img/rc/rc-job-setting-1200.jpg?v=2 1200w, ../assets/img/rc/rc-job-setting-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1200" alt="职位智能招聘配置页：上方为简历获取渠道，下方简历评估分别展示 R 初筛与用人部门评估的智能评估、自动通过、自动淘汰开关及条件设置" loading="lazy" decoding="async"></figure></li>
+        <li class="reveal"><span>Proximity</span><h4>后果​前置，操作​可预期</h4><p>每个​开关​旁​以​辅助说明​文字​明示​执行后果，例如​不​匹配​后​自动归档、匹配​后​自动​推进​至​下一环节。开启​前​即可​预​判 AI 将​执行​的​动作，后果​透明、心中有数，放心​把​动作​交给 AI。</p></li>
+        <li class="reveal"><span>Disclosure</span><h4>条件​随​开关​渐进展开</h4><p>开启​自动通过​或​自动淘汰​后，才​展开​通过条件、淘汰条件​与​淘汰原因；关闭​即​收起。配置​项​随​开关​状态​渐进披露，未​启用​的​能力​不​增加​界面复杂度，配置页​始终​简洁可读。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lx-sec rc-detail" id="system" aria-labelledby="s6">
+    <div class="lx-sec-title">
+      <span>06 · 可校准</span>
+      <h2 id="s6">改判与校准：<span class="nw">分歧回流，标准持续可调</span></h2>
+      <p>人​与 AI 的​判断​不会​总是​一致。可​校准​分​两个​尺度：单​次​改判​时，让​分歧​被​看见、被​记录；再​按​职位​的​评估​通过率，从​整体​上​调整​人选要求。</p>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Override</small>单次改判：<span class="nw">分歧被看见、被记录</span></h3>
+      <p>人机分歧​有​两个​方向：AI 判​为​匹配，招聘人员​却​决定​终止流程；或 AI 判​为​不匹配，招聘人员​认为​可以​推进。难点​在于：既​要​让​改判​没有​阻力，又​要​让​招聘人员​愿意​配合​留下​原因，使​每​一次​改判​都​成为​可​用于​校准​的​有效反馈。下方​以“终止流程”弹窗为例。</p>
+      <div class="rc-split">
+        <figure class="lx-fig rc-panel rc-modal"><img src="../assets/img/rc/rc-disagree-1120.jpg?v=3" srcset="../assets/img/rc/rc-disagree-560.jpg?v=3 560w, ../assets/img/rc/rc-disagree-1120.jpg?v=3 1120w" sizes="(min-width: 1200px) 460px, (min-width: 761px) 42vw, calc(100vw - 40px)" width="1120" height="1085" alt="终止流程弹窗：确认按钮上方的“人机判断不一致原因”模块标出 AI 当前结果“匹配（84分）”，以复选框列出可多选的原因" loading="lazy" decoding="async"></figure>
+        <div class="rc-mech">
+          <article class="reveal"><h4>视觉​突显，嵌入​提交路径</h4><p>反馈模块​置于​表单​末尾、确认按钮​之上，用户​完成​终止操作​前​必然​经过，无需​额外​跳转​或​二次弹窗，反馈​被​自然​嵌入​既有​的​提交流程。模块​的​淡​橙​渐变背景，在​以​灰白​为主​的​表单​中​形成​醒目​的​暖色区块，构成​视觉焦点，用户​的​视线​自然​落​在此处。</p></article>
+          <article class="reveal"><h4>预设​选项，低成本表达</h4><p>不一致原因​以​复选框​平铺、可​多​选，点选​即可​完成，无需​额外​输入，将​反馈成本​降​至最低。</p></article>
+          <article class="reveal"><h4>说明​反馈​用途，提升​参与意愿</h4><p>提示文案​明确​反馈​去向：“根据​反馈​原因，智能评估​模型​会​持续​优化”。用户​了解​这​一步​的​价值​而​非​额外负担，更​愿意​给出原因。</p></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="lx-block">
+      <h3 class="lx-h3"><small>Calibration</small>智能校准：<span class="nw">按通过率调整标准</span></h3>
+      <p>单​次​改判​解决​个案，标准​是否​合理​还要​看​整体​通过率。列表​标签​页​顶部​的​统计​条​显示​当前​评估​通过率，进入​详情​即​为​智能校准。</p>
+      <figure class="lx-fig rc-plain"><img src="../assets/img/rc/rc-calibration-2400.jpg?v=3" srcset="../assets/img/rc/rc-calibration-1200.jpg?v=3 1200w, ../assets/img/rc/rc-calibration-2400.jpg?v=3 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1200" alt="R 初筛智能校准：左侧抽屉按低通过率与高通过率分组列出职位及自动初筛状态，右侧职位详情给出问题结论、可选择调整建议与最近 7 天典型样本，可接受建议并修改人选要求" loading="lazy" decoding="async"></figure>
+      <ol class="rc-steps rc-steps--2">
+        <li class="reveal"><span>Segment</span><h4>抽屉​承载，异常聚焦</h4><p>智能校准​以​侧边抽屉​承载，不​打断​当前​列表​的​上下文。职位​按​低通过率、高通过率​分组，异常​职位​一眼​可扫视；每个​职位​以​状态标签​回​显​自动初筛​状态，并​就近​提供​“去配置”​入口，缩短​处理路径。</p></li>
+        <li class="reveal"><span>Suggest</span><h4>层级​下​钻，一步采纳</h4><p>抽屉​内​可​下​钻​至​职位​校准详情，先​呈现​问题结论​与​调整建议，典型样本​附​于​其后，作为​判断依据。建议​项​以​复选框​呈现，勾​选​确认​即​采纳，无需​返回​配置页​逐项改写，调整成本​更​低、<span class="nw">响应更快。</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lx-sec" id="results" aria-labelledby="s7">
+    <div class="lx-sec-title">
+      <span>07</span>
+      <h2 id="s7">上线后的变化</h2>
+      <p>五段​链路​落地​后，关键环节​的​自动化​与​准确率​均​超出​目标，并​带来​可观​的​人力​节省：</p>
+    </div>
+    <div class="lx-metrics rc-kpis">
+      <div><strong>77.95<small>%</small></strong><span class="rc-kpi-t">投递自动化率</span><span class="rc-kpi-d">目标 60%</span></div>
+      <div><strong>309.68<small>人天</small></strong><span class="rc-kpi-t">寻聘年节省人力</span></div>
+      <div><strong>87<small>%</small></strong><span class="rc-kpi-t">AI 简历筛选准确率</span><span class="rc-kpi-d">目标 60%</span></div>
+    </div>
+  </section>
+
+  <section class="lx-closing" aria-label="结语">
+    <p>好的 AI 招聘，不是让 AI 替人做决定，<br>而是让人把判断力<span class="nw">用在最值得的地方。</span></p>
+    <cite>Recruiting AI · Human-in-the-loop Design</cite>
+  </section>
+
+
+  <nav class="next" aria-label="项目导航">
+    <div><span class="eyebrow">Previous</span><a class="prev" href="wanxiang.html">← 万相2.0</a></div>
+    <div><span class="eyebrow">Next project</span><a class="nxt" href="hr-workbench.html">HR Workbench →</a></div>
+  </nav>
+</main>
+</body>
+</html>

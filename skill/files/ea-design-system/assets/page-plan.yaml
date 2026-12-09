@@ -1,0 +1,38 @@
+# 生成前页面结构计划模板
+# 来源：references/00-生成前置规则.md §3。生成前必须填写；无法明确页面类型、尺寸、容器或组件来源时不得开始生成。
+# 主页类容器还需按 02 §5.2 决策树确定内容排布（全屏 / 单列）与导航类型（侧导 / 顶侧导 / 顶导）。
+page:
+  type: home | detail | drawer | modal
+  size: 1440x900
+  container: 所选页面容器名称
+  background: "#F5F7FA"
+layout:
+  shell: Page Shell
+  regions:
+    - Header
+    - Body
+    - Main
+    - Footer optional
+    - Overlay optional
+components:
+  pageFramework:
+    - Top Header optional
+    - Left Navigation optional
+    - Page Header optional
+  basic:
+    - Button
+    - Input
+    - Select
+    - DatePicker
+    - Tag
+  business:
+    - Table optional
+    - Filter optional
+    - OrganizationTree optional
+validation:
+  rulesRead:
+    preflight: true
+    designTokens: true
+    pageContainer: true
+    basicComponents: true
+    tableComponents: true | false

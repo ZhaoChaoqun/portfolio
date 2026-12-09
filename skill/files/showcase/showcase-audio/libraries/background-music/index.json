@@ -1,0 +1,38 @@
+{
+  "version": "3.0.0",
+  "type": "background-music",
+  "generatedAt": "2026-04-14T06:00:00.000Z",
+  "categories": [
+    {
+      "id": "corporate",
+      "name": "企业商务",
+      "description": "专业、现代的企业风格背景音乐",
+      "tracks": [
+        {
+          "id": "corporate-modern",
+          "name": "现代企业",
+          "file": "./corporate/corporate-modern.mp3",
+          "duration": 120,
+          "bpm": 120,
+          "mood": ["professional", "positive", "energetic"]
+        },
+        {
+          "id": "corporate-elegant",
+          "name": "优雅企业",
+          "file": "./corporate/corporate-elegant.mp3",
+          "duration": 180,
+          "bpm": 110,
+          "mood": ["professional", "elegant", "sophisticated"]
+        },
+        {
+          "id": "corporate-upbeat",
+          "name": "活力企业",
+          "file": "./corporate/corporate-upbeat.mp3",
+          "duration": 150,
+          "bpm": 128,
+          "mood": ["energetic", "upbeat", "motivational"]
+        }
+      ]
+    }
+  ]
+}

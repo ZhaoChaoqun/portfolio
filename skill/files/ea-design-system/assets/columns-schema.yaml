@@ -1,0 +1,23 @@
+# 表格 columns schema 模板
+# 来源：references/04-表格业务组件规范.md §18。没有 columns schema 不得开始生成表格；列类型按 04 §8 表头语义决策。
+columns:
+  - key: name
+    title: 姓名
+    type: text
+    width: 120
+  - key: department
+    title: 所属部门
+    type: department
+    width: 180
+  - key: performance
+    title: 绩效结果
+    type: performance-tag
+    width: 120
+  - key: summary
+    title: 工作总结
+    type: long-text
+    width: fill
+  - key: operation
+    title: 操作
+    type: operation
+    fixed: right

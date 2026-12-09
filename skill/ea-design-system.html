@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EA 设计规范生成 UI Skill · Qihuan Liu</title>
+<meta name="description" content="EA 设计规范生成 UI Skill：把前置规则、Token、布局容器、基础组件与表格业务组件五层规则，封装为 Agent 生成页面时必须遵守的约束。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/tiancha-sub.woff2?v=3" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261209n">
+<link rel="stylesheet" href="../assets/skill.css?v=10">
+<link rel="stylesheet" href="../assets/wk.css?v=17">
+<script defer src="../assets/site.js?v=20261131"></script>
+<script defer src="../assets/skill.js?v=5"></script>
+<script defer src="../assets/notebook.js?v=10"></script>
+</head>
+<body class="case-page lx sk-page wk">
+<a class="skip-link" href="#content">跳​至​项目内容</a>
+<a class="back" href="../skill.html"><svg class="wk-mk" viewBox="0 0 24 18" aria-hidden="true"><path class="wk-mk-s" d="M22 10 Q13 7 4 12"/><path class="wk-mk-h" d="M6.95 5.65 L4 12 L10.95 12.85"/></svg>SKILLS</a>
+
+<main class="case-main" id="content">
+  <header class="wk-hero" aria-labelledby="ec-title">
+    <div class="wk-hero-copy">
+      <p class="wk-label">Skills · EA Design System <span class="nw">/ Agent Skill</span></p>
+      <h1 id="ec-title"><span class="nw">EA 设计规范</span> <span class="nw">生成 <span class="wk-under">UI<svg class="wk-draw" viewBox="0 0 76 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 Q38 1 74 5"/></svg></span> Skill</span></h1>
+      <p class="wk-hero-sub">把设计规范，写成 Agent 生成页面时<span class="nw"><mark class="ec-hl">必须遵守</mark>的约束</span></p>
+      <a class="wk-cta" href="#skill-files">查看 Skill 文件<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <figure class="wk-hero-visual">
+      <picture>
+        <source media="(max-width: 600px)" srcset="../assets/img/skill/skill-ea-hero-mobile-780.webp 780w, ../assets/img/skill/skill-ea-hero-mobile-1168.webp 1168w" sizes="(max-width: 400px) calc(100vw - 42px), calc(90vw - 2px)" width="780" height="585">
+        <img src="../assets/img/skill/skill-ea-hero-960.webp" srcset="../assets/img/skill/skill-ea-hero-960.webp 960w, ../assets/img/skill/skill-ea-hero-1920.webp 1920w" sizes="(max-width: 1066px) 90vw, 960px" width="1920" height="904" alt="按 EA 规范生成的员工绩效列表，附设计 Token 示例" decoding="async" fetchpriority="high">
+      </picture>
+    </figure>
+  </header>
+  <div class="sk-flow"><ol class="sk-flow-row"><li class="sk-flow-step"><span class="sk-flow-k">Platform</span><span class="sk-flow-v"><span class="nw">灵创</span><span class="nw">可生成设计与代码的平台</span></span></li><li class="sk-flow-step"><span class="sk-flow-k">Rules</span><span class="sk-flow-v"><span class="nw">5 份规则文件</span><span class="nw">3 份模板</span></span></li><li class="sk-flow-step"><span class="sk-flow-k">Output</span><span class="sk-flow-v"><span class="nw">语义 HTML + Less</span><span class="nw">1440 × 900 页面</span></span></li></ol><p class="sk-flow-foot">适用范围&nbsp;&nbsp;企业应用 · 中后台页面</p></div>
+
+  <section class="wk-section" id="background" aria-labelledby="s1">
+    <div class="wk-section-head">
+      <span class="wk-num" aria-hidden="true">01</span>
+      <h2 id="s1">背景<span class="wk-colon">：</span><span class="wk-h2-sub">平台会生成，但<mark class="ec-hl">不一定守规范</mark></span></h2>
+      <p>公司​内部​的​灵创​平台​可以​直接​生成​设计稿​和​代码。我​把​企业应用​的​设计规范​写成​了​五份 Markdown，供​平台​上​的 Agent 读取。但​规范​只是​文档​时，Agent 往往​读​得​不​完整，缺失​的​细节​就​会​用​通用​经验​补​上，生成​结果​和​规范​之间​总差一点。</p>
+    </div>
+    <div class="wk-block">
+      <h3 class="wk-subhead"><small>Challenges</small>规范​里​记录​的<span class="nw">典型偏差</span></h3>
+      <div class="wk-challenges">
+        <article><span>01</span><h4>细节​凭​经验补全</h4><p>人员​列​的​姓名​被​做成​<mark class="ec-hl">蓝色​链接</mark>，无​绩效​数据​时​显示​破折号，临近​截止​的​日期​被​加粗，都​与​规范​要求不符。</p></article>
+        <article><span>02</span><h4>内部​组件​库写错</h4><p>模型​缺少 @toft/react 的​训练​数据，容易​写错 <mark class="ec-hl">prop</mark>，导致​样式​失效​或​渲染异常。</p></article>
+        <article><span>03</span><h4>容器选错</h4><p>需要​右侧​打开​的​内容​被​画​成​<mark class="ec-hl">居中​弹窗</mark>，复杂​内容​被​塞进​弹窗，或者​直接​生成​没有​页面容器​的裸表格。</p></article>
+      </div>
+      <p class="wk-hand wk-hand--note">让规范变成流程 ✓</p>
+      <p class="wk-space-before">因此​目标​不是​再​写​一份​更​长​的​规范，而是​让​规范​变成​流程：Agent 必须​先读、先​声明、先​选​容器，生成​时​只能​使用​规范​内​的​值，生成​后​还要​逐项自检。</p>
+    </div>
+  </section>
+
+  <section class="wk-section" id="design" aria-labelledby="s2">
+    <div class="wk-section-head">
+      <span class="wk-num" aria-hidden="true">02</span>
+      <h2 id="s2">规范分层<span class="wk-colon">：</span><span class="wk-h2-sub">从流程到业务组件</span></h2>
+      <p>五份​规则文件​按​职责​分层，上层​约束​下层：流程​层​规定​怎么​生成，变量​层​规定​能​用​哪些​值，容器​层​规定​页面​骨架，组件​层​与​业务​层​给出​必须​照写​的 HTML + Less 模板。</p>
+    </div>
+    <div class="wk-block">
+      <ol class="wk-steps">
+        <li><span>00 · Flow</span><h4>生成​前置规则</h4><p>阅读​顺序、冲突​优先级、页面​结构计划、页面​类型​识别、生成​方式、阅读声明、Checklist 与​返工规则。</p></li>
+        <li><span>01 · Tokens</span><h4>设计​变量 Token 规范</h4><p>文本、背景、主色、语义色、边框、遮罩​与​状态​色，字号​与​字重，4px 节奏​间距、圆角​与​阴影，以及​场景决策表。</p></li>
+        <li><span>02 · Containers</span><h4>页面​布局​容器​模板规范</h4><p>主页类、详情页、抽屉、弹窗​四类​容器；Top Header、左侧​导航、Body 与 Main 的​结构，以及​各​节点​的 padding 速查表。</p></li>
+        <li><span>03 · Components</span><h4>基础组件​高精度规范</h4><p>图标、按钮、输入框、选择器、单选​与​多选、开关、标签、Tabs、表单、分页​与​提示​类​组件​的​模板​和​验收项。</p></li>
+        <li><span>04 · Business</span><h4>表格​业务组件规范</h4><p>表格​硬​约束、行高​与​列宽、列​类型​样式、表头​语义​到​列​类型​的​决策、操作​区、分页​与​空态，以及 columns schema。</p></li>
+        <li><span>Assets</span><h4>三份​填写模板</h4><p>页面​结构计划、生成​前​阅读声明​与 columns schema 模板，均​摘自​规则​原文，供 Agent 在​生成​前​直接填写。</p></li>
+      </ol>
+    </div>
+    <div class="wk-block">
+      <h3 class="wk-subhead"><small>Priority</small>规则​冲突​时，<span class="nw">听​谁的</span></h3>
+      <p>当​规则​之间、规则​与​用户​描述​之间​出现​冲突​时，按​固定​顺序​裁决。用户​业务​内容​只​决定​字段、文案​和​业务​语义，AI 默认​经验​优先级​最低，不能​覆盖​任何规则。</p>
+      <figure class="wk-priority wk-space-before">
+        <figcaption class="wk-label">Priority · 规则冲突裁决顺序</figcaption>
+        <ol class="wk-rank" aria-label="规则冲突时的优先级，从高到低">
+          <li><b>00</b><span>生成前置规则</span><small>优先级高</small></li>
+          <li><b>01</b><span>Token 规范</span></li>
+          <li><b>02</b><span>布局容器</span></li>
+          <li><b>04</b><span>表格业务组件</span></li>
+          <li><b>03</b><span>基础组件</span></li>
+          <li><b>—</b><span>用户业务内容</span></li>
+          <li><b>—</b><span>AI 默认经验</span><small>优先级低</small></li>
+        </ol>
+      </figure>
+      <p class="wk-hand wk-hand--side" aria-hidden="true">AI 经验，优先级最低<svg class="wk-mk" viewBox="0 0 52 36" aria-hidden="true"><path class="wk-mk-s" d="M4 29 Q45 25 45 4"/><path class="wk-mk-h" d="M52.05 13.71 L45 4 L37.95 13.71"/></svg></p>
+    </div>
+  </section>
+
+  <section class="wk-section wk-section--key" id="system" aria-labelledby="s3">
+    <div class="wk-section-head">
+      <span class="wk-num" aria-hidden="true">03</span>
+      <h2 id="s3">Skill 如何<mark class="ec-hl">约束</mark>生成</h2>
+      <p>SKILL.md 本身​不​新增​任何​数值，只​做​四件​事：定义​何时​触发、规定​阅读​和​生成​的​顺序、给出​生成​前后​必须​完成​的​检查，以及​提供​按​章节​定位​的​引用​索引。规则​正文​全部​保留​在 references 中，以​原文为准。</p>
+    </div>
+
+    <div class="wk-block">
+      <h3 class="wk-subhead"><small>Gate</small>先读​规则，<span class="nw">再​写代码</span></h3>
+      <p>每​接到​一个​新​的​页面​任务，Agent 都​要​按 00 到 04 的​顺序​重新​阅读​规则，并​在​生成​之前​输出​阅读声明：五份​文件​逐一​列出，表格​规范​只有​在​页面​不​含​表格、列表​或​分页​时​才​可以​跳​过，并​注明​原因。不得​以“上​一条​已经​读​过”为​由省略。</p>
+    </div>
+
+    <div class="wk-block">
+      <h3 class="wk-subhead"><small>Containers</small>先​选​容器，<span class="nw">再​放组件</span></h3>
+      <p>Agent 根据​用户​描述​中​的​关键词​识别​页面​类型，选定​容器​后​再​填充​组件。主页类​容器​还要​回答​两个​问题：内容​铺满​还是​单列​卡片，导航​是​侧导、顶侧导​还是​顶导，然后​对照 padding 速查表​逐个​节点填写。</p>
+      <figure class="wk-figure sk-stage wk-space-before"><figcaption class="wk-label">Containers · 页面类型识别</figcaption><svg class="sk-svg--d" viewBox="0 0 1080 236" role="img" aria-labelledby="eac-t eac-d"><title id="eac-t">四类页面容器</title><desc id="eac-d">以 1440 × 900 为默认页面：主页类容器包含顶部 Header、左侧导航与 Main；详情页容器包含 Header、单列内容卡片与 Footer；抽屉容器为左侧 360 遮罩加右侧 1080 抽屉；弹窗容器为全屏遮罩加居中面板。</desc><rect x="0.0" y="0" width="240" height="150" rx="4" fill="#F5F7FA" stroke="#1F2329" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><rect x="0.0" y="0" width="240" height="9.3" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><rect class="wk-hi" x="41.3" y="17.3" width="190.7" height="124.7" rx="3" fill="#fff"/><rect x="5.0" y="17.3" width="23.3" height="3.3" rx="1.7" fill="#0C63FA" fill-opacity=".25"/><rect x="5.0" y="24.0" width="18.3" height="2.3" rx="1.2" fill="#C4C7CC"/><rect x="5.0" y="29.3" width="15.0" height="2.3" rx="1.2" fill="#C4C7CC"/><rect x="49.3" y="39.3" width="174.7" height="8" fill="#F7F8FA"/><rect x="280.0" y="0" width="240" height="150" rx="4" fill="#F5F7FA" stroke="#1F2329" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><rect x="280.0" y="0" width="240" height="9.3" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><rect class="wk-hi" x="328.0" y="17.3" width="144.0" height="114.0" rx="3" fill="#fff"/><rect x="280.0" y="139.3" width="240" height="10.7" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><rect x="490.0" y="140.7" width="22" height="8" rx="2" fill="#0C63FA"/><rect x="560.0" y="0" width="240" height="150" rx="4" fill="#F5F7FA" stroke="#1F2329" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><rect x="560.0" y="0" width="240" height="150" rx="4" fill="#1F2329" fill-opacity=".5"/><rect class="wk-hi" x="620.0" y="0" width="180.0" height="150" fill="#F2F5F7"/><rect x="620.0" y="0" width="180.0" height="10.0" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><rect class="wk-hi" x="628.0" y="18.0" width="164.0" height="113.3" rx="3" fill="#fff"/><rect x="620.0" y="139.3" width="180.0" height="10.7" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><rect x="840.0" y="0" width="240" height="150" rx="4" fill="#F5F7FA" stroke="#1F2329" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><rect x="840.0" y="0" width="240" height="150" rx="4" fill="#000" fill-opacity=".6"/><rect class="wk-hi" x="909.6" y="40.5" width="100.8" height="69.0" rx="4" fill="#fff"/><rect x="984.4" y="95.5" width="18" height="7" rx="2" fill="#0C63FA"/><text x="0.0" y="184" font-size="15" font-weight="500">主页类容器</text><text x="0.0" y="208" font-size="12" fill-opacity=".6">Top Header · Left Nav · Main</text><text x="280.0" y="184" font-size="15" font-weight="500">详情页容器</text><text x="280.0" y="208" font-size="12" fill-opacity=".6">Header · Body · Footer</text><text x="560.0" y="184" font-size="15" font-weight="500">抽屉容器</text><text x="560.0" y="208" font-size="12" fill-opacity=".6">Mask 360 + Drawer 1080</text><text x="840.0" y="184" font-size="15" font-weight="500">弹窗容器</text><text x="840.0" y="208" font-size="12" fill-opacity=".6">全屏遮罩 + 居中面板</text></svg><svg class="sk-svg--m" viewBox="0 0 320 512" role="img" aria-label="四类页面容器：主页类、详情页、抽屉、弹窗"><rect x="0" y="0" width="160" height="100" rx="4" fill="#F5F7FA" stroke="#1F2329" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><rect x="0" y="0" width="160" height="6.2" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><rect class="wk-hi" x="30.2" y="14.2" width="121.8" height="77.8" rx="3" fill="#fff"/><rect x="3.3" y="14.2" width="15.6" height="2.2" rx="1.1" fill="#0C63FA" fill-opacity=".25"/><rect x="3.3" y="18.7" width="12.2" height="1.6" rx="0.8" fill="#C4C7CC"/><rect x="3.3" y="22.2" width="10.0" height="1.6" rx="0.8" fill="#C4C7CC"/><rect x="38.2" y="36.2" width="105.8" height="8" fill="#F7F8FA"/><text x="176" y="42" font-size="14" font-weight="500">主页类容器</text><text x="176" y="64" font-size="11.5" fill-opacity=".6">Top Header</text><text x="176" y="81" font-size="11.5" fill-opacity=".6">Left Nav · Main</text><rect x="0" y="132" width="160" height="100" rx="4" fill="#F5F7FA" stroke="#1F2329" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><rect x="0" y="132" width="160" height="6.2" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><rect class="wk-hi" x="32.0" y="146.2" width="96.0" height="70.7" rx="3" fill="#fff"/><rect x="0" y="224.9" width="160" height="7.1" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><rect x="130" y="224.4" width="22" height="8" rx="2" fill="#0C63FA"/><text x="176" y="174" font-size="14" font-weight="500">详情页容器</text><text x="176" y="196" font-size="11.5" fill-opacity=".6">Header · Body</text><text x="176" y="213" font-size="11.5" fill-opacity=".6">Footer</text><rect x="0" y="264" width="160" height="100" rx="4" fill="#F5F7FA" stroke="#1F2329" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><rect x="0" y="264" width="160" height="100" rx="4" fill="#1F2329" fill-opacity=".5"/><rect class="wk-hi" x="40.0" y="264" width="120.0" height="100" fill="#F2F5F7"/><rect x="40.0" y="264" width="120.0" height="6.7" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><rect class="wk-hi" x="48.0" y="278.7" width="104.0" height="70.2" rx="3" fill="#fff"/><rect x="40.0" y="356.9" width="120.0" height="7.1" fill="#fff" stroke="#1F2329" stroke-opacity=".18" vector-effect="non-scaling-stroke"/><text x="176" y="306" font-size="14" font-weight="500">抽屉容器</text><text x="176" y="328" font-size="11.5" fill-opacity=".6">Mask 360</text><text x="176" y="345" font-size="11.5" fill-opacity=".6">Drawer 1080</text><rect x="0" y="396" width="160" height="100" rx="4" fill="#F5F7FA" stroke="#1F2329" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><rect x="0" y="396" width="160" height="100" rx="4" fill="#000" fill-opacity=".6"/><rect class="wk-hi" x="46.4" y="423.0" width="67.2" height="46.0" rx="4" fill="#fff"/><rect x="87.6" y="455.0" width="18" height="7" rx="2" fill="#0C63FA"/><text x="176" y="438" font-size="14" font-weight="500">弹窗容器</text><text x="176" y="460" font-size="11.5" fill-opacity=".6">全屏遮罩</text><text x="176" y="477" font-size="11.5" fill-opacity=".6">居中面板</text></svg></figure>
+    </div>
+
+    <div class="wk-block">
+      <h3 class="wk-subhead"><small>Tokens</small>只用​规范​内​的值</h3>
+      <p>颜色、字号、字重、间距、圆角与阴影只能取自 Token 规范。规范未覆盖时，先用最接近的已有 Token，再用组件默认样式；仍不满足，就停止并提示补充 Token，不自行估一个“差不多”的值。</p>
+      <div class="wk-tokens wk-space-before"><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">01</p><h4>色彩</h4><p>文本、背景、主​色​与​语义​色，只能​取自 Token。</p></div></div><div class="wk-tk-card"><div class="wk-tk-line"><p class="wk-tk-k">Text &amp; Background</p><ul class="wk-sw"><li><i style="background:#1F2329"></i><span>text-primary</span><code>#1F2329</code></li><li><i style="background:#5C6066"></i><span>text-secondary</span><code>#5C6066</code></li><li><i style="background:#95999E"></i><span>text-tertiary</span><code>#95999E</code></li><li><i style="background:#C4C7CC"></i><span>text-quaternary</span><code>#C4C7CC</code></li><li><i style="background:#FFFFFF"></i><span>background-primary</span><code>#FFFFFF</code></li><li><i style="background:#F5F7FA"></i><span>page-background</span><code>#F5F7FA</code></li></ul></div><div class="wk-tk-line"><p class="wk-tk-k">Theme &amp; Semantic</p><ul class="wk-sw"><li><i style="background:#0C63FA"></i><span>theme-default</span><code>#0C63FA</code></li><li><i style="background:#EDF4FF"></i><span>theme-light-default</span><code>#EDF4FF</code></li><li><i style="background:#06BF75"></i><span>success-default</span><code>#06BF75</code></li><li><i style="background:#FC860F"></i><span>warning-default</span><code>#FC860F</code></li><li><i style="background:#FC3232"></i><span>danger-default</span><code>#FC3232</code></li></ul></div></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">02</p><h4>字体</h4><p>字阶取自规范，<span class="nw">只用两种字重。</span></p></div></div><div class="wk-tk-card"><div class="wk-type"><div class="wk-aa-box"><p class="wk-aa">Aa</p><p class="wk-type-name">PingFang SC · 400 / 500</p></div><table class="wk-type-t"><thead><tr><th>Token</th><th>size / lh</th><th>weight</th></tr></thead><tbody><tr><td class="wk-type-s" style="font-size:32px;font-weight:500">一级标题</td><td>32 / 36</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:24px;font-weight:500">三级标题</td><td>24 / 28</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:18px;font-weight:500">页面级标题</td><td>18 / 22</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:14px;font-weight:400">正文、表格</td><td>14 / 20</td><td>400</td></tr><tr><td class="wk-type-s" style="font-size:12px;font-weight:400">小文本、备注</td><td>12 / 16</td><td>400</td></tr></tbody></table></div></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">03</p><h4>间距</h4><p>以 4px 为​基础​单位​递增。</p></div></div><div class="wk-tk-card"><ul class="wk-space"><li><i style="width:4px;height:4px"></i><span>4</span></li><li><i style="width:8px;height:8px"></i><span>8</span></li><li><i style="width:12px;height:12px"></i><span>12</span></li><li><i style="width:16px;height:16px"></i><span>16</span></li><li><i style="width:20px;height:20px"></i><span>20</span></li><li><i style="width:24px;height:24px"></i><span>24</span></li><li><i style="width:32px;height:32px"></i><span>32</span></li><li><i style="width:40px;height:40px"></i><span>40</span></li></ul></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">04</p><h4>圆角</h4><p>外​大内​小，逐级​收​小。</p></div></div><div class="wk-tk-card"><ul class="wk-radius"><li><i style="border-radius:0"></i><span>0</span></li><li><i style="border-radius:2px"></i><span>2</span></li><li><i style="border-radius:4px"></i><span>4</span></li><li><i style="border-radius:8px"></i><span>8</span></li><li><i style="border-radius:12px"></i><span>12</span></li><li><i style="border-radius:999px"></i><span>full</span></li></ul></div></div><div class="wk-tk-row">
+        <div class="wk-tk-meta"><div><p class="wk-tk-n">05</p><h4>栅格</h4><p>表单布局共 24 等分，通过 <code>span</code> 控制栅格占比。</p></div></div>
+        <div class="wk-tk-card"><div class="wk-grid" aria-hidden="true"></div><p class="wk-tk-k">24 columns</p></div>
+      </div></div>
+      <p class="wk-caption">以上数值摘自 01-设计变量Token规范；表单栅格见 03-基础组件高精度规范。</p>
+    </div>
+
+    <div class="wk-block">
+      <h3 class="wk-subhead"><small>Templates</small>照​模板​写，<span class="nw">不​引入​组件库</span></h3>
+      <p>所有​界面​元素​统一​用​语义 HTML + Less 实现：按钮​用 button，表格​用 table、thead、tbody，抽屉​与​弹窗​用​遮罩​加​面板。组件​层​与​业务​层​给出“必须​按​此​实现”的​模板，Less 需要​覆盖​颜色、尺寸、间距、圆角​与​字体，不​依赖​浏览器​默认​样式；React 只​负责​状态、事件​与​渲染逻辑。</p>
+    </div>
+
+    <div class="wk-block">
+      <h3 class="wk-subhead"><small>Checklist</small>生成​之后，<span class="nw">逐项​自检返工</span></h3>
+      <p>生成​完成​后​按​五份 Checklist 自检：生成​前置、Token、页面容器、基础组件​与​表格。页面​尺寸、容器​类型、Main 背景​与​间距、抽屉​位置、弹窗​居中、遮罩、表格​结构​等​任​一项​不​符合，都​要​先​修正​再交付。</p>
+    </div>
+  </section>
+
+  <section class="wk-section wk-section--key" id="schedule" aria-labelledby="s4">
+    <div class="wk-section-head">
+      <span class="wk-num" aria-hidden="true">04</span>
+      <h2 id="s4">使用流程</h2>
+      <p>用户​只​需要​描述​业务​需求，例如“生成​一个​员工​绩效​列表​页，支持​按​部门​筛选”。Skill 被​触发​后，Agent 按​以下​六步​完成​生成，前​两步​是​门禁，未​完成​不得​开始生成。</p>
+    </div>
+    <div class="wk-block">
+      <p class="wk-hand wk-hand--gate" aria-hidden="true">前<mark class="wk-loop">两步<svg class="wk-draw" viewBox="0 0 70 38" preserveAspectRatio="none" aria-hidden="true"><path d="M55 6 C29 -2 5 8 4 22 C3 36 44 38 61 28 C75 19 64 5 43 5"/></svg></mark>是门禁 ✓<svg class="wk-mk" viewBox="0 0 52 36" aria-hidden="true"><path class="wk-mk-s" d="M5 6 Q40 7 43 30"/><path class="wk-mk-h" d="M35.44 22.01 L43 30 L48.26 20.34"/></svg></p>
+      <ol class="wk-steps wk-gates">
+        <li><span>Step 01</span><h4>阅读规则</h4><p>依次​完整​阅读 00 到 03；页面​包含​表格、列表、分页、批量​操作​或​行​操作​时，再​阅读 04。</p></li>
+        <li><span>Step 02</span><h4>输出​阅读声明</h4><p>在​生成​任何​内容​之前​输出​声明，写明​页面​类型、容器​与​尺寸；<span class="nw">未输出声明</span><span class="nw">视为未读。</span></p></li>
+        <li><span>Step 03</span><h4>识别​页面​并​选容器</h4><p>按​关键词​识别​主页类、详情页、抽屉​或​弹窗；主页类​再​确定​内容​排布​与​导航类型。</p></li>
+        <li><span>Step 04</span><h4>建立​结构计划</h4><p>填写​页面​结构计划；含​表格​时​建立 columns schema，并​按​表头​语义​为​每​列​确定​列类型。</p></li>
+        <li><span>Step 05</span><h4>按​模板生成</h4><p>先​搭 Header、Body、Main、Footer 骨架，再​按​模板​实现​组件，所有​视觉​值​只​取自 Token。</p></li>
+        <li><span>Step 06</span><h4>自检​并返工</h4><p>逐项​核对​五份 Checklist，发现​不​符合​先​修正，再​交付​设计稿​或代码。</p></li>
+      </ol>
+    </div>
+
+    <p class="wk-summary"><span><b class="ec-hl">5</b> 层规则</span><span><b class="ec-hl">4</b> 类页面容器</span><span><b class="ec-hl">6</b> 步流程，其中 2 步为门禁</span><span><b class="ec-hl">5</b> 份验收 Checklist</span></p>
+  </section>
+
+  <section class="wk-section" id="skill-files" aria-labelledby="s5">
+    <div class="wk-section-head">
+      <span class="wk-num" aria-hidden="true">05</span>
+      <h2 id="s5">Skill 包结构</h2>
+      <p>SKILL.md 是​入口，负责​触发​条件、流程​门禁​与​章节​索引；references 保留​五份​规则​原文；assets 存放​三份​从​原文​摘出​的​填写模板。</p>
+    </div>
+    <div class="wk-block">
+      <p class="wk-hand wk-hand--files" aria-hidden="true">SKILL.md 只做四件事<svg class="wk-mk" viewBox="0 0 52 36" aria-hidden="true"><path class="wk-mk-s" d="M5 6 Q36 6 42 29"/><path class="wk-mk-h" d="M33.50 22.02 L42 29 L46.01 18.76"/></svg></p>
+      <div class="sk-files" data-sk-files data-base="files/ea-design-system/">
+        <nav aria-label="Skill 文件">
+          <div class="sk-files-group"><p>Root</p>
+            <button type="button" data-file="SKILL.md" aria-pressed="true">SKILL.md</button>
+          </div>
+          <div class="sk-files-group"><p>references</p>
+            <button type="button" data-file="references/00-生成前置规则.md" aria-pressed="false">00-生成前置规则.md</button>
+            <button type="button" data-file="references/01-设计变量Token规范.md" aria-pressed="false">01-设计变量Token规范.md</button>
+            <button type="button" data-file="references/02-页面布局容器模板规范.md" aria-pressed="false">02-页面布局容器模板规范.md</button>
+            <button type="button" data-file="references/03-基础组件高精度规范.md" aria-pressed="false">03-基础组件高精度规范.md</button>
+            <button type="button" data-file="references/04-表格业务组件规范.md" aria-pressed="false">04-表格业务组件规范.md</button>
+          </div>
+          <div class="sk-files-group"><p>assets</p>
+            <button type="button" data-file="assets/page-plan.yaml" aria-pressed="false">page-plan.yaml</button>
+            <button type="button" data-file="assets/read-declaration.md" aria-pressed="false">read-declaration.md</button>
+            <button type="button" data-file="assets/columns-schema.yaml" aria-pressed="false">columns-schema.yaml</button>
+          </div>
+        </nav>
+        <div class="sk-viewer">
+          <header><b data-sk-title>SKILL.md</b><span data-sk-type>MARKDOWN</span></header>
+          <pre><code data-sk-source data-prefilled>---
+name: ea-design-system
+description: EA 设计规范（企业应用 B 端设计系统）生成约束 Skill。当用户要在可生成设计与代码的平台（如灵创）中生成企业应用 / HR / 中后台的页面、设计稿、HTML、Less、React、Vue 或组件时使用，包括列表页、管理页、筛选表格、看板、工作台、详情页、审批详情、右侧抽屉、确认弹窗、表单、表格、分页等。触发词：EA 设计规范、EED、企业应用页面、B 端页面、按规范生成、灵创生成页面、列表页、详情页、抽屉、弹窗、表格页。本 Skill 强制执行“规则阅读 → 页面结构计划 → 容器选型 → 组件模板 → 生成 → Checklist 自检返工”的流程门禁，所有视觉值只能取自 references 中的 Token 与模板。
+version: alpha
+---
+
+# EA Design System · 规范驱动的 UI 生成
+
+&gt; 页面规则先行，组件规则后置；容器先行，内容后置；结构先行，代码后置。未完成规则阅读、容器选型和组件来源确认前，不得生成页面或代码。
+
+本 Skill 把 EA 设计规范的 5 份规则文件封装为一个可被 Agent 按需加载的规则包。规则正文全部位于 `references/`，**以原文为唯一依据**；本文件只负责：何时触发、按什么顺序读、生成前后要做哪些检查、遇到冲突听谁的。
+
+本文件不新增、不改写任何 Token 或组件数值。若本文件的摘要与 `references/` 原文存在任何出入，**以原文为准**。
+
+---
+
+## 1. 何时使用
+
+在以下任一情况触发本 Skill：
+
+- 生成企业应用 / HR / 中后台类的完整页面、设计稿或前端代码；
+- 生成或修改页面中的按钮、输入框、选择器、标签、Tabs、表单、表格、分页、抽屉、弹窗等元素；
+- 用户提到“EA 设计规范”“EED”“按规范生成”“B 端页面”，或描述了列表页、管理页、筛选表格、看板、工作台、详情页、审批详情、右侧打开、侧滑、确认弹窗等场景；
+- 对已生成的页面做规范走查或返工。
+
+不适用：C 端营销页、品牌视觉、插画、移动端 App 界面等不属于 EA 企业应用体系的设计。
+
+---
+
+## 2. 规则包结构
+
+```text
+ea-design-system/
+├── SKILL.md                                  本文件：入口、流程门禁、索引
+├── references/
+│   ├── 00-生成前置规则.md                     最高优先级：阅读顺序、优先级、门禁、返工
+│   ├── 01-设计变量Token规范.md                色彩 / 字体 / 间距 / 圆角 / 阴影 / 遮罩 / 状态
+│   ├── 02-页面布局容器模板规范.md             主页类 / 详情页 / 抽屉 / 弹窗容器与 padding
+│   ├── 03-基础组件高精度规范.md               图标、按钮、输入、选择、标签、Tabs、表单、分页等
+│   └── 04-表格业务组件规范.md                 表格结构、列类型、表头语义、操作区、columns schema
+└── assets/
+    ├── page-plan.yaml                        生成前页面结构计划模板（摘自 00 §3）
+    ├── read-declaration.md                   生成前强制阅读声明模板（摘自 00 §9）
+    └── columns-schema.yaml                   表格 columns schema 模板（摘自 04 §18）
+```
+
+规范分为五层，自上而下约束：
+
+| 层级 | 文件 | 决定什么 |
+| --- | --- | --- |
+| 流程层 | `00-生成前置规则` | 生成流程、阅读门禁、停止条件、返工规则 |
+| 变量层 | `01-设计变量Token规范` | 颜色、字体、间距、圆角、阴影、边框、遮罩、状态变量 |
+| 容器层 | `02-页面布局容器模板规范` | 页面类型、页面尺寸、容器结构、各节点 padding 与自适应 |
+| 组件层 | `03-基础组件高精度规范` | 按钮、输入框、选择器、标签、反馈等基础组件的 HTML + Less 模板 |
+| 业务层 | `04-表格业务组件规范` | 表格业务组件、列类型、表头语义、操作区与分页 |
+
+---
+
+## 3. 冲突优先级
+
+当规则之间或规则与用户描述冲突时，严格按以下顺序裁决（来自 `00 §2`）：
+
+```text
+00-生成前置规则
+&gt; 01-设计变量Token规范
+&gt; 02-页面布局容器模板规范
+&gt; 04-表格业务组件规范
+&gt; 03-基础组件高精度规范
+&gt; 用户业务内容
+&gt; AI 默认经验
+```
+
+- 用户业务内容只决定字段、文案和业务语义，不得覆盖视觉与结构规则。
+- AI 默认经验优先级最低，不得覆盖任何规则。
+- 用户明确指定其他页面尺寸时，才允许覆盖默认 `1440px × 900px`。
+
+---
+
+## 4. 使用流程
+
+每接到一个新的页面生成任务，都必须完整走一遍以下流程，**不得以“上一条已读过”跳过**。
+
+### Step 1 · 阅读规则
+
+按顺序完整阅读：
+
+1. `references/00-生成前置规则.md`
+2. `references/01-设计变量Token规范.md`
+3. `references/02-页面布局容器模板规范.md`
+4. `references/03-基础组件高精度规范.md`（生成完整页面时不得跳过）
+5. `references/04-表格业务组件规范.md`（页面含表格、列表、分页、批量操作、行操作、筛选表格时必读）
+
+### Step 2 · 输出阅读声明
+
+在生成任何内容之前，按 `assets/read-declaration.md` 输出“生成前阅读声明”。每份规则文件都必须出现在声明中；`04` 只有在页面明确不含表格、列表或分页时才可标记跳过，并注明原因。未输出声明视为未读。
+
+### Step 3 · 识别页面类型并选择容器
+
+依据 `00 §5` 与 `02 §2`：
+
+| 用户描述关键词 | 页面类型 | 容器 |
+| --- | --- | --- |
+| 首页、列表页、管理页、数据管理、筛选表格、看板、工作台 | 主页类页面 | 主页类容器 |
+| 查看详情、详情页、编辑详情、下钻、档案、申请详情、审批详情 | 完整详情页面 | 详情页容器 |
+| 右侧打开、侧滑、快速编辑、快速查看、不离开当前页面 | 侧滑页面 | 抽屉容器 |
+| 弹窗、确认、删除确认、提交确认、导入配置、小型配置 | 浮层页面 | 弹窗容器 |
+
+主页类容器还需按 `02 §5.2` 决策树回答两个问题：内容排布选“全屏”还是“单列”，导航类型选“侧导 / 顶侧导 / 顶导”；随后对照 `02 §5.2.3` Padding 速查汇总表逐节点填写 padding，不得凭印象填写。
+
+### Step 4 · 建立页面结构计划
+
+按 `assets/page-plan.yaml` 写出结构计划：页面类型、尺寸、容器、背景、区域划分、所用组件以及规则阅读状态。若页面包含表格，再按 `assets/columns-schema.yaml` 建立 columns schema，并对照 `04 §8` 为每列确定列类型。无法明确页面类型、尺寸、容器结构或组件来源时，停止并向用户确认，不得开始生成。
+
+### Step 5 · 生成
+
+- 先搭页面骨架（Header / Body / Main / Footer / Overlay），再填充组件。
+- 所有 UI 元素统一使用语义 HTML + Less 实现，按 `03`、`04` 中“必须按此实现”的模板书写；不引入任何 React UI 组件库（`@toft/react`、`antd`、`@m-ui/react` 等）。React / JS 只用于状态、事件与渲染逻辑。图标按 `03 §2.1` 使用 `@m-ui/icons`。
+- 所有颜色、字号、字重、间距、圆角、阴影只取自 `01`。规范未覆盖的视觉值，按 `01 §1.1` 处理：使用最接近的已有 Token → 使用组件自身默认样式 → 停止并提示需要补充 Token。
+
+### Step 6 · 自检与返工
+
+生成后逐项核对以下 Checklist，发现任一不符先修正再交付：
+
+- `00 §10` 生成前 Checklist 与生成后返工规则
+- `01 §9` Token 验收 Checklist
+- `02 §12` 页面容器验收 Checklist
+- `03 §14` 基础组件验收 Checklist
+- `04 §19` 表格验收 Checklist（含表格时）
+
+---
+
+## 5. 生成前快速核对
+
+以下为 `references/` 中出现频率最高的硬性约束，用于生成前快速对照；具体数值与适用范围以原文为准。
+
+- 默认页面尺寸 `1440px × 900px`；抽屉与弹窗叠加在该底层页面上（`00 §4`、`02 §1`）。
+- 中文字体 `PingFang SC`，字重只允许 Regular 400 与 Medium 500（`01 §3.1`）。
+- 间距以 4px 为基础单位；Main 面板 padding 20px，卡片内 padding 24px，一级内容组 40px，二级内容组 32px（`01 §4`）。
+- 页面 Main、内容卡片、弹窗、抽屉卡片圆角 8px；按钮、输入框、选择器 4px（`01 §5`）。
+- 普通页面卡片默认不加明显阴影；抽屉使用左侧投影（`01 §6`）。
+- 抽屉位于右侧并带遮罩；弹窗水平垂直居中并带全屏遮罩（`00 §10`、`02 §7–8`）。
+- 表格使用语义 `&lt;table&gt;/&lt;thead&gt;/&lt;tbody&gt;/&lt;tr&gt;/&lt;th&gt;/&lt;td&gt;`，并先建立 columns schema（`04 §1`、`04 §18`）。
+
+---
+
+## 6. 引用文件索引
+
+按需定位章节，避免一次性加载全部长文。
+
+### `references/00-生成前置规则.md`
+
+§1 规则阅读顺序 · §2 规则优先级 · §3 生成前页面结构计划 · §4 默认页面尺寸 · §5 页面类型识别规则 · §6 生成方式：纯 HTML + Less · §7 各 UI 元素实现方式速查 · §8 禁止跳步生成 · §9 生成前强制阅读声明 · §10 生成前 Checklist / 生成后返工规则 · §11 标准页面骨架示例 · §12 常见错误反例
+
+### `references/01-设计变量Token规范.md`
+
+§1 Token 使用总原则（禁止自造、Token 优先级）· §2 色彩 Token（文本、背景、品牌主色、语义色、边框、遮罩、交互状态）· §3 字体 Token · §4 间距 Token · §5 圆角 Token · §6 阴影 Token · §7 场景决策规则 · §8 禁止事项 · §9 Token 验收 Checklist
+
+### `references/02-页面布局容器模板规范.md`
+
+§1 默认页面尺寸 · §2 页面容器选型 · §3 全局页面结构 · §4 Token 使用规则 · §5 主页类容器（§5.2 模版决策树与 Padding 速查、§5.3 Top Header、§5.4 Left Navigation、§5.5 Body、§5.6 Main、§5.7 内容布局块、§5.8 内容标题层级）· §6 详情页容器 · §7 抽屉容器 · §8 弹窗容器 · §9 内容标题间距 · §10 自适应规则 · §11 标准页面骨架示例 · §12 页面容器验收 Checklist
+
+### `references/03-基础组件高精度规范.md`
+
+生成前置门禁 · §1 基础 Token 引用 · §2 生成方式与 §2.1 图标使用规范 · §3 Button · §4 Input · §5 Select · §6 Checkbox / Radio · §7 Switch · §8 Tag · §9 Tabs · §10 Form · §11 Pagination · §12 Tooltip / Popover / Alert · §13 Modal 基础元素 · §14 基础组件验收 Checklist
+
+### `references/04-表格业务组件规范.md`
+
+生成前置门禁 · §1 表格生成硬约束 · §2 表格标准结构 · §3 表格视觉 Token · §4 行高 · §5 分割线 · §6 列宽与适配 · §7 列类型详细样式 · §8 表头语义到列类型决策 · §9 表头规则 · §10 全局操作区 · §11 批量操作 · §12 行操作 · §13 父子级表格 · §14 列排序与显隐 · §15 分页器 · §16 空 / 加载 / 错误态 · §17 表格放置规则 · §18 生成前 columns schema · §19 表格验收 Checklist
+
+---
+
+## 7. 禁止事项摘要
+
+- 未读规则、未输出阅读声明就开始生成；
+- 未判断容器类型就生成组件结构，或先写组件再补容器；
+- 直接生成裸表格而没有页面容器；
+- 引入任何 React UI 组件库；
+- 用截图或图片替代真实 HTML 结构；
+- 使用规范外的颜色、字号、字重、圆角、阴影或非 4px 节奏间距；
+- 抽屉画成居中弹窗，或弹窗画成右侧抽屉；
+- 凭通用经验处理业务专项列（人员列、时间列、绩效列等），而不查阅 `04 §7`。
+</code></pre>
+        </div>
+      </div>
+      <p class="wk-files-more"><a class="wk-cta wk-cta--quiet" href="files/ea-design-system/SKILL.md" target="_blank" rel="noopener">打开完整的 SKILL.md</a></p>
+    </div>
+  </section>
+
+  <section class="wk-closing" aria-label="结语"><p>规范写成文档，会被选择性阅读；<br>写成流程，才会被<mark class="ec-hl">完整执行</mark>。</p><p class="wk-hand wk-sign">— EA Design System · Skill</p></section>
+
+  <nav class="next" aria-label="项目导航">
+    <div><span class="eyebrow">Previous</span><a class="prev" href="showcase-video.html"><svg class="wk-mk" viewBox="0 0 30 20" aria-hidden="true"><path class="wk-mk-s" d="M27 11 Q16 8 4 12"/><path class="wk-mk-h" d="M8.65 5.49 L4 12 L11.63 14.41"/></svg>Showcase Video</a></div>
+    <div><span class="eyebrow">All Skills</span><a class="nxt" href="../skill.html">Skills<svg class="wk-mk" viewBox="0 0 30 20" aria-hidden="true"><path class="wk-mk-s" d="M3 11 Q14 8 26 12"/><path class="wk-mk-h" d="M18.37 14.41 L26 12 L21.35 5.49"/></svg></a></div>
+  </nav>
+</main>
+</body>
+</html>
