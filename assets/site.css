@@ -1106,3 +1106,21 @@ html:has(body.wx) { background: #f7f8f9; }
 /* journey nodes: one flowing paragraph each, fill lines naturally (no balance / pretty pulling breaks early) */
 .journey-node .journey-copy { margin: 0; font-family: var(--zh); font-size: 13.5px; font-weight: 300; line-height: 2; color: rgba(20, 20, 19, .72); text-wrap: wrap; word-break: normal; line-break: strict; }
 .about-main .approach-grid p { text-wrap: wrap !important; word-break: normal !important; overflow-wrap: normal !important; line-break: strict; }
+/* About impact: one item per row, full-width details */
+.about-main .impact-list { grid-template-columns: 1fr; }
+.about-main .impact-item:nth-child(-n + 2) { border-top: 0; }
+.about-main .impact-item:first-child { border-top: .5px solid var(--about-line); }
+.about-main .impact-item .detail { max-width: none; text-wrap: wrap !important; word-break: normal !important; overflow-wrap: normal !important; line-break: strict; }
+/* About: one gutter for every section; sections span the viewport so backgrounds stay full-bleed */
+.about-page { --about-gutter: clamp(28px, 7vw, 120px); }
+.about-main > section, .about-main > :not(.journey) { width: auto; margin-inline: 0; padding-inline: max(var(--about-gutter), (100% - 1240px) / 2); }
+.about-main .impact { box-shadow: none; clip-path: none; }
+.journey-intro, .journey-range { margin-inline: 0; }
+@media (max-width: 860px) {
+  .journey-intro { margin-inline: 0; }
+  .journey-nodes { margin: 78px 0 0 34px; }
+  .journey-range { margin: 62px 0 0; }
+}
+@media (max-width: 860px) { .about-main .about-card { width: 100%; max-width: 100%; margin-inline: 0; } }
+/* Chrome's pretty wrapping only nudges the last lines, which prevents one-character orphans without early breaks */
+.about-main :is(.approach-grid p, .impact-item .detail, .journey-node .journey-copy, .about-bio p) { text-wrap: pretty !important; word-break: normal !important; overflow-wrap: normal !important; }
