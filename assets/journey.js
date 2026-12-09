@@ -23,7 +23,8 @@
       return [left - box.left, top - box.top];
     });
     const mobile = getComputedStyle(section).getPropertyValue('--route-mobile').trim() === '1';
-    const loop = by + (cy - by) * .31;
+    const descent = cy - by;
+    const loop = by + descent * .31;
     const parts = mobile ? [
       `M ${ax + 9} ${origin + 20} C ${ax + 8} ${ay - 34}, ${ax - 5} ${ay - 24}, ${ax} ${ay}`,
       `C ${ax + 27} ${ay + (by - ay) * .48}, ${bx - 24} ${by - 68}, ${bx} ${by}`,
@@ -32,9 +33,9 @@
     ] : [
       `M ${ax - .067 * unit} ${origin + 14} C ${ax - .13 * unit} ${ay - .075 * unit}, ${ax - .09 * unit} ${ay - .023 * unit}, ${ax} ${ay}`,
       `C ${ax + .20 * unit} ${ay + .05 * unit}, ${bx + .33 * unit} ${ay - .066 * unit}, ${bx} ${by}`,
-      `C ${bx - .10 * unit} ${by + .115 * unit}, ${cx - .17 * unit} ${loop + .155 * unit}, ${cx - .182 * unit} ${loop + .044 * unit}
-       C ${cx - .201 * unit} ${loop - .045 * unit}, ${cx - .052 * unit} ${loop - .013 * unit}, ${cx - .027 * unit} ${loop + .08 * unit}
-       C ${cx - .005 * unit} ${loop + .162 * unit}, ${cx - .004 * unit} ${cy - .064 * unit}, ${cx} ${cy}`,
+      `C ${bx - .10 * unit} ${by + .38 * descent}, ${cx - .17 * unit} ${loop + .51 * descent}, ${cx - .182 * unit} ${loop + .145 * descent}
+       C ${cx - .201 * unit} ${loop - .15 * descent}, ${cx - .052 * unit} ${loop - .043 * descent}, ${cx - .027 * unit} ${loop + .264 * descent}
+       C ${cx - .005 * unit} ${loop + .535 * descent}, ${cx - .004 * unit} ${cy - .21 * descent}, ${cx} ${cy}`,
       `C ${cx + .004 * unit} ${cy + .079 * unit}, ${cx + .191 * unit} ${cy + .077 * unit}, ${cx + .341 * unit} ${cy + .109 * unit}
        C ${cx + .495 * unit} ${cy + .142 * unit}, ${w - .145 * unit} ${cy + .157 * unit}, ${w + 18} ${h - .13 * unit}`,
     ];
@@ -66,7 +67,9 @@
       dot.setAttribute('r', mobile ? 3 : Math.max(3.5, unit * .0032));
     });
     start = box.top + scrollY - innerHeight * .72 + origin;
-    span = Math.max(1, h - origin + innerHeight * .30);
+    // Finish before the last bend leaves the viewport; outside this span the
+    // clamped distance is constant, so scrolling does not repaint the route.
+    span = Math.max(1, h - origin + innerHeight * .22);
     previousDistance = undefined;
   }
 
@@ -81,7 +84,11 @@
     if (distance === previousDistance) return;
     previousDistance = distance;
     route.style.strokeDashoffset = progress === 0 ? length + 1 : length - distance;
-    dots.forEach((dot, i) => { dot.style.opacity = distance >= milestones[i] ? '1' : '0'; });
+    dots.forEach((dot, i) => {
+      const fraction = Math.min(1, Math.max(0, (distance - milestones[i]) / 24));
+      const opacity = String(1 - (1 - fraction) ** 3);
+      if (dot.style.opacity !== opacity) dot.style.opacity = opacity;
+    });
   }
 
   function requestUpdate() {

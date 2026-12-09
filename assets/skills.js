@@ -213,6 +213,16 @@
     return landing.getBoundingClientRect().top + scrollY;
   }
 
+  collection.addEventListener('focusin', ({ target }) => {
+    if (!reveal.hasAttribute('data-scroll-reveal')) return;
+    const end = pinDistance();
+    if (scrollY < end) scrollTo({ top: end, behavior: 'instant' });
+    const { top, bottom } = target.getBoundingClientRect();
+    if (top < 80 || bottom > innerHeight - 16) {
+      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  });
+
   function trackPortalOrigin() {
     const folder = stage.querySelector('.skills-folder-rig');
     const layoutTop = node => {
@@ -301,7 +311,8 @@
       }),
       track(timing.collectionStart, timing.collectionEnd, fraction => {
         collection.style.opacity = fraction;
-        collection.style.visibility = fraction > 0 ? 'visible' : 'hidden';
+        collection.style.pointerEvents = fraction > .5 ? 'auto' : 'none';
+        collection.style.setProperty('--cards-hit', fraction > .5 ? 'auto' : 'none');
       }),
       track(timing.heroStart, timing.end, fraction => {
         const recede = easeHero(fraction);

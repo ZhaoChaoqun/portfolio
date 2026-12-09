@@ -8,7 +8,7 @@
 .rc-chain-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .rc-chain-svg text { font-family: var(--zh); fill: #181818; dominant-baseline: central; }
 .rc-chain-svg .rc-row { font-size: 14px; font-weight: 500; fill-opacity: .8; }
-.rc-chain-svg .rc-row-en { fill: #f37053; font-family: var(--en); font-size: 10px; font-weight: 600; letter-spacing: .12em; }
+.rc-chain-svg .rc-row-en { fill: var(--v2-annotation); font-family: var(--en); font-size: 10px; font-weight: 600; letter-spacing: .12em; }
 .rc-chain-svg .rc-t { font-size: 13px; fill-opacity: .68; text-anchor: middle; }
 .rc-chain-svg .rc-stage { font-size: 14px; font-weight: 500; fill-opacity: .9; text-anchor: middle; }
 .rc-chain-svg .rc-num { font-family: var(--en); font-size: 11px; font-weight: 600; fill-opacity: .7; text-anchor: middle; transition: fill .3s ease, fill-opacity .3s ease; }
@@ -94,7 +94,7 @@
   .rc-lp-list b, .rc-chain-list li b { color: #181818; font-size: 14px; font-weight: 500; }
   .rc-lp-list span { color: rgba(24, 24, 24, .62); font-size: 13px; font-weight: 300; line-height: 1.6; }
 }
-.rc-chain-list .rc-chain-fb b { color: #f37053; }
+.rc-chain-list .rc-chain-fb b { color: var(--v2-annotation); }
 .rc-steps--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 560px) { .rc-steps--2 { grid-template-columns: 1fr; } }
 .rc-lp-svg .rc-lp-fb { fill: none; stroke: #f37053; stroke-width: .75px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }

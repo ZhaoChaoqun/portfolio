@@ -16,7 +16,6 @@
   --skills-max: 1360px;
   --skills-display: var(--en);
   --skills-bricolage: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --skills-ease: cubic-bezier(.22, 1, .36, 1);
   background: var(--skills-paper);
   color: var(--skills-ink);
   font-weight: 400;
@@ -32,8 +31,8 @@
   --folder-start: 0;
   --portal-start: .35;
   --portal-end: .85;
-  --collection-fade-start: .89;
-  --collection-fade-end: .97;
+  --collection-fade-start: .85;
+  --collection-fade-end: .91;
   /* rAF equivalents of the native 86% keyframe and its two easings. */
   --portal-round-end: .86;
   --portal-round-scale: .991;
@@ -206,8 +205,12 @@
   html:has([data-scroll-reveal]) { scroll-padding-top: 0; }
   [data-scroll-reveal] .skills-collection {
     opacity: 0;
-    visibility: hidden;
-    pointer-events: auto;
+    pointer-events: none;
+  }
+  [data-scroll-reveal] .skills-collection:focus-within {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    animation: none;
   }
   [data-scroll-reveal] .skills-playground {
     --portal-gap: calc(1 - var(--portal-scale));
@@ -253,9 +256,14 @@
 }
 
 @keyframes skills-fade-collection {
-  from { opacity: 0; visibility: hidden; }
-  to { opacity: 1; visibility: visible; }
+  from { opacity: 0; pointer-events: none; --cards-hit: none; }
+  /* Keep the exact midpoint non-interactive without changing the opacity curve. */
+  50% { pointer-events: none; --cards-hit: none; }
+  50.0001% { pointer-events: auto; --cards-hit: auto; }
+  to { opacity: 1; pointer-events: auto; --cards-hit: auto; }
 }
+/* Cover controls opt back into hits explicitly, so they must follow the collection's visibility too. */
+.skills-collection .preview-motion-host > .case-motion-control { pointer-events: var(--cards-hit, auto); }
 @keyframes skills-turn-page {
   0% {
     transform: scale(var(--portal-scale));
@@ -304,8 +312,9 @@
   display: grid;
   place-items: center;
   width: max(40px, calc(clamp(48px, 5vw, 80px) * .7));
-  min-height: 40px;
-  border-radius: 999px;
+  min-height: 44px;
+  border-radius: var(--v2-radius-pill);
+  transition: background-color var(--v2-feedback) var(--v2-ease-out);
 }
 .skills-open svg { width: calc(var(--chevron-width) * .7); animation: skills-chevron 2.45s ease-in-out infinite; }
 @keyframes skills-chevron {
@@ -473,7 +482,7 @@
 .skills-pile[data-moving] .skills-pill { will-change: transform; }
 
 .skills-collection {
-  padding: clamp(92px, 11vw, 148px) var(--skills-edge) clamp(72px, 8vw, 115px);
+  padding: var(--v2-section-near) var(--skills-edge) var(--v2-group);
   background: #fff;
   font-family: var(--zh);
 }
@@ -481,46 +490,78 @@
 .skills-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(56px, 7vw, 105px);
+  gap: var(--v2-section-near);
   max-width: 1200px;
   margin-inline: auto;
 }
 
-.skills-card { position: relative; border-radius: 16px; }
-.skills-card:has(.link-arrow:focus-visible) { outline: 2px solid rgba(49, 95, 203, .5); outline-offset: 6px; }
+.skills-card { position: relative; border-radius: var(--v2-radius-card); }
+[data-scroll-reveal] .skills-card { scroll-margin-block-start: 84px; }
+
+@media (min-width: 741px) {
+  .skills-grid {
+    /* The taller 8:5 cover sets the shared width at 62% of the viewport height. */
+    max-width: min(1200px, 99.2svh);
+  }
+}
 
 .skills-media {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid rgb(0 0 0 / .06);
-  border-radius: 16px;
+  border: var(--v2-hairline);
+  border-radius: var(--v2-radius-card);
   background: #eceef2;
-  transition: transform 320ms var(--skills-ease);
+  transition: transform var(--v2-hover) var(--v2-ease-out);
 }
 
-.skills-card:is(:hover, :focus-within) .skills-media {
-  transform: translateY(-3px);
-  box-shadow: 0 9px 24px #1c2b481c;
-}
+.skills-card:focus-within .skills-media { border-color: var(--v2-accent); }
 
 .skills-card-copy {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 12px;
+  column-gap: var(--v2-space-5);
   align-items: end;
-  padding: 20px 1px 0;
+  padding-top: var(--v2-space-4);
 }
 
 .skills-card h3 {
   font-size: clamp(24px, 2.22vw, 32px);
-  font-weight: 630;
+  color: var(--v2-primary);
+  font-weight: 600;
   line-height: 1.18;
-  letter-spacing: -.045em;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
 }
 
-.skills-card-copy p { margin-top: 5px; color: #424242; font-size: clamp(16px, 1.22vw, 18px); font-weight: 400; line-height: 1.55; text-wrap: pretty; }
-.skills-card-note { white-space: nowrap; }
+.skills-card-copy p {
+  max-inline-size: var(--v2-measure);
+  margin-top: var(--v2-space-2);
+  color: var(--v2-secondary);
+  font: 400 var(--v2-body) var(--v2-prose);
+  line-break: strict;
+  text-wrap: pretty;
+}
+.skills-card-note > span { white-space: nowrap; }
+.skills-page :is(.skills-open, .skills-footer-top, .skill-cta):focus-visible {
+  outline: 2px solid var(--v2-accent);
+  outline-offset: 3px;
+}
+.skills-open:is(:focus-visible, :active) { background: #f0eeea; }
+.skills-page .link-arrow.skill-cta {
+  font: 500 var(--v2-ui) var(--v2-sans);
+  transition: background-color var(--v2-feedback) var(--v2-ease-out), border-color var(--v2-feedback) var(--v2-ease-out);
+}
+.skills-page .link-arrow.skill-cta svg { transition: rotate var(--v2-hover) var(--v2-ease-out); }
+.skills-page .link-arrow.skill-cta:focus-visible svg { rotate: -10deg; }
+@media (hover: hover) and (pointer: fine) {
+  .skills-open:hover { background: #f0eeea; }
+  .skills-card:hover .skills-media {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px #1c2b481c;
+  }
+  .skills-page .link-arrow.skill-cta:hover svg { rotate: -10deg; }
+}
 
 @media (max-width: 740px) {
   .skills-reveal { --skills-pin: calc(var(--skills-screen) * 1.4); --portal-origin-y: 13%; }
@@ -556,7 +597,9 @@
   .skills-shape--hill { --x: -35%; --y: 81%; --size: 104%; }
   .skills-shape--bloom { --x: 55%; --y: 72%; --size: 79%; }
   .skills-shape--round-flower { --x: 42%; --y: 80%; --size: 27%; }
-  .skills-card-copy { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding-top: 14px; }
+  .skills-card-copy { grid-template-columns: minmax(0, 1fr); row-gap: var(--v2-space-3); }
+  .skills-card-copy p { text-wrap: balance; }
+  .skills-collection { padding-bottom: var(--v2-group-near); }
   .skills-pile { min-block-size: clamp(206px, 55vw, 232px); }
   .skills-pill { --pill-height: 44px; }
   .skills-pill[data-wide] { display: none; }
@@ -609,8 +652,9 @@
   .skills-page .skills-flap,
   .skills-page .skills-flap-shade,
   .skills-page .skills-file { animation: none; }
-  .skills-page .skills-media { transition: none; }
-  .skills-card:is(:hover, :focus-within) .skills-media { transform: none; }
+  .skills-page :is(.skills-open, .skills-media, .link-arrow.skill-cta, .link-arrow.skill-cta svg) { transition: none; }
+  .skills-card:hover .skills-media { transform: none; }
+  .skills-page .link-arrow.skill-cta:is(:hover, :focus-visible) svg { rotate: none; }
   .skills-flap { transform: rotateX(-44deg); }
   .skills-flap-shade { opacity: .43; }
   .skills-file { transform: translateY(var(--file-lift)) rotate(var(--file-angle)); }
