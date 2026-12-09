@@ -1,0 +1,68 @@
+@font-face {
+  font-family: "Cover Bricolage";
+  src: url("fonts/bricolage-cover-800.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+.skill-cover {
+  --cv-paper: #5058d9;
+  --cv-ink: #ceed78;
+}
+
+.skill-cover[data-skill-cover="video"] {
+  --cv-paper: #ffda57;
+  --cv-ink: #332043;
+}
+
+.sk-card .skill-cover, .skills-card .skill-cover {
+  padding: 0;
+  background: var(--cv-paper);
+  color: var(--cv-ink);
+}
+
+.skills-card--ea .skill-cover { aspect-ratio: 8 / 5; }
+
+.skill-cover > .cv-poster, .skill-cover > .cv-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.skill-cover.cv-ready > .cv-poster { opacity: 0; }
+.skill-cover:not(.cv-ready) > .cv-art { opacity: 0; }
+
+.cv-art {
+  fill: currentColor;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cv-meta {
+  font: 500 36px ui-monospace, "SF Mono", Consolas, monospace;
+  letter-spacing: .04em;
+}
+
+.cv-token-label { font: 600 35px ui-monospace, "SF Mono", Consolas, monospace; }
+.cv-rule { stroke: currentColor; stroke-opacity: .56; stroke-width: 1.5; }
+.cv-lead { font: italic 300 83px "Fraunces", Georgia, serif; word-spacing: .07em; }
+[data-skill-cover="video"] .cv-lead { font-size: 78px; }
+.cv-display, .cv-credit { font-family: "Cover Bricolage", system-ui, sans-serif; font-weight: 800; }
+.cv-credit { font-size: 38px; letter-spacing: -.02em; }
+.cv-credit-italic { font: italic 300 40px "Fraunces", Georgia, serif; }
+.cv-button-outline { transform-box: fill-box; transform-origin: center; }
+[data-skill-cover="ea"] .cv-enter--third { --cv-enter-offset: 5px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cv-seen .cv-enter { animation: cv-enter .8s cubic-bezier(.2,.68,.27,1) both; }
+  .cv-seen .cv-enter--second { animation-delay: .11s; }
+  .cv-seen .cv-enter--third { animation-delay: .23s; }
+  .skill-cover:not(.cv-playing) .cv-enter { animation-play-state: paused; }
+  .cv-playing :is(.cv-film, .cv-token, .cv-cursor, .cv-button-outline) { will-change: transform; }
+}
+
+@keyframes cv-enter { from { opacity: 0; transform: translateY(var(--cv-enter-offset, 14px)); } }
