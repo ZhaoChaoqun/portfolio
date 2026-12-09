@@ -1099,3 +1099,7 @@ html:has(body.wx) { background: #f7f8f9; }
 .about-main :is(.approach, .impact, .about-outro) { border-top: 0; }
 .about-main .approach, .about-main .impact { padding-block: clamp(80px, 9vw, 120px); }
 .about-main .impact { background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+/* About body copy: lighter weight and tone, consistent across sections */
+.about-main { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.about-bio p:not(.lead) { font-weight: 300; color: rgba(20, 20, 19, .72); }
+.about-main :is(.approach-grid p, .impact-item .detail, .journey-node ul) { font-weight: 300; color: rgba(20, 20, 19, .72); }
