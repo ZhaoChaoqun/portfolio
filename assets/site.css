@@ -1103,3 +1103,5 @@ html:has(body.wx) { background: #f7f8f9; }
 .about-main { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 .about-bio p:not(.lead) { font-weight: 300; color: rgba(20, 20, 19, .72); }
 .about-main :is(.approach-grid p, .impact-item .detail, .journey-node ul) { font-weight: 300; color: rgba(20, 20, 19, .72); }
+/* journey nodes: one flowing paragraph each, fill lines naturally (no balance / pretty pulling breaks early) */
+.journey-node .journey-copy { margin: 0; font-family: var(--zh); font-size: 13.5px; font-weight: 300; line-height: 2; color: rgba(20, 20, 19, .72); text-wrap: wrap; word-break: normal; line-break: strict; }
