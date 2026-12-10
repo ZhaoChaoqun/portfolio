@@ -26,10 +26,6 @@
   overflow: visible;
 }
 .wx-sc-comparison .wx-float-shot > picture { display: block; }
-@media (width > 760px) {
-  .wx-sc-comparison > .wx-float-shot { width: 75%; }
-  .wx-sc-board { justify-self: end; }
-}
 @media (max-width: 760px) {
   .wx-sc-comparison {
     gap: var(--v2-space-2);
