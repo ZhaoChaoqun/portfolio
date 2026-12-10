@@ -1,11 +1,17 @@
-/* Stacked carousel after the reference "交付内容" switcher: one front slide, two receding neighbours. */
+/* Stacked carousel after the reference "交付内容" switcher, as one proportional composition:
+   front card 68.5% of the board, side cards at .72 with their outer edge 7% in from the board edge. */
+@property --wx-m-top { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --wx-m-bot { syntax: "<number>"; inherits: true; initial-value: 1; }
 .wx-carousel {
+  --wx-c-front: 68.5%;
   --wx-c-side-scale: .72;
-  --wx-c-side-shift: 252px;
-  /* Drop as a share of the side card height: 0.36·H + drop stays under half the shortest front card. */
+  /* Side centre offset in front-card widths: (50% - 7% - 0.72 × 68.5% / 2) / 68.5%. */
+  --wx-c-side-shift: 26.77%;
+  /* Drop as a share of the side card's own height; 0.36·H + drop stays under half the shortest front card. */
   --wx-c-side-y: 8.5%;
+  /* Tallest card (2400×1611 at 68.5%) plus a 3.7% buffer, as a ratio of board width. */
+  --wx-c-track-ratio: .4968;
   position: relative;
-  /* Everything scales with the board: 64px top/bottom at a 1080px board. */
   padding: 5.926% 0;
   background: #5e8fff center / cover no-repeat;
   background-image: url("img/wx-more-bg-1200.jpg?v=1");
@@ -17,7 +23,7 @@
 .wx .solution--stack > .wx-sub + .wx-carousel { margin-top: var(--v2-space-4); }
 .wx-carousel-track {
   position: relative;
-  height: var(--wx-c-track-h, 536px);
+  aspect-ratio: 1 / var(--wx-c-track-ratio);
   outline: none;
   touch-action: pan-y;
 }
@@ -25,28 +31,35 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 68.5%;
+  width: var(--wx-c-front);
   aspect-ratio: var(--wx-c-ar, 2400 / 1611);
   margin: 0;
   overflow: hidden;
   border-radius: 20px;
   opacity: 0;
   pointer-events: none;
+  --wx-m-top: .6;
+  --wx-m-bot: .1;
   transform: translate(-50%, -50%) translateY(80px) scale(.8);
   transform-origin: center;
   backface-visibility: hidden;
-  contain: layout paint;
   will-change: transform, opacity;
-  transition: opacity .36s ease, transform .46s cubic-bezier(.16, 1, .3, 1);
+  transition: opacity .36s ease, transform .46s cubic-bezier(.16, 1, .3, 1), --wx-m-top .36s ease, --wx-m-bot .36s ease;
+}
+.wx-carousel-slide img {
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--wx-m-top)), rgb(0 0 0 / var(--wx-m-bot)));
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--wx-m-top)), rgb(0 0 0 / var(--wx-m-bot)));
 }
 .wx-carousel-slide.is-active {
   z-index: 3;
   opacity: 1;
   pointer-events: auto;
+  --wx-m-top: 1;
+  --wx-m-bot: 1;
   box-shadow: 0 12px 28px rgba(38, 32, 26, .06);
   transform: translate(-50%, -50%) scale(1);
 }
-.wx-carousel-slide:is(.is-prev, .is-next) { z-index: 1; opacity: .48; }
+.wx-carousel-slide:is(.is-prev, .is-next) { z-index: 1; opacity: 1; }
 .wx-carousel-slide.is-prev {
   transform: translate(calc(-50% - var(--wx-c-side-shift)), calc(-50% + var(--wx-c-side-y))) scale(var(--wx-c-side-scale));
 }
@@ -94,8 +107,8 @@
 .wx-carousel-button:focus:not(:focus-visible) { outline: none; }
 .wx-carousel-button:focus-visible, .wx-carousel-track:focus-visible { outline: 2px solid var(--v2-accent); outline-offset: 3px; }
 @media (max-width: 760px) {
-  .wx-carousel { padding-block: 8%; }
-  .wx-carousel-slide { width: 86%; }
+  /* Front 86%, side outer edge 4% in: (50% - 4% - 0.72 × 86% / 2) / 86%. */
+  .wx-carousel { --wx-c-front: 86%; --wx-c-side-shift: 17.49%; --wx-c-track-ratio: .6273; padding-block: 8%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wx-carousel-slide, .wx-carousel-button { transition: none; }

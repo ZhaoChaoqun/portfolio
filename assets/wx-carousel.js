@@ -17,13 +17,7 @@
   };
   const setScroll = (slide, v) => slide.style.setProperty('--wx-c-scroll', `${Math.round(v)}px`);
 
-  const layout = () => {
-    const s = slides[active];
-    const scale = parseFloat(getComputedStyle(root).getPropertyValue('--wx-c-side-scale')) || .72;
-    root.style.setProperty('--wx-c-side-shift', `${Math.round(Math.max(0, (track.clientWidth - s.offsetWidth * scale) / 2))}px`);
-    // Track holds the tallest card so heights never jump between slides.
-    root.style.setProperty('--wx-c-track-h', `${Math.round(Math.max(...slides.map((x) => x.offsetHeight)) + 40)}px`);
-  };
+
 
   const update = (dir, announce) => {
     root.classList.toggle('is-forward', dir === 'forward');
@@ -41,7 +35,6 @@
       setScroll(s, 0);
     });
     if (announce) status.textContent = `第 ${active + 1} 张，共 ${n} 张`;
-    requestAnimationFrame(layout);
   };
   const go = (step) => {
     active = (active + step + n) % n;
@@ -94,6 +87,5 @@
   });
   track.addEventListener('pointercancel', () => { x0 = null; });
 
-  addEventListener('resize', layout, { passive: true });
   update();
 })();

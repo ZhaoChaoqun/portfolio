@@ -245,3 +245,47 @@ body .lx-glassref :is(.gr-img, .gr-img .mm-shell, .gr-img img) { border-radius: 
 }
 .case-page.case-v2.lx .lx-loop-link { border-radius: 12px; background: none; box-shadow: none; }
 .case-page.case-v2.lx .lx-loop-link:focus:not(:focus-visible) { outline: none; }
+
+/* Closing statements stay centred; outranks the body-text start alignment. */
+body.case-page .case-main :is(.closing, .lx-closing) p { text-align: center !important; }
+
+/* Text links keep a 44px hit area but sit 20px closer to the copy above. */
+.home main .link-arrow:not(.skill-cta) { margin-top: -8px; }
+.home main .lab-head .link-arrow:not(.skill-cta) { margin-top: 8px; }
+
+/* Skill CTAs read as the same quiet text link as the home "View details". */
+body .link-arrow.skill-cta.skill-cta {
+  gap: var(--v2-space-2);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--v2-secondary);
+  font: 300 13px/18px var(--v2-sans);
+  text-wrap: nowrap;
+  transition: none;
+}
+body .link-arrow.skill-cta svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: currentColor;
+  rotate: none !important;
+  transition: transform var(--v2-hover) var(--v2-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  body .link-arrow.skill-cta:hover,
+  .home .sk-card:hover .link-arrow.skill-cta { color: #000; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
+  body .link-arrow.skill-cta:hover svg,
+  .home .sk-card:hover .link-arrow.skill-cta svg { transform: translateX(3px); }
+}
+body .link-arrow.skill-cta:focus-visible { color: #000; }
+.home .sk-card .link-arrow.skill-cta { margin-top: -18px; }
+
+/* Skills page: more air under the covers and above the keyword pile. */
+.skills-page .skills-card-copy { padding-top: clamp(28px, 3.2vw, 46px); }
+.skills-page .skills-pile { margin-top: clamp(40px, 5.6vw, 80px); }
