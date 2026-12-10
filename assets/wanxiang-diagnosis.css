@@ -21,6 +21,15 @@
   margin-block: 24px 30px;
   text-align: center;
 }
+.wx .wx-sc-comparison > .wx-float-shot {
+  --wx-shot-radius-x: 2.02%;
+  overflow: visible;
+}
+.wx-sc-comparison .wx-float-shot > picture { display: block; }
+@media (width > 760px) {
+  .wx-sc-comparison > .wx-float-shot { width: 75%; }
+  .wx-sc-board { justify-self: end; }
+}
 @media (max-width: 760px) {
   .wx-sc-comparison {
     gap: var(--v2-space-2);
@@ -32,7 +41,7 @@
 .wx .wx-split > .wx-float-shot { width: 100%; overflow: visible; }
 .wx .wx-float-shot > picture > img {
   /* Match the WebP's alpha corners for the opaque JPEG fallback. */
-  border-radius: 2.05% / var(--wx-shot-radius-y) !important;
+  border-radius: var(--wx-shot-radius-x, 2.05%) / var(--wx-shot-radius-y) !important;
   filter:
     drop-shadow(0 1px 2px rgb(0 0 0 / .02))
     drop-shadow(0 10px 28px rgb(0 0 0 / .03))
