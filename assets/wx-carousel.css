@@ -1,19 +1,22 @@
 /* Stacked carousel after the reference "交付内容" switcher: one front slide, two receding neighbours. */
 .wx-carousel {
-  --wx-c-slide-w: min(800px, calc(100vw - 36px));
-  --wx-c-slide-h: calc(var(--wx-c-slide-w) * .62);
   --wx-c-side-scale: .72;
   --wx-c-side-shift: 252px;
   --wx-c-side-y: 70px;
   position: relative;
-  width: 100%;
-  max-width: 960px;
-  margin: var(--v2-space-4) auto 0;
+  /* Same cool grey board the other Wanxiang screenshots are composed on. */
+  --wx-c-pad: clamp(24px, 5.2vw, 60px);
+  padding: var(--wx-c-pad);
+  background:
+    radial-gradient(60% 70% at 55% 45%, rgb(255 255 255 / .38), transparent 70%),
+    linear-gradient(90deg, #e3e3e3 0%, #e5e6e8 30%, #e8e9ed 55%, #e4e7ec 78%, #dde0e5 100%);
 }
 .wx .solution--stack > .wx-sub + .wx-carousel { margin-top: var(--v2-space-4); }
 .wx-carousel-track {
   position: relative;
-  height: var(--wx-c-track-h, calc(var(--wx-c-slide-h) + 40px));
+  max-width: 960px;
+  margin-inline: auto;
+  height: var(--wx-c-track-h, 536px);
   outline: none;
   touch-action: pan-y;
 }
@@ -21,8 +24,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--wx-c-slide-w);
-  height: var(--wx-c-slide-h);
+  width: min(800px, 100%);
+  aspect-ratio: 1 / .62;
   margin: 0;
   overflow: hidden;
   border-radius: 20px;
@@ -81,18 +84,16 @@
   cursor: pointer;
   transition: color .2s ease, transform .2s ease;
 }
-.wx-carousel-button.prev { left: -22px; }
-.wx-carousel-button.next { right: -22px; }
+.wx-carousel-prev { left: max(4px, calc(50% - 502px), calc(var(--wx-c-pad) - 22px)); }
+.wx-carousel-next { right: max(4px, calc(50% - 502px), calc(var(--wx-c-pad) - 22px)); }
 .wx-carousel-button svg { display: block; }
-.wx-carousel-button.prev svg { transform: rotate(180deg); }
+.wx-carousel-prev svg { transform: rotate(180deg); }
 .wx-carousel-button:hover { color: #413b36; transform: translateY(-50%) scale(1.04); }
 .wx-carousel-button:active { box-shadow: 0 6px 14px rgba(38, 32, 26, .06); transform: translateY(-50%) scale(.94); }
 .wx-carousel-button:focus:not(:focus-visible) { outline: none; }
 .wx-carousel-button:focus-visible, .wx-carousel-track:focus-visible { outline: 2px solid var(--v2-accent); outline-offset: 3px; }
 @media (max-width: 860px) {
   .wx-carousel { --wx-c-side-y: 40px; }
-  .wx-carousel-button.prev { left: -6px; }
-  .wx-carousel-button.next { right: -6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wx-carousel-slide, .wx-carousel-button { transition: none; }

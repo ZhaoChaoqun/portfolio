@@ -3,8 +3,8 @@
   if (!root) return;
   const track = root.querySelector('.wx-carousel-track');
   const slides = [...track.querySelectorAll('.wx-carousel-slide')];
-  const prev = root.querySelector('.wx-carousel-button.prev');
-  const next = root.querySelector('.wx-carousel-button.next');
+  const prev = root.querySelector('.wx-carousel-prev');
+  const next = root.querySelector('.wx-carousel-next');
   const status = root.querySelector('.wx-carousel-status');
   const n = slides.length;
   let active = 0;
@@ -20,7 +20,7 @@
   const layout = () => {
     const s = slides[active];
     const scale = parseFloat(getComputedStyle(root).getPropertyValue('--wx-c-side-scale')) || .72;
-    root.style.setProperty('--wx-c-side-shift', `${Math.round(Math.max(0, (root.clientWidth - s.offsetWidth * scale) / 2))}px`);
+    root.style.setProperty('--wx-c-side-shift', `${Math.round(Math.max(0, (track.clientWidth - s.offsetWidth * scale) / 2))}px`);
     root.style.setProperty('--wx-c-track-h', `${Math.round(s.offsetHeight + 40)}px`);
   };
 
