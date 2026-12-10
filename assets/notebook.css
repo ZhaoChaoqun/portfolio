@@ -66,7 +66,7 @@ body.nbp .case-main.nb { width: min(1120px, calc(100% - clamp(40px, 10vw, 160px)
 .nb .nb-cta svg { width: 18px; height: 18px; }
 .nb .nb-cta:hover { background: #000; transform: translateY(-1px); }
 .nb .nb-link { display: inline-flex; align-items: center; gap: 6px; height: 48px; color: var(--nb-blue); font-size: 15px; font-weight: 500; }
-.nb .nb-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.nb .nb-link:hover { color: #000; text-decoration: none; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
 /* stage */
 .nb .nb-stage { position: relative; width: 100%; margin-top: var(--s5); padding: var(--s4) 0 var(--s5); }
 .nb .nb-laptop { position: relative; z-index: 2; width: 62%; margin: 0 auto; transform: rotate(-1.5deg); }

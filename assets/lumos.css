@@ -702,63 +702,6 @@ html:has(body.lx) { background: #fdfdfe; }
 .lx .lx-gallery--stack .lx-shot { aspect-ratio: auto; height: auto; border-radius: 12px; }
 .lx-gallery--stack .lx-shot img { width: 100%; height: auto; }
 .lx .lx-gallery--stack .lx-fw-std .lx-shot.lx-evidence-shot { padding: 0; background: transparent; }
-.lx-cot-figure { display: grid; gap: var(--v2-space-4); }
-.lx-cot-figure .lx-shot { position: relative; }
-.lx-cot-markers {
-  position: absolute;
-  inset: 0 0 10% 3%;
-  display: grid;
-  grid-template-rows: repeat(4, 1fr);
-  align-items: start;
-  justify-items: start;
-  pointer-events: none;
-}
-.lx-cot-markers span {
-  position: relative;
-  top: 35%;
-  color: var(--v2-primary);
-  font: 500 var(--v2-meta) var(--v2-sans);
-}
-.lx-cot-key { align-self: start; }
-.lx-cot-key ul {
-  display: grid;
-  gap: var(--v2-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--v2-primary);
-  font: 500 var(--v2-compact) var(--v2-prose);
-}
-.lx-cot-key li { display: flex; align-items: baseline; gap: var(--v2-space-2); }
-.lx-cot-key li span {
-  min-width: 4ch;
-  color: var(--v2-tertiary);
-  font: 500 var(--v2-meta) var(--v2-sans);
-  font-variant-numeric: tabular-nums;
-}
-@media (min-width: 761px) {
-  .lx-cot-figure {
-    grid-template-columns: min(55vw, 640px, 63svh) minmax(0, 240px);
-    column-gap: clamp(24px, 4vw, 56px);
-  }
-  .lx-cot-key { position: sticky; top: 56px; }
-}
-@media (max-width: 760px) {
-  .lx-cot-figure { display: flex; flex-direction: column; gap: var(--v2-space-2); }
-  .lx-cot-figure .lx-cot-key {
-    position: sticky;
-    top: var(--lx-chapter-bottom, 108px);
-    z-index: 1;
-    order: -1;
-    align-self: stretch;
-    margin: 0;
-    padding-block: var(--v2-space-2);
-    background: var(--c-paper);
-    border-bottom: var(--v2-hairline);
-  }
-  .lx-cot-key ul { display: flex; flex-wrap: wrap; gap: var(--v2-space-2) var(--v2-space-3); }
-  .lx-cot-key li span { min-width: 0; }
-}
 @media (max-width: 560px) { #ix-f > h3 .nw { white-space: nowrap; } }
 .lx .lx-home-q .lx-shot.lx-evidence-shot { padding: 0; background: transparent; border-radius: 12px; aspect-ratio: auto; height: auto; }
 .lx-home-q .lx-shot img { width: 100%; height: auto; }
@@ -873,3 +816,5 @@ html:has(body.lx) { background: #fdfdfe; }
 .lx .lx-comp .lx-comp-items { margin: 2px 0 0; overflow: hidden; color: var(--v2-secondary); font-size: 13px; font-weight: 300; line-height: 1.6; white-space: nowrap; text-overflow: ellipsis; }
 /* .nw only controls wrapping; never inherit label styles from parent span rules */
 .lx :is(p, h3, h4, small, dd, li) .nw { color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+
+.lx .lx-hero-cover { margin: 42px 0 0; }

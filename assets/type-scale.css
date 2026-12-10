@@ -102,14 +102,14 @@ body { font: 400 var(--v2-body) var(--en); }
   max-width: none !important;
   min-inline-size: 0;
   justify-self: stretch;
-  text-align: justify;
+  text-align: start;
   text-wrap: pretty !important;
   word-break: normal !important;
   overflow-wrap: anywhere !important;
   line-break: strict;
 }
 :is(.case-page.case-v2 :is(.lx-closing, .closing), .nb .nb-closing, .wk .wk-closing) p {
-  text-align-last: center;
+  text-align: center;
 }
 .prose-end { white-space: nowrap; }
 
@@ -198,9 +198,6 @@ span.prose-end {
   font-weight: 300;
 }
 
-@media (min-width: 1280px) {
-  .case-page .prose-column { max-inline-size: 740px; }
-}
 
 /* Strip the media frame without changing control chrome or illustrated devices. */
 body :is(
@@ -213,3 +210,38 @@ body :is(
   border-radius: 0 !important;
   box-shadow: none !important;
 }
+
+.case-page.case-v2.lx .lx-comp .lx-comp-items { word-break: keep-all !important; }
+
+/* Owner-requested exception to borderless media: the three LUMOS glass references keep a 20px radius. */
+body .lx-glassref :is(.gr-img, .gr-img .mm-shell, .gr-img img) { border-radius: 20px !important; }
+.case-page .lx-glassref figcaption { margin-top: calc(clamp(16px, 2.2vw, 30px) + 20px); }
+@media (max-width: 560px) { .case-page .lx-glassref figcaption { margin-top: 32px; } }
+
+/* Extra air between the bridge statement and the first case story. */
+.home section.stories { padding-top: clamp(56px, 7vw, 100px); }
+
+/* Hero tags sit centred in their thirds. */
+.home .hx-tags { justify-items: center; }
+.home .hx-tags li, .home .hx-tags li + li { padding-left: 0; white-space: nowrap; }
+
+/* Agent Skills head starts at the container edge, aligned with the cards below. */
+.home .lab-head { grid-template-columns: minmax(0, 1fr); }
+.home .lab-head > div:only-child { grid-column: auto; }
+.home .lab-head h2 + p { max-width: none; }
+
+/* LUMOS loop: a quiet filled node on hover/keyboard focus; no accent ring or frame. */
+.case-page.case-v2.lx .lx-loop .node {
+  transition: background-color 250ms var(--v2-ease-out), border-color 250ms var(--v2-ease-out), color 250ms var(--v2-ease-out);
+}
+.case-page.case-v2.lx .lx-loop li:focus-within:not(:has(.lx-loop-link:focus-visible)) .node {
+  border-color: rgba(24, 24, 24, .2);
+  color: var(--v2-tertiary);
+}
+.case-page.case-v2.lx .lx-loop li:is(:hover, :has(.lx-loop-link:focus-visible)) .node {
+  border-color: #181818;
+  background: #181818;
+  color: #fff;
+}
+.case-page.case-v2.lx .lx-loop-link { border-radius: 12px; background: none; box-shadow: none; }
+.case-page.case-v2.lx .lx-loop-link:focus:not(:focus-visible) { outline: none; }

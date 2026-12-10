@@ -413,7 +413,7 @@
   white-space: nowrap;
   font-weight: 300;
 }
-.skills-footer-top:hover { text-decoration: underline; text-underline-offset: .23em; }
+.skills-footer-top:hover { color: #000; text-decoration: none; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
 .skills-footer-top span { margin-inline-start: 4px; }
 
 .skills-pile {

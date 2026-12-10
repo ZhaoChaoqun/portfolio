@@ -209,7 +209,7 @@ button { font: inherit; }
 .contact-list a, .contact-list div { display: grid; gap: 8px; }
 .contact-list span { color: rgba(247, 243, 235, .48); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
 .contact-list strong { color: #fff; font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; }
-.contact-list a:hover strong { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.contact-list a:hover strong { text-decoration: none; }
 
 /* ---------- About ---------- */
 .about-page { --about-paper: #f0eee7; --about-ink: var(--v2-primary); --about-line: rgba(20, 20, 19, .18); --about-edge: clamp(24px, 7.2vw, 104px); background: var(--about-paper); color: var(--about-ink); }
@@ -226,7 +226,7 @@ button { font: inherit; }
 .about-contact { display: inline-flex; align-items: baseline; gap: 14px; margin-top: 28px; padding-top: 18px; border-top: .5px solid var(--about-line); font-size: 14px; }
 .about-contact span { font-family: var(--en); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .6; }
 .about-contact a { font-family: var(--en); font-size: 17px; letter-spacing: .03em; }
-.about-contact a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.about-contact a:hover { color: #000; text-decoration: none; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
 .about-card { align-self: center; }
 .about-card .face { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; background: radial-gradient(circle at 30% 22%, #3c3a36, #1d1c1a 70%); color: #f0eee7; }
 .about-card .face b { font-family: var(--serif); font-size: clamp(150px, 18vw, 250px); font-weight: 400; font-style: italic; line-height: 1; letter-spacing: -.06em; transform: translateY(-4%); }
@@ -1366,15 +1366,11 @@ html:has(body.wx) { background: #f7f8f9; }
   outline-offset: 3px;
 }
 .case-page.case-v2 :is(.back, .case-main a):focus-visible,
-.case-page.case-v2 :is(.back, .case-main a):active {
-  color: var(--v2-accent);
-  text-decoration: underline;
-  text-underline-offset: .22em;
-}
+.case-page.case-v2 :is(.back, .case-main a):active { color: #000; text-decoration: none; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
 .case-page.case-v2 .case-link-arrow { display: inline-block; }
 .case-page.case-v2 :is(.back svg, .case-link-arrow) { transition: transform var(--v2-hover) var(--v2-ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .case-page.case-v2 :is(.back, .case-main a):hover { color: var(--v2-accent); text-decoration: underline; text-underline-offset: .22em; }
+  .case-page.case-v2 :is(.back, .case-main a):hover { color: #000; text-decoration: none; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
   .case-page.case-v2 .back:is(:hover, :focus-visible) svg { transform: translateX(-3px); }
   .case-page.case-v2 .next .nxt:is(:hover, :focus-visible) .case-link-arrow { transform: translateX(3px); }
   .case-page.case-v2 .next .prev:is(:hover, :focus-visible) .case-link-arrow { transform: translateX(-3px); }
@@ -1419,7 +1415,7 @@ html:has(body.wx) { background: #f7f8f9; }
   .home .bridge { padding-block: 18px 24px; }
   .home .bridge-line { block-size: 14px; margin-block: 8px 12px; }
   .home .bridge-tags { margin-top: 8px; }
-  .home .stories > .story:first-child { align-items: start; }
+  .home .stories > .story:first-child { align-items: center; }
 }
 @media (max-width: 600px) {
   .home .hx { padding-bottom: 40px; }
@@ -1508,20 +1504,12 @@ html:has(body.wx) { background: #f7f8f9; }
   outline-offset: 3px;
 }
 .home .link-arrow:not(.skill-cta):is(:focus-visible, :active),
-.about-main .about-outro a:is(:focus-visible, :active) {
-  color: var(--v2-accent);
-  text-decoration: underline;
-  text-underline-offset: .22em;
-}
+.about-main .about-outro a:is(:focus-visible, :active) { color: #000; text-decoration: none; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
 .home .story:hover .link-arrow svg, .home .link-arrow:not(.skill-cta):hover svg { transform: none; }
 .home .link-arrow:not(.skill-cta):focus-visible svg { transform: translateX(3px); }
 @media (hover: hover) and (pointer: fine) {
   .home :is(.story, .work-index):hover .link-arrow, .home .link-arrow:not(.skill-cta):hover,
-  .about-main .about-outro a:hover {
-    color: var(--v2-accent);
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
+  .about-main .about-outro a:hover { color: #000; text-decoration: none; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
   .home :is(.story, .work-index):hover .link-arrow svg, .home .link-arrow:not(.skill-cta):hover svg { transform: translateX(3px); }
 }
 .home .site-footer {
@@ -1535,7 +1523,7 @@ html:has(body.wx) { background: #f7f8f9; }
 .home .contact-list { gap: var(--v2-space-4); }
 .home .contact-list a { min-block-size: 44px; }
 .home .contact-list a:focus-visible { outline-color: #d9d2c8; }
-.home .contact-list a:focus-visible strong { text-decoration: underline; text-underline-offset: .22em; }
+.home .contact-list a:focus-visible strong { text-decoration: none; }
 
 .about-main {
   --about-body-ink: var(--v2-secondary);
@@ -1595,10 +1583,10 @@ html:has(body.wx) { background: #f7f8f9; }
 }
 .about-main .impact-item > summary:hover::before { opacity: 0; }
 .about-main .impact-item > summary:is(:focus-visible, :active)::before { opacity: 1; }
-.about-main .impact-item > summary:is(:focus-visible, :active) .toggle { color: var(--v2-accent); }
+.about-main .impact-item > summary:is(:focus-visible, :active) .toggle { color: #000; }
 @media (hover: hover) and (pointer: fine) {
   .about-main .impact-item > summary:hover::before { opacity: 1; }
-  .about-main .impact-item > summary:hover .toggle { color: var(--v2-accent); }
+  .about-main .impact-item > summary:hover .toggle { color: #000; }
 }
 .about-main .impact-item h3 {
   color: var(--v2-primary);
