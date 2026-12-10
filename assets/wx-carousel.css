@@ -1,20 +1,22 @@
 /* Stacked carousel after the reference "交付内容" switcher: one front slide, two receding neighbours. */
 .wx-carousel {
-  --wx-c-side-scale: .72;
+  --wx-c-side-scale: .8;
   --wx-c-side-shift: 252px;
   --wx-c-side-y: 70px;
   position: relative;
-  /* Same cool grey board the other Wanxiang screenshots are composed on. */
-  --wx-c-pad: clamp(24px, 5.2vw, 60px);
-  padding: var(--wx-c-pad);
-  background:
-    radial-gradient(60% 70% at 55% 45%, rgb(255 255 255 / .38), transparent 70%),
-    linear-gradient(90deg, #e3e3e3 0%, #e5e6e8 30%, #e8e9ed 55%, #e4e7ec 78%, #dde0e5 100%);
+  --wx-c-pad: clamp(14px, 3.3vw, 36px);
+  padding: clamp(28px, 5vw, 64px) var(--wx-c-pad);
+  background: #5e8fff center / cover no-repeat;
+  background-image: url("img/wx-more-bg-1200.jpg?v=1");
+  background-image: image-set(url("img/wx-more-bg-1200.webp?v=1") type("image/webp"), url("img/wx-more-bg-1200.jpg?v=1") type("image/jpeg"));
+}
+@media (min-width: 1100px), (min-resolution: 2dppx) and (min-width: 600px) {
+  .wx-carousel { background-image: image-set(url("img/wx-more-bg-2400.webp?v=1") type("image/webp"), url("img/wx-more-bg-2400.jpg?v=1") type("image/jpeg")); }
 }
 .wx .solution--stack > .wx-sub + .wx-carousel { margin-top: var(--v2-space-4); }
 .wx-carousel-track {
   position: relative;
-  max-width: 960px;
+  max-width: 1008px;
   margin-inline: auto;
   height: var(--wx-c-track-h, 536px);
   outline: none;
@@ -24,7 +26,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(800px, 100%);
+  width: min(720px, 76%);
   aspect-ratio: 1 / .62;
   margin: 0;
   overflow: hidden;
@@ -45,7 +47,7 @@
   box-shadow: 0 12px 28px rgba(38, 32, 26, .06);
   transform: translate(-50%, -50%) scale(1);
 }
-.wx-carousel-slide:is(.is-prev, .is-next) { z-index: 1; opacity: .48; }
+.wx-carousel-slide:is(.is-prev, .is-next) { z-index: 1; opacity: .6; }
 .wx-carousel-slide.is-prev {
   transform: translate(calc(-50% - var(--wx-c-side-shift)), calc(-50% + var(--wx-c-side-y))) scale(var(--wx-c-side-scale));
 }
@@ -72,8 +74,8 @@
   z-index: 4;
   display: grid;
   place-items: center;
-  width: 41.8px;
-  height: 41.8px;
+  width: 33px;
+  height: 33px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -84,8 +86,8 @@
   cursor: pointer;
   transition: color .2s ease, transform .2s ease;
 }
-.wx-carousel-prev { left: max(4px, calc(50% - 502px), calc(var(--wx-c-pad) - 22px)); }
-.wx-carousel-next { right: max(4px, calc(50% - 502px), calc(var(--wx-c-pad) - 22px)); }
+.wx-carousel-prev { left: max(6px, calc(50% - 520px)); }
+.wx-carousel-next { right: max(6px, calc(50% - 520px)); }
 .wx-carousel-button svg { display: block; }
 .wx-carousel-prev svg { transform: rotate(180deg); }
 .wx-carousel-button:hover { color: #413b36; transform: translateY(-50%) scale(1.04); }
@@ -93,7 +95,8 @@
 .wx-carousel-button:focus:not(:focus-visible) { outline: none; }
 .wx-carousel-button:focus-visible, .wx-carousel-track:focus-visible { outline: 2px solid var(--v2-accent); outline-offset: 3px; }
 @media (max-width: 860px) {
-  .wx-carousel { --wx-c-side-y: 40px; }
+  .wx-carousel { --wx-c-side-y: 34px; }
+  .wx-carousel-slide { width: 78%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wx-carousel-slide, .wx-carousel-button { transition: none; }

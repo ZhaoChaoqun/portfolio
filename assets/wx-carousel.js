@@ -55,7 +55,24 @@
   });
 
   // Over the front slide, the wheel first scrolls the image, then hands back to the page.
+  // Trackpad horizontal swipe: accumulate deltaX, switch once, then cool down to absorb inertia.
+  let accX = 0, coolUntil = 0, idle;
   track.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    clearTimeout(idle);
+    idle = setTimeout(() => { accX = 0; }, 180);
+    const now = performance.now();
+    if (now < coolUntil) { accX = 0; coolUntil = Math.max(coolUntil, now + 150); return; }
+    accX += e.deltaX;
+    if (Math.abs(accX) < 50) return;
+    go(accX > 0 ? 1 : -1);
+    accX = 0;
+    coolUntil = now + 500;
+  }, { passive: false });
+
+  track.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const s = slides[active];
     const r = s.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
