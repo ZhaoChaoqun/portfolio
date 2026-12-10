@@ -5,8 +5,8 @@
   /* Drop as a share of the side card height: 0.36·H + drop stays under half the shortest front card. */
   --wx-c-side-y: 8.5%;
   position: relative;
-  --wx-c-pad: clamp(14px, 5.6vw, 60px);
-  padding: clamp(28px, 5vw, 64px) var(--wx-c-pad);
+  /* Everything scales with the board: 64px top/bottom at a 1080px board. */
+  padding: 5.926% 0;
   background: #5e8fff center / cover no-repeat;
   background-image: url("img/wx-more-bg-1200.jpg?v=1");
   background-image: image-set(url("img/wx-more-bg-1200.webp?v=1") type("image/webp"), url("img/wx-more-bg-1200.jpg?v=1") type("image/jpeg"));
@@ -17,8 +17,6 @@
 .wx .solution--stack > .wx-sub + .wx-carousel { margin-top: var(--v2-space-4); }
 .wx-carousel-track {
   position: relative;
-  max-width: 960px;
-  margin-inline: auto;
   height: var(--wx-c-track-h, 536px);
   outline: none;
   touch-action: pan-y;
@@ -27,7 +25,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(680px, 72%);
+  width: 68.5%;
   aspect-ratio: var(--wx-c-ar, 2400 / 1611);
   margin: 0;
   overflow: hidden;
@@ -87,14 +85,18 @@
   cursor: pointer;
   transition: color .2s ease, transform .2s ease;
 }
-.wx-carousel-prev { left: clamp(24px, 2.6vw, 28px); }
-.wx-carousel-next { right: clamp(24px, 2.6vw, 28px); }
+.wx-carousel-prev { left: 16px; }
+.wx-carousel-next { right: 16px; }
 .wx-carousel-button svg { display: block; }
 .wx-carousel-prev svg { transform: rotate(180deg); }
 .wx-carousel-button:hover { color: #413b36; transform: translateY(-50%) scale(1.04); }
 .wx-carousel-button:active { box-shadow: 0 6px 14px rgba(38, 32, 26, .06); transform: translateY(-50%) scale(.94); }
 .wx-carousel-button:focus:not(:focus-visible) { outline: none; }
 .wx-carousel-button:focus-visible, .wx-carousel-track:focus-visible { outline: 2px solid var(--v2-accent); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .wx-carousel { padding-block: 8%; }
+  .wx-carousel-slide { width: 86%; }
+}
 @media (prefers-reduced-motion: reduce) {
   .wx-carousel-slide, .wx-carousel-button { transition: none; }
 }
