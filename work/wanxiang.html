@@ -9,13 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.11">
+<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.12">
 <script defer src="../assets/site.js?v=20261210-v2.8"></script>
 <script defer src="../assets/thinking-dots.js?v=6"></script>
-<script defer src="../assets/wanxiang-diagnosis.js?v=2"></script>
 <script defer src="../assets/parallax-pills.js?v=4"></script>
-<link rel="stylesheet" href="../assets/type-scale.css?v=4">
-<link rel="stylesheet" href="../assets/wanxiang-diagnosis.css?v=9">
+<link rel="stylesheet" href="../assets/type-scale.css?v=5">
+<link rel="stylesheet" href="../assets/wanxiang-diagnosis.css?v=10">
 </head>
 <body class="case-page case-v2 wx">
 <a class="skip-link" href="#content">跳至项目内容</a>
@@ -75,68 +74,27 @@
           <h3 id="dx-audience">“给谁看”的错位</h3>
           <p>功能导向的数据堆砌，忽略了用户使用心智</p>
         </header>
-        <div class="wx-diagnostic-map">
-          <table aria-labelledby="dx-audience">
-            <thead><tr><td></td><th scope="col">管理者使用比例</th><th scope="col">BP使用比例</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">员工</th><td class="wx-dx-high">46%</td><td class="wx-dx-high">37%</td></tr>
-              <tr><th scope="row">组织&amp;指标</th><td class="wx-dx-high">44%</td><td class="wx-dx-high">41%</td></tr>
-              <tr><th scope="row">报表中心</th><td>5%</td><td class="wx-dx-mid">19%</td></tr>
-              <tr><th scope="row">日历</th><td>2%</td><td class="wx-dx-zero">0%</td></tr>
-              <tr><th scope="row">Datapad</th><td>3%</td><td>2%</td></tr>
-              <tr><th scope="row">薪酬</th><td class="wx-dx-zero">0%</td><td>1%</td></tr>
-            </tbody>
-          </table>
-          <svg class="wx-dx-connections" aria-hidden="true"><path/><g/></svg>
-          <div class="wx-dx-mobile-map" role="img" aria-label="使用比例对应的侧栏入口：员工对应员工；组织与指标对应组织和指标；其余类别各自对应侧栏入口。">
-            <div aria-hidden="true"><span><b>①</b> 员工</span><span><b>②</b> 组织&amp;指标</span><span><b>③</b> 报表中心</span><span><b>④</b> 日历</span><span><b>⑤</b> Datapad</span><span><b>⑥</b> 薪酬</span></div>
-            <div aria-hidden="true"><span><b>①</b> 员工</span><span><b>②</b> 指标　<b>②</b> 组织</span><span><b>③</b> 报表</span><span><b>④</b> 日历</span><span><b>⑤</b> Datapad</span><span><b>⑥</b> 薪酬</span></div>
-          </div>
-          <figure class="wx-dx wx-dx-screen">
-            <img src="../assets/img/wx-dx-organization.webp" width="960" height="628" alt="部门名称页面的总体概览与员工构成" loading="lazy" decoding="async">
-          </figure>
-        </div>
+        <figure class="wx-dx-shot">
+          <img src="../assets/img/wx-dx2-audience-2400.jpg?v=1" srcset="../assets/img/wx-dx2-audience-1200.jpg?v=1 1200w, ../assets/img/wx-dx2-audience-2400.jpg?v=1 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="949" alt="万相 1.0 各功能的使用比例与侧边栏入口的对应关系" loading="lazy" decoding="async">
+        </figure>
       </section>
-
       <section class="wx-diagnostic" aria-labelledby="dx-viewing">
         <header>
           <h3 id="dx-viewing">“怎么看”的混乱</h3>
           <p>查看路径和展示形式不一，造成用户认知负担叠加</p>
         </header>
-        <div class="wx-dx-pair">
-          <div class="wx-dx-route">
-            <div class="wx-dx-flow"><b>路径1</b><span>指标 → 常用指标 → <span class="wx-dx-topic-mobile">离职 → </span><strong>当月离职率</strong></span><i aria-hidden="true"></i><b>跳转详情页</b></div>
-            <figure class="wx-dx wx-dx-screen">
-              <img src="../assets/img/wx-dx-metric-cards.webp?v=2" width="980" height="644" alt="从指标入口进入常用指标，筛选时间和部门，再由当月离职率卡片跳转详情页" loading="lazy" decoding="async">
-            </figure>
-          </div>
-          <div class="wx-dx-route">
-            <div class="wx-dx-flow"><b>路径2</b><span>组织 → 数据中心 → <span class="wx-dx-topic-mobile">离职指标观测薄 → </span><strong>当月离职人数</strong></span><i aria-hidden="true"></i><b>跳转详情页</b></div>
-            <figure class="wx-dx wx-dx-screen">
-              <img src="../assets/img/wx-dx-metric-list.webp?v=2" width="980" height="644" alt="从组织入口进入数据中心，在离职指标列表中由当月离职人数跳转详情页" loading="lazy" decoding="async">
-            </figure>
-          </div>
-        </div>
+        <figure class="wx-dx-shot">
+          <img src="../assets/img/wx-dx2-viewing-2400.jpg?v=1" srcset="../assets/img/wx-dx2-viewing-1200.jpg?v=1 1200w, ../assets/img/wx-dx2-viewing-2400.jpg?v=1 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="903" alt="当月离职率与当月离职人数的两条查看路径：指标卡片和数据中心列表" loading="lazy" decoding="async">
+        </figure>
       </section>
-
       <section class="wx-diagnostic" aria-labelledby="dx-topics">
         <header>
           <h3 id="dx-topics">“看专题”的低效</h3>
-          <p>数据分散，有主题的深度消费场景，查找链路长，需要重<span class="prose-end">复劳动</span></p>
+          <p>数据分散，有主题的深度消费场景，<span class="prose-end">查找链路长，需要重复劳动</span></p>
         </header>
-        <div class="wx-dx-route wx-dx-detour">
-          <div class="wx-dx-flow"><span class="wx-dx-topic-mobile">组织 → 总体概览</span><b>组织整体情况</b><b>管理数据相关</b><b>绩优保留，离职相关</b></div>
-          <figure class="wx-dx wx-dx-screen wx-dx-topic-mobile">
-            <img src="../assets/img/wx-dx-topic-org.webp" width="990" height="350" alt="组织侧栏与内容详情页中的专题数据查找路径" loading="lazy" decoding="async">
-          </figure>
-          <div class="wx-dx-flow"><span>报表 → 报表中心 → 搜索报表名称、创建者 → 我收到的<em>系统表</em></span><i aria-hidden="true"></i><b>未直接查询到的信息下表二次加工</b></div>
-          <figure class="wx-dx wx-dx-screen wx-dx-topic-wide">
-            <img src="../assets/img/wx-dx-topic-detour.webp" width="2060" height="644" alt="组织与报表侧栏入口、搜索框和系统表之间的查找路径" loading="lazy" decoding="async">
-          </figure>
-          <figure class="wx-dx wx-dx-screen wx-dx-topic-mobile">
-            <img src="../assets/img/wx-dx-report-route.webp" width="980" height="349" alt="报表中心的搜索筛选与收到的系统表" loading="lazy" decoding="async">
-          </figure>
-        </div>
+        <figure class="wx-dx-shot">
+          <img src="../assets/img/wx-dx2-topics-2400.jpg?v=1" srcset="../assets/img/wx-dx2-topics-1200.jpg?v=1 1200w, ../assets/img/wx-dx2-topics-2400.jpg?v=1 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="903" alt="专题数据在组织总体概览与报表中心之间的查找链路" loading="lazy" decoding="async">
+        </figure>
       </section>
     </div>
     <div class="grid-3 ruled">

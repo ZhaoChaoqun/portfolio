@@ -829,11 +829,9 @@ html:has(body.wx) { background: #f7f8f9; }
 .wx #background + .case-section { margin-top: clamp(40px, 4.5vw, 60px); }
 /* 02 diagnosis figures (Figma 49-18484 / 49-18559) */
 .wx-dx-stack { display: grid; gap: clamp(16px, 2vw, 24px); margin-bottom: clamp(40px, 5vw, 56px); }
-.wx .wx-dx { margin: 0; }
-.wx .wx-dx img { display: block; width: 100%; height: auto; }
 /* 万相：图片容器圆角与 LUMOS 一致 */
-.wx .cover.cover--img, .wx .wx-dx, .wx .stage { border-radius: 12px; overflow: hidden; }
-.wx .cover.cover--img img, .wx .wx-dx img, .wx .stage img { border-radius: 12px; }
+.wx .cover.cover--img, .wx .stage { border-radius: 12px; overflow: hidden; }
+.wx .cover.cover--img img, .wx .stage img { border-radius: 12px; }
 /* 万相：目标三栏（细线分栏 + 线性图标） */
 .wx .goal-table.gt { column-gap: 64px; }
 .wx .goal-table.gt article { position: relative; display: flex; flex-direction: column; padding: 22px 0 30px; border: 0; border-radius: 0; background: none; }

@@ -206,7 +206,7 @@ span.prose-end {
 body :is(
   figure:not(.about-card, .nb-laptop), picture, img, video,
   .story-media, .story-video, .sk-media, .skills-media, .skill-cover,
-  .lx-shot, .lx-cs-frame, .gr-img, .wx-shot, .wx-dx,
+  .lx-shot, .lx-cs-frame, .gr-img, .wx-shot, .wx-dx-shot,
   .rc-hero-cover, .wk-hero-visual, .cover .stage, .wx .stage
 ) {
   border: 0 !important;
