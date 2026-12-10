@@ -1,10 +1,11 @@
 /* Stacked carousel after the reference "交付内容" switcher: one front slide, two receding neighbours. */
 .wx-carousel {
-  --wx-c-side-scale: .8;
+  --wx-c-side-scale: .72;
   --wx-c-side-shift: 252px;
-  --wx-c-side-y: 70px;
+  /* Reference drop: 70px on a 600px slide, kept proportional so side cards stay tucked behind. */
+  --wx-c-side-y: 11.667%;
   position: relative;
-  --wx-c-pad: clamp(14px, 3.3vw, 36px);
+  --wx-c-pad: clamp(14px, 5.6vw, 60px);
   padding: clamp(28px, 5vw, 64px) var(--wx-c-pad);
   background: #5e8fff center / cover no-repeat;
   background-image: url("img/wx-more-bg-1200.jpg?v=1");
@@ -16,7 +17,7 @@
 .wx .solution--stack > .wx-sub + .wx-carousel { margin-top: var(--v2-space-4); }
 .wx-carousel-track {
   position: relative;
-  max-width: 1008px;
+  max-width: 960px;
   margin-inline: auto;
   height: var(--wx-c-track-h, 536px);
   outline: none;
@@ -26,8 +27,9 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(720px, 76%);
-  aspect-ratio: 1 / .62;
+  width: min(800px, 100%);
+  aspect-ratio: 4 / 3;
+  background: #f4f5fc;
   margin: 0;
   overflow: hidden;
   border-radius: 20px;
@@ -47,7 +49,7 @@
   box-shadow: 0 12px 28px rgba(38, 32, 26, .06);
   transform: translate(-50%, -50%) scale(1);
 }
-.wx-carousel-slide:is(.is-prev, .is-next) { z-index: 1; opacity: .6; }
+.wx-carousel-slide:is(.is-prev, .is-next) { z-index: 1; opacity: .48; }
 .wx-carousel-slide.is-prev {
   transform: translate(calc(-50% - var(--wx-c-side-shift)), calc(-50% + var(--wx-c-side-y))) scale(var(--wx-c-side-scale));
 }
@@ -86,18 +88,14 @@
   cursor: pointer;
   transition: color .2s ease, transform .2s ease;
 }
-.wx-carousel-prev { left: max(6px, calc(50% - 520px)); }
-.wx-carousel-next { right: max(6px, calc(50% - 520px)); }
+.wx-carousel-prev { left: max(4px, calc(50% - 480px - 16.5px)); }
+.wx-carousel-next { right: max(4px, calc(50% - 480px - 16.5px)); }
 .wx-carousel-button svg { display: block; }
 .wx-carousel-prev svg { transform: rotate(180deg); }
 .wx-carousel-button:hover { color: #413b36; transform: translateY(-50%) scale(1.04); }
 .wx-carousel-button:active { box-shadow: 0 6px 14px rgba(38, 32, 26, .06); transform: translateY(-50%) scale(.94); }
 .wx-carousel-button:focus:not(:focus-visible) { outline: none; }
 .wx-carousel-button:focus-visible, .wx-carousel-track:focus-visible { outline: 2px solid var(--v2-accent); outline-offset: 3px; }
-@media (max-width: 860px) {
-  .wx-carousel { --wx-c-side-y: 34px; }
-  .wx-carousel-slide { width: 78%; }
-}
 @media (prefers-reduced-motion: reduce) {
   .wx-carousel-slide, .wx-carousel-button { transition: none; }
 }
