@@ -7,57 +7,6 @@
   new MutationObserver(upd).observe(pre, { childList: true, subtree: true, characterData: true });
   addEventListener('resize', upd); upd();
 })();
-// The output poster stays put until the visitor chooses to play.
-(() => {
-  const screen = document.querySelector('.nb-laptop-screen');
-  if (!screen) return;
-  const video = screen.querySelector('video');
-  const toggle = screen.querySelector('.nb-player-toggle');
-  const fullscreen = screen.querySelector('.nb-player-fullscreen');
-  const touch = matchMedia('(max-width: 760px) and (pointer: coarse)');
-  const enterFullscreen = document.fullscreenEnabled && video.requestFullscreen
-    ? () => video.requestFullscreen()
-    : video.webkitEnterFullscreen && (() => video.webkitEnterFullscreen());
-  let started = false;
-  let failed = false;
-  const syncControls = () => {
-    const isFullscreen = document.fullscreenElement === video;
-    const native = failed || (touch.matches && started) || isFullscreen;
-    const moveFocus = native && document.activeElement === toggle;
-    video.controls = native;
-    toggle.hidden = native;
-    fullscreen.hidden = failed || isFullscreen || !enterFullscreen || (touch.matches && !started);
-    if (moveFocus) video.focus({ preventScroll: true });
-  };
-  const sync = () => {
-    const playing = !video.paused && !video.ended;
-    toggle.toggleAttribute('data-playing', playing);
-    toggle.setAttribute('aria-label', playing ? '暂停演示片' : video.ended ? '重播演示片' : '播放演示片');
-  };
-  // If a source fails to decode, try the next one before giving up; the poster stays visible either way.
-  const sources = [...video.querySelectorAll('source')].map(s => s.src);
-  let attempt = Math.max(0, sources.indexOf(video.currentSrc));
-  video.addEventListener('error', () => {
-    if (++attempt >= sources.length) { failed = true; syncControls(); return; }
-    const wasPlaying = toggle.hasAttribute('data-playing') || video.dataset.wantPlay === '1';
-    video.src = sources[attempt];
-    video.load();
-    if (wasPlaying) video.play().catch(sync);
-  }, true);
-  toggle.addEventListener('click', () => {
-    if (video.paused) { video.dataset.wantPlay = '1'; video.play().catch(sync); }
-    else { video.dataset.wantPlay = ''; video.pause(); }
-  });
-  ['play', 'pause', 'ended'].forEach(event => video.addEventListener(event, sync));
-  video.addEventListener('playing', () => { started = true; syncControls(); }, { once: true });
-  fullscreen.addEventListener('click', async () => {
-    try { await enterFullscreen(); } catch { /* Fullscreen may be blocked by the browser. */ }
-  });
-  touch.addEventListener('change', syncControls);
-  document.addEventListener('fullscreenchange', syncControls);
-  syncControls();
-})();
-
 // One entry per chapter; only a few notebook details retain their draw-on.
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');

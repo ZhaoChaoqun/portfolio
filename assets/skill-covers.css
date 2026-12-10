@@ -35,9 +35,6 @@
 
 .skill-cover.cv-ready > .cv-poster { opacity: 0; }
 .skill-cover:not(.cv-ready) > .cv-art { opacity: 0; }
-.skill-cover.preview-motion-host > .case-motion-control {
-  inset-block: calc(13% + 2px) auto;
-}
 
 .cv-art {
   fill: currentColor;

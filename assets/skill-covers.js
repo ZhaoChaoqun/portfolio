@@ -239,7 +239,7 @@
     for (const item of figures) {
       const eligible = item.inView && !document.hidden && !reduced.matches;
       // The Skills page can keep its collection hidden during the scroll reveal.
-      const play = !item.userPaused && eligible && (!item.reveal || item.reveal.classList.contains('is-visible')) &&
+      const play = eligible && (!item.reveal || item.reveal.classList.contains('is-visible')) &&
         getComputedStyle(item.figure).visibility === 'visible';
       item.figure.classList.toggle('cv-playing', play);
       if (play) item.figure.classList.add('cv-seen');
@@ -257,21 +257,12 @@
       }
       item.play = play;
       item.reduced = reduced.matches;
-      item.updateControl?.(play);
     }
   }
 
   function mount(item, index) {
     item.figure.insertAdjacentHTML('beforeend', art[item.kind](Boolean(item.figure.closest('.sk-card')), `skill-cover-film-${index}`));
     (item.kind === 'ea' ? animateEA : animateVideo)(item);
-    item.updateControl = window.createPortfolioMotionControl?.(item.figure, {
-      label: item.kind === 'ea' ? 'EA 设计规范封面' : '产品宣传视频技能包封面',
-      toggle: () => {
-        item.userPaused = Boolean(item.play);
-        update();
-      }
-    });
-    item.updateControl?.(false);
     item.figure.classList.add('cv-ready');
   }
 

@@ -39,7 +39,7 @@
     }
     for (var b = 0; b < 5; b++) {
       var p = buckets[b]; if (!p.length) continue;
-      ctx.fillStyle = 'rgba(238,227,218,' + (a * (0.2 + 0.8 * (b + 1) / 5)).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(230,215,202,' + (a * (0.2 + 0.8 * (b + 1) / 5)).toFixed(3) + ')';
       ctx.beginPath();
       for (var n = 0; n < p.length; n += 3) { ctx.moveTo(p[n] + p[n + 2], p[n + 1]); ctx.arc(p[n], p[n + 1], p[n + 2], 0, 6.2832); }
       ctx.fill();

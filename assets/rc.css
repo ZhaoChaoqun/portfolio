@@ -33,8 +33,8 @@
   .rc-chain-stage { display: none; }
   .rc-chain-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: .5px solid var(--hair); }
   .rc-chain-list li { display: grid; gap: 4px; padding: 14px 0; border-bottom: .5px solid var(--hair); }
-  .rc-chain-list b { color: #181818; font-size: 14px; font-weight: 500; }
-  .rc-chain-list span { color: rgba(24, 24, 24, .62); font-size: 13px; font-weight: 300; line-height: 1.6; }
+  .rc-chain-list b { color: var(--v2-primary); font-size: 14px; font-weight: 500; }
+  .rc-chain-list span { color: var(--v2-secondary); font-size: 13px; font-weight: 300; line-height: 1.6; }
 }
 @media (prefers-reduced-motion: reduce) { .rc-chain-svg * { transition: none !important; } }
 @media (min-width: 861px) { .rc .lx-loop.rc-loop { grid-template-columns: repeat(5, 150px); } }
@@ -91,8 +91,8 @@
   .rc-lp-stage { display: none; }
   .rc-lp-list { display: grid; margin: 0; padding: 0; list-style: none; border-top: .5px solid var(--hair); }
   .rc-lp-list li { display: grid; gap: 4px; padding: 14px 0; border-bottom: .5px solid var(--hair); }
-  .rc-lp-list b, .rc-chain-list li b { color: #181818; font-size: 14px; font-weight: 500; }
-  .rc-lp-list span { color: rgba(24, 24, 24, .62); font-size: 13px; font-weight: 300; line-height: 1.6; }
+  .rc-lp-list b, .rc-chain-list li b { color: var(--v2-primary); font-size: 14px; font-weight: 500; }
+  .rc-lp-list span { color: var(--v2-secondary); font-size: 13px; font-weight: 300; line-height: 1.6; }
 }
 .rc-chain-list .rc-chain-fb b { color: var(--v2-annotation); }
 .rc-steps--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -160,7 +160,7 @@
 .rc .rc-plain { margin: 0; }
 .rc .rc-plain img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .lx .lx-sec#design > .lx-sec-title { padding-bottom: 0; border-bottom: 0; }
-.rc .rc-steps li > span { color: rgba(24, 24, 24, .45); }
+.rc .rc-steps li > span { color: var(--v2-tertiary); }
 .rc #design .rc-steps--4 { border-top: 0; }
 .rc .rc-steps + .rc-after-steps { margin-top: clamp(32px, 4vw, 44px); }
 /* 03: cards stacked in one column so step figures follow their card */
@@ -169,6 +169,17 @@
 .rc #design .rc-steps--4 li:first-child { padding-top: 0; }
 .rc #design .rc-steps--4 li:last-child { border-bottom: 0; padding-bottom: 0; }
 .rc .rc-step-fig { margin: clamp(20px, 2.6vw, 28px) 0 0; }
+.rc-eval-panels { display: none; }
+@media (max-width: 760px) {
+  .rc .rc-eval-comparison > img { display: none; }
+  .rc-eval-panels { display: grid; gap: 12px; }
+  .rc .rc-eval-panels img {
+    aspect-ratio: 1200 / 1332;
+    object-fit: cover;
+    object-position: left center;
+  }
+  .rc .rc-eval-panels img + img { object-position: right center; }
+}
 .rc .rc-fig-follow { margin-top: clamp(16px, 2.4vw, 28px); }
 /* 04: paired figures */
 .rc .rc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); align-items: start; margin-top: clamp(24px, 3vw, 32px); }

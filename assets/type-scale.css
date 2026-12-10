@@ -1,0 +1,215 @@
+/* Type scale v3 — roles shared across the editorial pages and their themes. */
+body { font: 400 var(--v2-body) var(--en); }
+
+:is(.site-header nav a, .hx-status, .skip-link, .back) {
+  font: 500 var(--v2-ui) var(--en), var(--zh);
+}
+.site-header .nav-links a:not([aria-current]) { font-weight: 300; }
+.home .contact-list strong { font: 500 var(--v2-block-title) var(--en), var(--zh); }
+.home .link-arrow.skill-cta { font: 500 var(--v2-ui) var(--v2-sans); }
+.skills-page .skills-playground #skills-slogan { font: 600 var(--v2-title) var(--skills-display); }
+.skills-page :is(.skills-label, .skills-deck) { font: 500 var(--v2-meta) var(--en), var(--zh); }
+.skills-page .skills-label { color: var(--v2-tertiary); }
+.skills-page .skills-deck { color: var(--v2-secondary); font-weight: 300; }
+.skills-page :is(.skills-pill, .skills-footer-top, .skills-open) { font: 500 var(--v2-ui) var(--en), var(--zh); }
+.skills-page .skills-footer-top { font-weight: 300; }
+
+.case-page.case-v2 .case-main p:not(.eyebrow, .label, .lx-comp-items) {
+  font: 300 var(--v2-body) var(--v2-prose);
+}
+.case-page.case-v2 :is(.lx-sec-title, .sec-head) > p:not(.eyebrow) {
+  font: 300 var(--v2-body) var(--v2-prose);
+}
+.case-page.case-v2 :is(.lx-hero, .case-hero) .sub {
+  font: 300 var(--v2-lead) var(--v2-prose);
+}
+.case-page.case-v2 :is(p.eyebrow, .solution-copy > .label) {
+  font: 500 var(--v2-meta) var(--v2-sans);
+}
+.case-page.case-v2 :is(.lx-comp-items, .rc-kpi-d, .rc-step span, .hr-rs2-list li > span, .hr-pr2-legend li > span) {
+  font: 300 var(--v2-compact) var(--v2-prose);
+}
+.case-page.case-v2 :is(.lx-closing, .closing) p {
+  color: var(--v2-secondary);
+  font: 300 var(--v2-chapter) var(--v2-prose);
+}
+.case-page.case-v2 :is(.lx-goals, .lx-research, .goal-table, .wx-val) h3 {
+  font: 550 var(--v2-subtitle) var(--v2-sans);
+}
+.case-page.case-v2 :is(.case-main h4, .rc-kpi-t, .lx-comp-cat b, .rc-step b) {
+  font: 550 var(--v2-subtitle) var(--v2-sans);
+}
+.case-page.case-v2 :is(.lx-metrics, .metrics, .wx-big) b,
+.case-page.case-v2 .rc-kpi-n {
+  font: 500 var(--v2-feature) var(--v2-sans);
+}
+.case-page.case-v2 :is(.lx-metrics, .metrics) span {
+  font: 300 var(--v2-caption) var(--v2-prose);
+}
+.case-page.case-v2 :is(.next .prev, .next .nxt),
+.case-page.sk-page .next a {
+  font: 600 var(--v2-block-title) var(--zh);
+}
+
+.nb .nb-head .nb-lede { font: 300 var(--v2-body) var(--v2-prose); }
+.nb :is(.nb-card > p:not([class]), .nb-note > p:not([class]), .nb-step > p:not([class]), .nb-bh p:not(.nb-label), .nb-method p:not([class])) {
+  font-weight: 300;
+}
+.nb :is(.nb-method h4, .nb-flow-v, .nb-pick) { font: 550 var(--v2-subtitle) var(--zh); }
+.nb .nb-eq { font: 500 var(--v2-block-title) var(--mono); }
+.nb .nb-closing > p:first-child { color: var(--v2-secondary); font: 300 var(--v2-chapter) var(--serif); }
+.nb :is(.nb-label, .nb-card dt, .nb-card header span, .sk-files-group p) {
+  font: 500 var(--v2-meta) var(--mono);
+}
+.nb :is(.nb-paper .sk-table td, .sk-viewer pre) { font: 400 var(--v2-compact) var(--mono); }
+.nb .nb-paper .sk-table td:not(:first-child, :nth-child(2)) { font-weight: 300; }
+.nb .nb-paper .nb-req { font-weight: 400; }
+.nb :is(.nb-paper .sk-table th, .nb-tpl figcaption span) { font: 500 var(--v2-caption) var(--mono); }
+.nb :is(.nb-note .nb-q, .nb-files-wrap .sk-files-group p, .sk-viewer header span, .nb-paper .sk-table th) {
+  color: var(--v2-secondary) !important;
+  font-weight: 300;
+}
+.nb :is(.nb-link, .nb-files-more a, .sk-files button) { font: 500 var(--v2-ui) var(--zh); }
+.nb .sk-files button:not([aria-pressed="true"]) { font-weight: 300; }
+.wk :is(.wk-challenges p, .wk-steps p, .wk-tk-meta p:not(.wk-tk-n, .wk-tk-k)) {
+  font: 300 var(--v2-compact) var(--zh);
+}
+.wk .wk-section-head > p { font: 300 var(--v2-body) var(--zh); }
+.wk :is(h4, .wk-rank li) { font: 500 var(--v2-subtitle) var(--zh); }
+.wk :is(.wk-label, .wk-tk-k, .wk-tk-n, .wk-type-name, .sk-files-group p) {
+  font: 500 var(--v2-meta) var(--mono);
+}
+.wk :is(.wk-space, .wk-radius) li, .wk :is(.wk-sw li, .wk-type-t td, .wk-type-t th) {
+  font: 400 var(--v2-caption) var(--mono);
+}
+.wk .wk-section .wk-summary { font: 400 var(--v2-compact) var(--zh); }
+.wk .sk-viewer pre { font: 300 var(--v2-compact) var(--mono); }
+.wk .sk-viewer pre code { font: inherit; }
+.wk .wk-closing p:first-child { color: var(--v2-secondary); font: 300 var(--v2-chapter) var(--zh); }
+.wk :is(.sk-flow .sk-flow-foot, .sk-files .sk-files-group p, .wk-type-t :is(td:not(.wk-type-s), th), .wk-sw li, .wk-sw code) {
+  color: var(--v2-secondary);
+  font-weight: 300;
+}
+
+/* Prose follows the content box. Labels and illustrated notebook annotations are not prose. */
+:is(.home p:not(.hx-status, .bridge-tags, .section-label),
+    .skills-card-copy p,
+    .about-main :is(.about-bio p, .center-head h2 + p, .approach-grid p, .journey-copy, .impact-item .detail),
+    .case-page.case-v2 p:not(.eyebrow, .label),
+    .nb p:not(.nb-label, .nb-num, .nb-hand, .nb-receipt p, .nb-flow-v, .nb-eq, .sk-files-group p),
+    .wk .case-main p:not(.wk-hand, .wk-label, .wk-tk-n, .wk-tk-k, .wk-aa, .wk-type-name, .sk-files-group p)) {
+  max-inline-size: none !important;
+  max-width: none !important;
+  min-inline-size: 0;
+  justify-self: stretch;
+  text-align: justify;
+  text-wrap: pretty !important;
+  word-break: normal !important;
+  overflow-wrap: anywhere !important;
+  line-break: strict;
+}
+:is(.case-page.case-v2 :is(.lx-closing, .closing), .nb .nb-closing, .wk .wk-closing) p {
+  text-align-last: center;
+}
+.prose-end { white-space: nowrap; }
+
+/* Inline prose is not a sibling label, even inside labeled cards. */
+:is(.home p:not(.hx-status, .bridge-tags, .section-label),
+    .skills-card-copy p,
+    .about-main :is(.about-bio p, .center-head h2 + p, .approach-grid p, .journey-copy, .impact-item .detail),
+    .case-page.case-v2 p:not(.eyebrow, .label),
+    .nb p:not(.nb-label, .nb-num, .nb-hand, .nb-receipt p, .nb-flow-v, .nb-eq, .sk-files-group p),
+    .wk .case-main p:not(.wk-hand, .wk-label, .wk-tk-n, .wk-tk-k, .wk-aa, .wk-type-name, .sk-files-group p)) span,
+span.prose-end {
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+/* Paint a medium-weight hover without changing glyph advances or wrapping. */
+@media (hover: hover) {
+  body a[href]:not(:where(.skip-link, .skill-cta, .skills-open, .nb-cta, .wk-cta,
+      .nav-links [aria-current="page"], .lx-chapter-jumps a, .nb-jumps a)):hover,
+  body .impact-item > summary:hover,
+  body :is(.outline a:hover > span, .contact-list a:hover :is(strong, span)) {
+    color: #000 !important;
+    text-decoration: none !important;
+    text-shadow: -.16px 0 currentColor, .16px 0 currentColor;
+  }
+}
+
+/* Widen the gutters between information modules, not their vertical rhythm. */
+:root { --info-gutter-increase: 20px; }
+.grid-3 { column-gap: calc(28px + var(--info-gutter-increase)); }
+.grid-4 { column-gap: calc(clamp(20px, 3vw, 34px) + var(--info-gutter-increase)); }
+.grid-2 { column-gap: calc(28px + var(--info-gutter-increase)); }
+.wx .grid-3.wx-val {
+  --wx-value-gutter: calc(clamp(40px, 5vw, 64px) + var(--info-gutter-increase));
+  column-gap: var(--wx-value-gutter);
+}
+@media (min-width: 861px) {
+  .home .story { column-gap: calc(clamp(28px, 4vw, 56px) + var(--info-gutter-increase)); }
+  .home .work-index { column-gap: calc(clamp(28px, 4.4vw, 64px) + var(--info-gutter-increase)); }
+  .wx .grid-3.wx-val > article + article::before { left: calc(var(--wx-value-gutter) / -2); }
+  .wx .goal-table.gt { column-gap: calc(64px + var(--info-gutter-increase)); }
+  .wx .goal-table.gt article + article::before { left: calc((64px + var(--info-gutter-increase)) / -2); }
+  .wx .wx-split { column-gap: calc(clamp(32px, 4vw, 56px) + var(--info-gutter-increase)); }
+  .about-main .approach-grid { column-gap: calc(var(--v2-group-near) + var(--info-gutter-increase)); }
+  .lx :is(.lx-research, .lx-derive, .lx-spec) { column-gap: calc(clamp(20px, 3vw, 34px) + var(--info-gutter-increase)); }
+  .lx :is(.lx-feats, .lx-compare, .lx-research-media, .lx-vis-pair, .lx-vis-duo, .lx-vis-color),
+  .lx .lx-gallery:not(.lx-gallery--stack, .lx-gallery--fw), .lx #ix-a .lx-grid2 {
+    column-gap: calc(24px + var(--info-gutter-increase));
+  }
+  .lx .lx-gallery--fw { column-gap: calc(clamp(24px, 3vw, 36px) + var(--info-gutter-increase)); }
+  .lx :is(.lx-derive-wrap, .lx-vis-apply) { column-gap: calc(clamp(28px, 5vw, 64px) + var(--info-gutter-increase)); }
+  .wx .evidence { column-gap: calc(clamp(32px, 4vw, 56px) + var(--info-gutter-increase)); }
+  .wx .solution:not(.solution--stack) {
+    column-gap: calc(clamp(32px, 5vw, 56px) + var(--info-gutter-increase));
+  }
+  .wk .wk-tk-row { column-gap: calc(clamp(28px, 5vw, 64px) + var(--info-gutter-increase)); }
+  .lx .lx-glassref { column-gap: calc(clamp(20px, 5.9%, 64px) + var(--info-gutter-increase)); }
+  .nb .nb-notes { column-gap: calc(48px + var(--info-gutter-increase)); }
+}
+@media (min-width: 761px) {
+  :is(.home, .sk-page) .sk-cards, .sk-page .sk-tokens { column-gap: calc(clamp(28px, 3.4vw, 48px) + var(--info-gutter-increase)); }
+  .rc .rc-pair, .hr :is(.hr-pair, .hr-trio, .rc-step-figpair) {
+    column-gap: calc(clamp(16px, 2.4vw, 28px) + var(--info-gutter-increase));
+  }
+  .rc .rc-split { column-gap: calc(clamp(24px, 4vw, 56px) + var(--info-gutter-increase)); }
+  .hr .hr-rs2-list { column-gap: calc(clamp(12px, 1.6vw, 20px) + var(--info-gutter-increase)); }
+  .wk .wk-challenges { column-gap: calc(clamp(18px, 3vw, 36px) + var(--info-gutter-increase)); }
+  .nb .nb-cards, .nb .nb-steps { column-gap: calc(var(--s4) + var(--info-gutter-increase)); }
+  .nb .nb-method { column-gap: calc(var(--s3) + var(--info-gutter-increase)); }
+  .nb .nb-tpls { column-gap: calc(22px + var(--info-gutter-increase)); }
+}
+@media (min-width: 961px) {
+  .sk-page .sk-pkgs { column-gap: calc(clamp(28px, 3.4vw, 48px) + var(--info-gutter-increase)); }
+}
+@media (min-width: 561px) {
+  .lx .lx-goals { column-gap: calc(clamp(28px, 3.4vw, 48px) + var(--info-gutter-increase)); }
+  .rc .lx-goals.rc-goals5 { column-gap: calc(clamp(20px, 2.4vw, 28px) + var(--info-gutter-increase)); }
+  .rc .rc-steps, .sk-page .sk-steps { column-gap: var(--info-gutter-increase); }
+  .rc #results .rc-kpis, .rc .rc-eval3, .lx :is(.lx-metrics, .lx-comps), .nb .nb-stats { column-gap: var(--info-gutter-increase); }
+}
+
+.nb .nb-formula .nb-eq-note,
+.wx .wx-lc li > span {
+  color: var(--v2-secondary);
+  font-weight: 300;
+}
+
+@media (min-width: 1280px) {
+  .case-page .prose-column { max-inline-size: 740px; }
+}
+
+/* Strip the media frame without changing control chrome or illustrated devices. */
+body :is(
+  figure:not(.about-card, .nb-laptop), picture, img, video,
+  .story-media, .story-video, .sk-media, .skills-media, .skill-cover,
+  .lx-shot, .lx-cs-frame, .gr-img, .wx-shot, .wx-dx,
+  .rc-hero-cover, .wk-hero-visual, .cover .stage, .wx .stage
+) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}

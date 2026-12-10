@@ -37,12 +37,6 @@
       history.pushState(null, '', '#' + id);
       if (a.classList.contains('skip-link')) target.focus({ preventScroll: true });
     });
-    // Pause smoothing while the image lightbox is open.
-    const dlg = document.querySelector('dialog.lightbox');
-    if (dlg) {
-      dlg.setAttribute('data-lenis-prevent', '');
-      new MutationObserver(() => (dlg.open ? lenis.stop() : lenis.start())).observe(dlg, { attributes: true, attributeFilter: ['open'] });
-    }
   }
 
   // CJK has no spaces: splitting by words would make a whole sentence one unbreakable box.
