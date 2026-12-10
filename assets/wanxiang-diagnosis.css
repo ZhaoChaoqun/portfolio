@@ -15,17 +15,18 @@
 
 .wx .case-hero .meta { text-align: center; }
 .case-page.case-v2.wx .case-hero p.sub { text-align: center; text-wrap: balance !important; }
-.wx-sc-comparison { display: grid; gap: clamp(32px, 4vw, 48px); }
-.wx-sc-comparison > .wx-shot { margin: 0; }
-.wx-sc-tag { display: none; }
-@media (max-width: 760px) {
-  .wx-sc-comparison {
-    gap: var(--v2-space-2);
-    padding: var(--v2-space-2);
-    background: #ececee;
-  }
-  .wx-sc-tag { display: block; margin-block-end: var(--v2-space-2); }
+.wx-sc-comparison { display: grid; gap: var(--v2-group-near); }
+.case-page.case-v2.wx .wx-sc-group h4 {
+  margin: 0;
+  color: var(--v2-primary);
+  font: 500 var(--v2-subtitle) var(--v2-sans);
 }
+.case-page.case-v2.wx .wx-sc-group > p {
+  margin: var(--v2-space-2) 0 0;
+  color: var(--v2-secondary);
+  font: 300 var(--v2-body) var(--v2-prose);
+}
+.wx .wx-sc-group > .wx-shot { margin: var(--v2-space-4) 0 0; }
 .wx .wx-split > .wx-float-shot { width: 100%; overflow: visible; }
 .wx .wx-float-shot > picture > img {
   /* Match the WebP's alpha corners for the opaque JPEG fallback. */
