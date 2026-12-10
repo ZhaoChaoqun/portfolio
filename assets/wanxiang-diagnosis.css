@@ -15,17 +15,9 @@
 
 .wx .case-hero .meta { text-align: center; }
 .case-page.case-v2.wx .case-hero p.sub { text-align: center; text-wrap: balance !important; }
-.wx-sc-comparison { display: grid; gap: inherit; }
+.wx-sc-comparison { display: grid; gap: clamp(32px, 4vw, 48px); }
+.wx-sc-comparison > .wx-shot { margin: 0; }
 .wx-sc-tag { display: none; }
-.case-page.case-v2.wx .wx-sc-comparison figcaption {
-  margin-block: 24px 30px;
-  text-align: center;
-}
-.wx .wx-sc-comparison > .wx-float-shot {
-  --wx-shot-radius-x: 2.02%;
-  overflow: visible;
-}
-.wx-sc-comparison .wx-float-shot > picture { display: block; }
 @media (max-width: 760px) {
   .wx-sc-comparison {
     gap: var(--v2-space-2);
