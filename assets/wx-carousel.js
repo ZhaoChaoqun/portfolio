@@ -21,7 +21,8 @@
     const s = slides[active];
     const scale = parseFloat(getComputedStyle(root).getPropertyValue('--wx-c-side-scale')) || .72;
     root.style.setProperty('--wx-c-side-shift', `${Math.round(Math.max(0, (track.clientWidth - s.offsetWidth * scale) / 2))}px`);
-    root.style.setProperty('--wx-c-track-h', `${Math.round(s.offsetHeight + 40)}px`);
+    // Track holds the tallest card so heights never jump between slides.
+    root.style.setProperty('--wx-c-track-h', `${Math.round(Math.max(...slides.map((x) => x.offsetHeight)) + 40)}px`);
   };
 
   const update = (dir, announce) => {

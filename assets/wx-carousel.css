@@ -2,8 +2,8 @@
 .wx-carousel {
   --wx-c-side-scale: .72;
   --wx-c-side-shift: 252px;
-  /* Reference drop: 70px on a 600px slide, kept proportional so side cards stay tucked behind. */
-  --wx-c-side-y: 11.667%;
+  /* Drop as a share of the side card height: 0.36·H + drop stays under half the shortest front card. */
+  --wx-c-side-y: 8.5%;
   position: relative;
   --wx-c-pad: clamp(14px, 5.6vw, 60px);
   padding: clamp(28px, 5vw, 64px) var(--wx-c-pad);
@@ -27,9 +27,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(800px, 100%);
-  aspect-ratio: 4 / 3;
-  background: #f4f5fc;
+  width: min(680px, 72%);
+  aspect-ratio: var(--wx-c-ar, 2400 / 1611);
   margin: 0;
   overflow: hidden;
   border-radius: 20px;
@@ -88,8 +87,8 @@
   cursor: pointer;
   transition: color .2s ease, transform .2s ease;
 }
-.wx-carousel-prev { left: max(4px, calc(50% - 480px - 16.5px)); }
-.wx-carousel-next { right: max(4px, calc(50% - 480px - 16.5px)); }
+.wx-carousel-prev { left: clamp(24px, 2.6vw, 28px); }
+.wx-carousel-next { right: clamp(24px, 2.6vw, 28px); }
 .wx-carousel-button svg { display: block; }
 .wx-carousel-prev svg { transform: rotate(180deg); }
 .wx-carousel-button:hover { color: #413b36; transform: translateY(-50%) scale(1.04); }
