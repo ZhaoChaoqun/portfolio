@@ -134,3 +134,14 @@
 @media (prefers-reduced-motion: reduce) {
   .wx-carousel-slide, .wx-carousel-button, .wx-carousel-dot { transition: none; }
 }
+
+/* Desktop: scale the three-card group so its outer edges sit 60px from the board (min 24px on
+   narrower boards). Group width = 1.2554 × front (side shift .2677 + half side .36, per side). */
+@media (min-width: 761px) {
+  .wx-carousel-board { container-type: inline-size; }
+  .wx-carousel {
+    --wx-c-edge: clamp(24px, 7.5cqw, 60px);
+    --wx-c-front: calc((100cqw - 2 * var(--wx-c-edge)) / 1.2554);
+  }
+  .wx-carousel-track { aspect-ratio: auto; height: calc(var(--wx-c-front) * .72528); }
+}

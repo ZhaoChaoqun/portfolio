@@ -311,8 +311,8 @@ body:is(.home, .skills-page) .link-arrow.link-arrow--ui:focus-visible svg { tran
   .home :is(.story, .work-index):hover .story-media :is(video, img) { transform: scale(1.04); }
 }
 
-/* Wanxiang diagnosis: muted rose labels for the three misalignments. */
-.case-page.case-v2.wx { --wx-rose: #a8506f; }
+/* Wanxiang diagnosis: violet labels for the three misalignments. */
+.case-page.case-v2.wx { --wx-rose: #6754e7; }
 .case-page.case-v2.wx #diagnosis .grid-3.ruled .idx,
 .case-page.case-v2.wx .wx-lc li > span { color: var(--wx-rose) !important; }
 
@@ -384,6 +384,7 @@ body:is(.case-page, .about-page, .skills-page) :is(.lx, .wx, .wk, .nb, .rc, .hr)
   --about-line: var(--div-rule-c) !important;
   --wk-rule: var(--div-rule-c) !important;
   --nb-rule: var(--div-rule-c) !important;
+  --v2-hairline: var(--div-rule) !important;
 }
 /* Pills and framed panels keep their own outline tone. */
 .wk .sk-pick, .wk.sk-page .sk-files, .wk .wk-cta--quiet { border-color: #e5e6ee; }
@@ -572,3 +573,7 @@ body.wk .wk-block > p.wk-hand--side { margin-top: 24px !important; max-width: 96
 
 /* LUMOS: the brick-red annotation text becomes #FF3BA5 on this page only. */
 .case-page.case-v2.lx.lx--chapters { --v2-annotation: #ff3ba5; }
+
+/* Wanxiang #solution: no dividers above or below the Layout block (owner request). */
+.case-page.case-v2.wx #solution > .solution:has(.wx-lo),
+.case-page.case-v2.wx #solution > .solution:has(.wx-lo) + .solution { border-top: 0; }
