@@ -14,11 +14,11 @@
 .wx-carousel-board {
   padding: 5.926% 0;
   background: #5e8fff center / cover no-repeat;
-  background-image: url("img/wx-more-bg-1200.jpg?v=1");
-  background-image: image-set(url("img/wx-more-bg-1200.webp?v=1") type("image/webp"), url("img/wx-more-bg-1200.jpg?v=1") type("image/jpeg"));
+  background-image: url("img/wx-more-bg-1200.jpg?v=2");
+  background-image: image-set(url("img/wx-more-bg-1200.webp?v=2") type("image/webp"), url("img/wx-more-bg-1200.jpg?v=2") type("image/jpeg"));
 }
 @media (min-width: 1100px), (min-resolution: 2dppx) and (min-width: 600px) {
-  .wx-carousel-board { background-image: image-set(url("img/wx-more-bg-2400.webp?v=1") type("image/webp"), url("img/wx-more-bg-2400.jpg?v=1") type("image/jpeg")); }
+  .wx-carousel-board { background-image: image-set(url("img/wx-more-bg-2400.webp?v=2") type("image/webp"), url("img/wx-more-bg-2400.jpg?v=2") type("image/jpeg")); }
 }
 .wx .solution--stack > .wx-sub + .wx-carousel { margin-top: var(--v2-space-4); }
 .wx-carousel-track {
