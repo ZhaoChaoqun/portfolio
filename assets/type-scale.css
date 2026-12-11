@@ -519,31 +519,50 @@ body.wk .case-main .wk-hero .wk-hero-sub, body.wk .wk-hero p.wk-hero-sub { text-
    Recoloured to the EA palette: lime #CEED78 → violet #5742F7 → indigo #252476 tints. */
 .wk .wk-hero::before, .wk .wk-hero::after {
   inset: auto !important;
-  top: -112px !important;
+  top: clamp(28px, 3.5vw, 50px) !important;
   left: 50% !important;
   width: 120vw !important;
   height: clamp(620px, 62.5vw, 900px) !important;
   transform: translateX(-50%);
 }
 .wk .wk-hero::before {
-  background: radial-gradient(107% 100% at 50% 0 in oklab, #fff 0%, #fff 38%, #fafcf0 45%, #f1f7d9 51%, #eeefe8 56%, #e3e2ee 60.5%, #c8c5f5 65%, #b8b4f4 70%, #b6b3f3 73%, #c6c4f5 77%, #dcdcf8 81.5%, #efeffb 86%, #fff 91%) !important;
+  /* WorkOS AuthKit hero, values copied verbatim from its .background layer (blur 10px). */
+  background: radial-gradient(107% 100% at 50% 0, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 35.19%, rgb(255, 253, 252) 41.38%, rgb(255, 251, 250) 46.33%, rgb(254, 248, 246) 50.27%, rgb(254, 245, 242) 52.77%, rgb(253, 242, 239) 55.09%, rgb(252, 239, 235) 57%, rgb(249, 234, 230) 59.22%, rgb(243, 226, 225) 61.6%, rgb(231, 215, 219) 63.98%, rgb(213, 201, 213) 66.2%, rgb(193, 188, 209) 68.11%, rgb(176, 179, 208) 69.82%, rgb(167, 174, 208) 71.14%, rgb(161, 173, 210) 72.61%, rgb(161, 175, 212) 73.65%, rgb(165, 182, 217) 75.18%, rgb(172, 189, 222) 76.34%, rgb(182, 198, 227) 77.64%, rgb(191, 206, 231) 78.99%, rgb(199, 212, 235) 79.78%, rgb(209, 220, 238) 81.26%, rgb(224, 230, 244) 83.26%, rgb(232, 238, 247) 84.85%, rgb(239, 243, 250) 86.05%, rgb(244, 247, 251) 87.5%, rgb(249, 251, 253) 88.79%, rgb(255, 255, 255) 90.8%, rgb(255, 255, 255) 100%) !important;
   filter: blur(10px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%), linear-gradient(to right, transparent 9%, #000 32%, #000 68%, transparent 91%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%), linear-gradient(to right, transparent 9%, #000 32%, #000 68%, transparent 91%);
-  mask-composite: intersect;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 .wk .wk-hero::after {
+  /* Its bg-pattern overlay: black horizontal lines (≈4.3px on, 9.75px period once scaled to the
+     900px layer), alpha profile sampled from the image and peaking at ≈.40 in the file, ≈.14 as rendered (line contrast matched to a screenshot). */
   content: "";
   position: absolute;
   z-index: -1;
-  background: repeating-linear-gradient(to bottom, rgb(37 36 118 / .04) 0 6px, transparent 6px 13.5px);
-  -webkit-mask-image: radial-gradient(107% 100% at 50% 0, transparent 58%, rgb(0 0 0 / .35) 62%, #000 67%, #000 74%, transparent 86%), linear-gradient(to right, transparent 12%, #000 34%, #000 66%, transparent 88%);
-  -webkit-mask-composite: source-in;
-  mask-image: radial-gradient(107% 100% at 50% 0, transparent 58%, rgb(0 0 0 / .35) 62%, #000 67%, #000 74%, transparent 86%), linear-gradient(to right, transparent 12%, #000 34%, #000 66%, transparent 88%);
-  mask-composite: intersect;
+  background: repeating-linear-gradient(to bottom, #000 0 4.33px, transparent 4.33px 9.75px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 56%, rgb(0 0 0 / 0.025) 57.8%, rgb(0 0 0 / 0.126) 61%, rgb(0 0 0 / 0.144) 64.2%, rgb(0 0 0 / 0.140) 67.4%, rgb(0 0 0 / 0.126) 70.6%, rgb(0 0 0 / 0.101) 73.8%, rgb(0 0 0 / 0.068) 77%, rgb(0 0 0 / 0.036) 80.3%, rgb(0 0 0 / 0.006) 83.5%, transparent 86.7%);
+  mask-image: linear-gradient(to bottom, transparent 56%, rgb(0 0 0 / 0.025) 57.8%, rgb(0 0 0 / 0.126) 61%, rgb(0 0 0 / 0.144) 64.2%, rgb(0 0 0 / 0.140) 67.4%, rgb(0 0 0 / 0.126) 70.6%, rgb(0 0 0 / 0.101) 73.8%, rgb(0 0 0 / 0.068) 77%, rgb(0 0 0 / 0.036) 80.3%, rgb(0 0 0 / 0.006) 83.5%, transparent 86.7%);
   pointer-events: none;
 }
 html:has(body.wk), body.wk { overflow-x: clip; }
 /* EA priority list: 16px taller rows, text still centred. */
 .wk .wk-rank li { padding-block: 17px !important; align-items: center !important; }
+
+/* EA flow: each step reads as one line, "a · b". */
+.wk .sk-flow .sk-flow-v { display: block !important; }
+.wk .sk-flow .sk-flow-v > .nw { display: inline; }
+.wk .sk-flow .sk-flow-v > .nw + .nw::before { content: " · "; }
+@media (max-width: 760px) { .wk .sk-flow .sk-flow-v > .nw { white-space: nowrap !important; } }
+/* EA type table: rows follow each token's own line-height, 8px above and below. */
+.wk .wk-type-t :is(td, th) { padding-block: 8px !important; vertical-align: middle; }
+@media (max-width: 760px) { .wk .wk-type-t :is(td, th) { padding-block: 8px !important; } }
+.wk .wk-type-t :is(td:not(.wk-type-s), th) { line-height: 16px !important; }
+.wk .wk-type-t td { border-top-width: 0 !important; box-shadow: inset 0 .5px 0 var(--div-rule-c); }
+
+/* EA follow-ups */
+body.wk .wk-block > p.wk-hand--side { margin-top: 24px !important; max-width: 960px !important; padding-right: 4px; }
+.wk .wk-gates > li { align-items: center !important; }
+.wk .wk-gates > li > h4 { word-break: keep-all; }
+/* Home skill cards: cover only, the whole cover is the link. */
+.home a.sk-card--cover { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+.home a.sk-card--cover .sk-media { margin-bottom: 0; }
+.home a.sk-card--cover:focus-visible { outline: 2px solid var(--v2-accent); outline-offset: 4px; }

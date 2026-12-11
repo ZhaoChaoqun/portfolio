@@ -17,7 +17,7 @@
 <script defer src="../assets/media-motion.js?v=2"></script>
 <script defer src="../assets/skill.js?v=5"></script>
 <script defer src="../assets/notebook.js?v=20261210-p6"></script>
-<link rel="stylesheet" href="../assets/type-scale.css?v=49">
+<link rel="stylesheet" href="../assets/type-scale.css?v=58">
 <link rel="stylesheet" href="../assets/media-motion.css?v=2">
 <link rel="stylesheet" href="../assets/ea-hero.css?v=1">
 <script defer src="../assets/orphan-guard.js?v=4"></script>
@@ -64,7 +64,7 @@
         <article><span>02</span><h4>内部​组件​库写错</h4><p>模型没学过部门内部 EA 的组件库，常把组件的<mark class="ec-hl">用法写错</mark>，页面样式就会失效或显示异常。</p></article>
         <article><span>03</span><h4>容器选错</h4><p>需要右侧打开的内容被画成<mark class="ec-hl">居中弹窗</mark>，复杂内容被塞进弹窗，或者直接生成没有页面容器的裸表格。</p></article>
       </div>
-      <p class="wk-hand wk-hand--note">让规范变成流程 ✓</p>
+      <p class="wk-hand wk-hand--note">让规范变成流程</p>
       <p class="wk-space-before">因此目标不是再写一份更长的规范，而是让规范变成流程：Agent 必须先读、先声明、先选容器，生成时只能使用规范内的值，生成后还要逐项自检。</p>
     </div>
   </section>
@@ -100,7 +100,7 @@
           <li><b>—</b><span>AI 默认经验</span><small>优先级低</small></li>
         </ol>
       </figure>
-      <p class="wk-hand wk-hand--side" aria-hidden="true">AI 经验，优先级最低<svg class="wk-mk" viewBox="0 0 52 36" aria-hidden="true"><path class="wk-mk-s" d="M4 29 Q45 25 45 4"/><path class="wk-mk-h" d="M52.05 13.71 L45 4 L37.95 13.71"/></svg></p>
+      <p class="wk-hand wk-hand--side" aria-hidden="true">AI 经验，优先级最低<svg class="wk-mk" viewBox="0 0 52 36" aria-hidden="true"><path class="wk-mk-s" d="M4 30 C 16 31, 31 29, 36 23 C 39.5 18.5, 41.5 11, 42 5"/><path class="wk-mk-h" d="M36.01 10.31 L42 5 L43.60 12.84"/></svg></p>
     </div>
   </section>
 
@@ -125,7 +125,7 @@
     <div class="wk-block">
       <h3 class="wk-subhead"><small>Tokens</small>只用​规范​内​的值</h3>
       <p>颜色、字号、字重、间距、圆角与阴影只能取自 Token 规范。规范未覆盖时，先用最接近的已有 Token，再用组件默认样式；仍不满足，就停止并提示补充 Token，不自行估一个“差不多”的值。</p>
-      <div class="wk-tokens wk-space-before"><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">01</p><h4>色彩</h4><p>文本、背景、主色与语义色，只能取自 Token。</p></div></div><div class="wk-tk-card"><div class="wk-tk-line"><p class="wk-tk-k">Text &amp; Background</p><ul class="wk-sw"><li><i style="background:#1F2329"></i><span>text-primary</span><code>#1F2329</code></li><li><i style="background:#5C6066"></i><span>text-secondary</span><code>#5C6066</code></li><li><i style="background:#95999E"></i><span>text-tertiary</span><code>#95999E</code></li><li><i style="background:#C4C7CC"></i><span>text-quaternary</span><code>#C4C7CC</code></li><li><i style="background:#FFFFFF"></i><span>background-primary</span><code>#FFFFFF</code></li><li><i style="background:#F5F7FA"></i><span>page-background</span><code>#F5F7FA</code></li></ul></div><div class="wk-tk-line"><p class="wk-tk-k">Theme &amp; Semantic</p><ul class="wk-sw"><li><i style="background:#0C63FA"></i><span>theme-default</span><code>#0C63FA</code></li><li><i style="background:#EDF4FF"></i><span>theme-light-default</span><code>#EDF4FF</code></li><li><i style="background:#06BF75"></i><span>success-default</span><code>#06BF75</code></li><li><i style="background:#FC860F"></i><span>warning-default</span><code>#FC860F</code></li><li><i style="background:#FC3232"></i><span>danger-default</span><code>#FC3232</code></li></ul></div></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">02</p><h4>字体</h4><p>字阶取自规范，只用两种字重。</p></div></div><div class="wk-tk-card"><div class="wk-type"><div class="wk-aa-box"><p class="wk-aa">Aa</p><p class="wk-type-name">PingFang SC · 400 / 500</p></div><table class="wk-type-t"><thead><tr><th>Token</th><th>size / lh</th><th>weight</th></tr></thead><tbody><tr><td class="wk-type-s" style="font-size:32px;font-weight:500">一级标题</td><td>32 / 36</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:24px;font-weight:500">三级标题</td><td>24 / 28</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:18px;font-weight:500">页面级标题</td><td>18 / 22</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:14px;font-weight:400">正文、表格</td><td>14 / 20</td><td>400</td></tr><tr><td class="wk-type-s" style="font-size:12px;font-weight:400">小文本、备注</td><td>12 / 16</td><td>400</td></tr></tbody></table></div></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">03</p><h4>间距</h4><p>以 4px 为基础单位递增。</p></div></div><div class="wk-tk-card"><ul class="wk-space"><li><i style="width:4px;height:4px"></i><span>4</span></li><li><i style="width:8px;height:8px"></i><span>8</span></li><li><i style="width:12px;height:12px"></i><span>12</span></li><li><i style="width:16px;height:16px"></i><span>16</span></li><li><i style="width:20px;height:20px"></i><span>20</span></li><li><i style="width:24px;height:24px"></i><span>24</span></li><li><i style="width:32px;height:32px"></i><span>32</span></li><li><i style="width:40px;height:40px"></i><span>40</span></li></ul></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">04</p><h4>圆角</h4><p>外大内小，逐级收小。</p></div></div><div class="wk-tk-card"><ul class="wk-radius"><li><i style="border-radius:0"></i><span>0</span></li><li><i style="border-radius:2px"></i><span>2</span></li><li><i style="border-radius:4px"></i><span>4</span></li><li><i style="border-radius:8px"></i><span>8</span></li><li><i style="border-radius:12px"></i><span>12</span></li><li><i style="border-radius:999px"></i><span>full</span></li></ul></div></div><div class="wk-tk-row">
+      <div class="wk-tokens wk-space-before"><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">01</p><h4>色彩</h4><p>文本、背景、主色与语义色，只能取自 Token。</p></div></div><div class="wk-tk-card"><div class="wk-tk-line"><p class="wk-tk-k">Text &amp; Background</p><ul class="wk-sw"><li><i style="background:#1F2329"></i><span>text-primary</span><code>#1F2329</code></li><li><i style="background:#5C6066"></i><span>text-secondary</span><code>#5C6066</code></li><li><i style="background:#95999E"></i><span>text-tertiary</span><code>#95999E</code></li><li><i style="background:#C4C7CC"></i><span>text-quaternary</span><code>#C4C7CC</code></li><li><i style="background:#FFFFFF"></i><span>background-primary</span><code>#FFFFFF</code></li><li><i style="background:#F5F7FA"></i><span>page-background</span><code>#F5F7FA</code></li></ul></div><div class="wk-tk-line"><p class="wk-tk-k">Theme &amp; Semantic</p><ul class="wk-sw"><li><i style="background:#0C63FA"></i><span>theme-default</span><code>#0C63FA</code></li><li><i style="background:#EDF4FF"></i><span>theme-light-default</span><code>#EDF4FF</code></li><li><i style="background:#06BF75"></i><span>success-default</span><code>#06BF75</code></li><li><i style="background:#FC860F"></i><span>warning-default</span><code>#FC860F</code></li><li><i style="background:#FC3232"></i><span>danger-default</span><code>#FC3232</code></li></ul></div></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">02</p><h4>字体</h4><p>字阶取自规范，只用两种字重。</p></div></div><div class="wk-tk-card"><div class="wk-type"><div class="wk-aa-box"><p class="wk-aa">Aa</p><p class="wk-type-name">PingFang SC · 400 / 500</p></div><table class="wk-type-t"><thead><tr><th>Token</th><th>size / lh</th><th>weight</th></tr></thead><tbody><tr><td class="wk-type-s" style="font-size:32px;line-height:36px;font-weight:500">一级标题</td><td>32 / 36</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:24px;line-height:28px;font-weight:500">三级标题</td><td>24 / 28</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:18px;line-height:22px;font-weight:500">页面级标题</td><td>18 / 22</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:14px;line-height:20px;font-weight:400">正文、表格</td><td>14 / 20</td><td>400</td></tr><tr><td class="wk-type-s" style="font-size:12px;line-height:16px;font-weight:400">小文本、备注</td><td>12 / 16</td><td>400</td></tr></tbody></table></div></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">03</p><h4>间距</h4><p>以 4px 为基础单位递增。</p></div></div><div class="wk-tk-card"><ul class="wk-space"><li><i style="width:4px;height:4px"></i><span>4</span></li><li><i style="width:8px;height:8px"></i><span>8</span></li><li><i style="width:12px;height:12px"></i><span>12</span></li><li><i style="width:16px;height:16px"></i><span>16</span></li><li><i style="width:20px;height:20px"></i><span>20</span></li><li><i style="width:24px;height:24px"></i><span>24</span></li><li><i style="width:32px;height:32px"></i><span>32</span></li><li><i style="width:40px;height:40px"></i><span>40</span></li></ul></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">04</p><h4>圆角</h4><p>外大内小，逐级收小。</p></div></div><div class="wk-tk-card"><ul class="wk-radius"><li><i style="border-radius:0"></i><span>0</span></li><li><i style="border-radius:2px"></i><span>2</span></li><li><i style="border-radius:4px"></i><span>4</span></li><li><i style="border-radius:8px"></i><span>8</span></li><li><i style="border-radius:12px"></i><span>12</span></li><li><i style="border-radius:999px"></i><span>full</span></li></ul></div></div><div class="wk-tk-row">
         <div class="wk-tk-meta"><div><p class="wk-tk-n">05</p><h4>栅格</h4><p>表单布局共 24 等分，通过 <code>span</code> 控制栅格占比。</p></div></div>
         <div class="wk-tk-card"><div class="wk-grid" aria-hidden="true"></div><p class="wk-tk-k">24 columns</p></div>
       </div></div>
@@ -134,7 +134,7 @@
 
     <div class="wk-block prose-column">
       <h3 class="wk-subhead"><small>Templates</small>照​模板​写，<span class="nw">不​引入​组件库</span></h3>
-      <p>所有界面元素统一用语义 HTML + Less 实现：按钮用 button，表格用 table、thead、tbody，抽屉与弹窗用遮罩加面板。组件层与业务层给出“必须按此实现”的模板，Less 需要覆盖颜色、尺寸、间距、圆角与字体，不依赖浏览器默认样式；React 只负责状态、事件与渲染逻辑。</p>
+      <p>界面元素都用最基础、标准的写法实现：按钮就是按钮，表格就是表格，抽屉和弹窗统一用遮罩加面板。组件层和业务层都给出“必须照此实现”的模板，颜色、尺寸、间距、圆角和字体全部写明，不依赖浏览器的默认效果；代码逻辑只负责交互，不决定样式。</p>
     </div>
 
     <div class="wk-block">
@@ -150,14 +150,13 @@
       <p>用户只需要描述业务需求，例如“生成一个员工绩效列表页，支持按部门筛选”。Skill 被触发后，Agent 按以下六步完成生成，前两步是门禁，未完成不得开始生成。</p>
     </div>
     <div class="wk-block">
-      <p class="wk-hand wk-hand--gate" aria-hidden="true">前<mark class="wk-loop">两步<svg class="wk-draw" viewBox="0 0 70 38" preserveAspectRatio="none" aria-hidden="true"><path d="M55 6 C29 -2 5 8 4 22 C3 36 44 38 61 28 C75 19 64 5 43 5"/></svg></mark>是门禁 ✓<svg class="wk-mk" viewBox="0 0 52 36" aria-hidden="true"><path class="wk-mk-s" d="M5 6 Q40 7 43 30"/><path class="wk-mk-h" d="M35.44 22.01 L43 30 L48.26 20.34"/></svg></p>
       <ol class="wk-steps wk-gates">
         <li><span>Step 01</span><h4>阅读规则</h4><p>依次完整阅读 00 到 03；页面包含表格、列表、分页、批量操作或行操作时，再阅读 04。</p></li>
-        <li><span>Step 02</span><h4>输出​阅读声明</h4><p>在生成任何内容之前输出声明，写明页面类型、容器与尺寸；未输出声明视为未读。</p></li>
-        <li><span>Step 03</span><h4>识别​页面​并​选容器</h4><p>按关键词识别主页类、详情页、抽屉或弹窗；主页类再确定内容排布与导航类型。</p></li>
-        <li><span>Step 04</span><h4>建立​结构计划</h4><p>填写页面结构计划；含表格时建立 columns schema，并按表头语义为每列确定列类型。</p></li>
-        <li><span>Step 05</span><h4>按​模板生成</h4><p>先搭 Header、Body、Main、Footer 骨架，再按模板实现组件，所有视觉值只取自 Token。</p></li>
-        <li><span>Step 06</span><h4>自检​并返工</h4><p>逐项核对五份 Checklist，发现不符合先修正，再交付设计稿或代码。</p></li>
+        <li><span>Step 02</span><h4>输出阅读声明</h4><p>在生成任何内容之前输出声明，写明页面类型、容器与尺寸；未输出声明视为未读。</p></li>
+        <li><span>Step 03</span><h4>识别页面并选容器</h4><p>按关键词识别主页类、详情页、抽屉或弹窗；主页类再确定内容排布与导航类型。</p></li>
+        <li><span>Step 04</span><h4>建立结构计划</h4><p>填写页面结构计划；含表格时建立 columns schema，并按表头语义为每列确定列类型。</p></li>
+        <li><span>Step 05</span><h4>按模板生成</h4><p>先搭 Header、Body、Main、Footer 骨架，再按模板实现组件，所有视觉值只取自 Token。</p></li>
+        <li><span>Step 06</span><h4>自检并返工</h4><p>逐项核对五份 Checklist，发现不符合先修正，再交付设计稿或代码。</p></li>
       </ol>
     </div>
 
@@ -382,7 +381,7 @@ ea-design-system/
     </div>
   </section>
 
-  <section class="wk-closing" aria-label="结语"><p>规范写成文档，会被选择性阅读；写成流程，才会被<mark class="ec-hl">完整执行</mark>。</p><p class="wk-hand wk-sign">— EA Design System · Skill</p></section>
+  <section class="wk-closing" aria-label="结语"><p>规范写成文档，会被选择性阅读；写成流程，才会被完整执行。</p><p class="wk-hand wk-sign">— EA Design System · Skill</p></section>
 
   <nav class="next" aria-label="项目导航">
     <div><span class="eyebrow">Previous</span><a class="prev" href="showcase-video.html">← Showcase Video</a></div>
