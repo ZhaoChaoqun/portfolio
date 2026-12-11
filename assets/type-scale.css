@@ -391,3 +391,16 @@ body:is(.case-page, .about-page, .skills-page) :is(.lx, .wx, .wk, .nb, .rc, .hr)
 .nb .nb-card dl { border-top-color: var(--div-rule-c) !important; }
 .nb .nb-paper .sk-table :is(th, td) { border-bottom-color: var(--div-rule-c) !important; }
 .wx .evidence > .wx-after { border-color: var(--div-rule-c) !important; }
+
+/* Shared contact line (About outro + Home footer): phone and email, 2em apart, no underline. */
+.contact-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 2em; margin: 0; font: 300 var(--v2-ui) var(--v2-sans); }
+.contact-line a { display: inline-flex; align-items: center; min-block-size: 44px; color: inherit; text-decoration: none !important; border-bottom: 0 !important; }
+.contact-line a::after { content: none !important; }
+@media (hover: hover) { .about-main .contact-line a:hover { color: #000; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; } }
+body.home .site-footer .contact-line, body.home .site-footer .contact-line a { color: #d9d2c8 !important; font: 300 var(--v2-ui) var(--v2-sans) !important; display: inline-flex; }
+body.home .site-footer .contact-line { display: flex; }
+@media (hover: hover) { body.home .site-footer .contact-line a:hover { color: #fff !important; text-shadow: -.16px 0 0 #fff, .16px 0 0 #fff; } }
+@media (max-width: 480px) {
+  .contact-line { flex-direction: column; justify-content: center; }
+  body.home .site-footer .contact-line { align-items: center; align-self: stretch; }
+}
