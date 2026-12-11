@@ -9,11 +9,13 @@
 .skill-cover {
   --cv-paper: #5058d9;
   --cv-ink: #ceed78;
+  --cv-start: -7.6s;
 }
 
 .skill-cover[data-skill-cover="video"] {
   --cv-paper: #ffda57;
   --cv-ink: #332043;
+  --cv-start: -7.7s;
 }
 
 .sk-card .skill-cover, .skills-card .skill-cover {
@@ -34,10 +36,35 @@
 }
 
 .cv-art {
-  fill: currentColor;
+  container-type: size;
   opacity: 0;
   pointer-events: none;
   user-select: none;
+}
+
+.cv-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  width: min(100cqw, calc(100cqh * var(--cv-ratio)));
+  aspect-ratio: var(--cv-ratio);
+  transform: translate(-50%, -50%);
+}
+
+.cv-layer { position: absolute; }
+.cv-base,
+.cv-layer > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.cv-strip {
+  overflow: hidden;
+  border-radius: 1.477833% / 4.8%;
+  background: #f6bfd5;
 }
 
 .cv-meta {
@@ -54,7 +81,9 @@
 [data-skill-cover="ea"] .cv-display { font-size: 247px; letter-spacing: .004em; }
 .cv-square, .cv-radius-before { opacity: 0; }
 .cv-progress {
-  transform-box: fill-box;
+  width: 100%;
+  height: 100%;
+  background: #f387b4;
   transform-origin: left center;
   transform: scaleX(.955665);
 }
@@ -64,9 +93,11 @@
   .skill-cover.cv-ready > .cv-art { opacity: 1; }
 
   .cv-art :is(.cv-token, .cv-square, .cv-radius-before, .cv-radius-after, .cv-playhead, .cv-progress) {
-    animation: var(--cv-story) 10s cubic-bezier(.44, 0, .28, 1) -5.4s infinite both paused;
+    animation: var(--cv-story) 10s cubic-bezier(.44, 0, .28, 1) var(--cv-start) infinite both paused;
   }
   .cv-playing .cv-art :is(.cv-token, .cv-square, .cv-radius-before, .cv-radius-after, .cv-playhead, .cv-progress) { animation-play-state: running; }
+  .cv-playing .cv-art :is(.cv-token, .cv-playhead, .cv-progress) { will-change: transform, opacity; }
+  .cv-playing .cv-art :is(.cv-square, .cv-radius-before, .cv-radius-after) { will-change: opacity; }
   .cv-token { --cv-story: cv-drag-token; }
   .cv-square { --cv-story: cv-button-radius; }
   .cv-radius-before { --cv-story: cv-radius-before; }
@@ -76,10 +107,10 @@
 }
 
 @keyframes cv-drag-token {
-  0%, 23%, 93%, 100% { transform: translate(-66px, -20px); opacity: 1; }
+  0%, 23%, 93%, 100% { transform: translate(var(--cv-x-from), var(--cv-y-from)); opacity: 1; }
   46%, 76% { transform: translate(0, 0); opacity: 1; }
   82% { transform: translate(0, 0); opacity: 0; }
-  83%, 88% { transform: translate(-66px, -20px); opacity: 0; }
+  83%, 88% { transform: translate(var(--cv-x-from), var(--cv-y-from)); opacity: 0; }
 }
 
 @keyframes cv-button-radius {
@@ -98,10 +129,10 @@
 }
 
 @keyframes cv-sweep-playhead {
-  0%, 24%, 94%, 100% { transform: translateX(-370px); opacity: 1; }
+  0%, 24%, 94%, 100% { transform: translateX(var(--cv-x-from)); opacity: 1; }
   54%, 77% { transform: translateX(0); opacity: 1; }
   83% { transform: translateX(0); opacity: 0; }
-  84%, 89% { transform: translateX(-370px); opacity: 0; }
+  84%, 89% { transform: translateX(var(--cv-x-from)); opacity: 0; }
 }
 
 @keyframes cv-sweep-progress {

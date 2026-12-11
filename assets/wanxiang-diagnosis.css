@@ -42,7 +42,9 @@
     drop-shadow(0 28px 56px rgb(0 0 0 / .045));
 }
 @media (min-width: 861px) {
-  .wx .wx-split--rev { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  /* Copy ~30%, image ~70%. */
+  .wx .wx-split { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
+  .wx .wx-split--rev { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
 }
 
 .wx-dx-stack { display: grid; gap: var(--v2-group-near); }

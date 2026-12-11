@@ -305,3 +305,21 @@ body .link-arrow.skill-cta:focus-visible { color: #000; }
 .case-page.case-v2.wx { --wx-rose: #a8506f; }
 .case-page.case-v2.wx #diagnosis .grid-3.ruled .idx,
 .case-page.case-v2.wx .wx-lc li > span { color: var(--wx-rose) !important; }
+
+/* LUMOS hero centred like the other case heroes. */
+.case-page.case-v2.lx .lx-hero :is(p.sub, .lx-meta) { text-align: center; }
+.case-page.case-v2.lx .lx-hero .lx-meta > div { justify-items: center; }
+
+/* LUMOS: glass references and the Why/How/Effect rows share one three-column grid. */
+.case-page.case-v2.lx { --lx-tri-cols: repeat(3, minmax(0, 1fr)); --lx-tri-gap: calc(20px + clamp(20px, 5.9%, 64px)); }
+.case-page.case-v2.lx :is(.lx-glassref, .lx-goals.lx-goals--sm) { grid-template-columns: var(--lx-tri-cols) !important; column-gap: var(--lx-tri-gap) !important; }
+.case-page .lx-glassref figcaption { margin-top: calc(clamp(16px, 2.2vw, 30px) + 44px); }
+@media (max-width: 560px) {
+  .case-page.case-v2.lx :is(.lx-glassref, .lx-goals.lx-goals--sm) { grid-template-columns: 1fr !important; }
+  .case-page .lx-glassref figcaption { margin-top: 56px; }
+}
+
+/* LUMOS: no rules between blocks and decisions; spacing alone separates them. */
+.case-page.case-v2.lx main :is(.lx-block, .lx-decision, .lx-group) { border-top: 0 !important; padding-top: 0 !important; }
+.case-page.case-v2.lx main .lx-decision + .lx-decision { margin-top: var(--v2-group-near) !important; }
+.case-page.case-v2.lx main .lx-block:not(.lx-group) + .lx-block:not(.lx-group) { margin-top: var(--v2-group) !important; }

@@ -6,6 +6,7 @@
   const prev = root.querySelector('.wx-carousel-prev');
   const next = root.querySelector('.wx-carousel-next');
   const status = root.querySelector('.wx-carousel-status');
+  const dots = [...root.querySelectorAll('.wx-carousel-dot')];
   const n = slides.length;
   let active = 0;
   let timer;
@@ -34,6 +35,7 @@
       s.inert = i !== active;
       setScroll(s, 0);
     });
+    dots.forEach((d, i) => (i === active ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
     if (announce) status.textContent = `第 ${active + 1} 张，共 ${n} 张`;
   };
   const go = (step) => {
@@ -41,6 +43,12 @@
     update(step > 0 ? 'forward' : 'backward', true);
   };
 
+  dots.forEach((d, i) => d.addEventListener('click', () => {
+    if (i === active) return;
+    const dir = i > active ? 'forward' : 'backward';
+    active = i;
+    update(dir, true);
+  }));
   prev.addEventListener('click', () => go(-1));
   next.addEventListener('click', () => go(1));
   track.addEventListener('keydown', (e) => {
