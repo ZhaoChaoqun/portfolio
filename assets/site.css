@@ -103,9 +103,6 @@ button { font: inherit; }
 .skill-cta.skill-cta--ea:is(:hover, :focus-visible) { --cta-bg: #bddd60; --cta-line: #bddd60; }
 .link-arrow.skill-cta svg { top: 0; transform: none; }
 
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
 
 /* ---------- Home: hero ---------- */
 .hero { min-height: 96svh; display: grid; align-content: center; justify-items: center; padding: 120px var(--edge) 24px; overflow: hidden; background: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .74), rgba(255, 255, 255, .2) 34%, transparent 62%), linear-gradient(180deg, var(--blush) 0%, var(--blush) 68%, var(--paper) 100%); }
@@ -599,7 +596,6 @@ cite { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; f
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; }
 }
 .metrics strong.t { font-family: var(--zh); font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; letter-spacing: 0; white-space: normal; line-height: 1.3; padding-top: .3em; }
 .evidence.ba { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -1379,25 +1375,12 @@ html:has(body.wx) { background: #f7f8f9; }
   .case-page.case-v2 .back:hover svg { transform: none; }
 }
 
-.case-page.case-v2 .reveal { opacity: 1; transform: none; transition: none; }
-.case-page.case-v2 .case-reveal {
-  transition: opacity var(--v2-reveal) var(--v2-ease-out), transform var(--v2-reveal) var(--v2-ease-out);
-  transition-delay: calc(var(--reveal-step, 0) * var(--v2-stagger));
-}
-.case-page.case-v2 .case-reveal-pending:not(:focus-within) { opacity: .94; transform: translateY(14px); }
 @media (prefers-reduced-motion: reduce) {
-  .case-page.case-v2 .case-reveal-pending { opacity: 1; transform: none; }
-  .case-page.case-v2 :is(.case-reveal, .back svg, .case-link-arrow) { transition: none; }
+  .case-page.case-v2 :is(.back svg, .case-link-arrow) { transition: none; }
   .case-page.case-v2 :is(.back:is(:hover, :focus-visible) svg, .next :is(.prev, .nxt):is(:hover, :focus-visible) .case-link-arrow) { transform: none; }
 }
 
 /* Design system v2 — editorial landing pages; signature art and nav stay separate. */
-:is(.home, .about-page) main .reveal { opacity: 1; transform: none; transition: none; }
-:is(.home, .about-page) main .case-reveal {
-  transition: opacity var(--v2-reveal) var(--v2-ease-out), transform var(--v2-reveal) var(--v2-ease-out);
-  transition-delay: calc(var(--reveal-step, 0) * var(--v2-stagger));
-}
-:is(.home, .about-page) main .case-reveal-pending:not(:focus-within) { opacity: .94; transform: translateY(14px); }
 
 .home .bridge { padding-block: var(--v2-group-near) var(--v2-section-near); }
 .home .bridge-line {
@@ -1635,7 +1618,6 @@ html:has(body.wx) { background: #f7f8f9; }
 }
 @media (prefers-reduced-motion: reduce) {
   :is(.home, .about-page) .hx-status i { animation: none; }
-  :is(.home, .about-page) main .case-reveal-pending:not(:focus-within) { opacity: 1; transform: none; }
   .home :is(.story, .work-index):hover .link-arrow svg,
   .home .link-arrow:not(.skill-cta):is(:hover, :focus-visible) svg { transform: none; }
   .about-main .impact-item[open] .detail { animation: none; }

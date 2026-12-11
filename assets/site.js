@@ -10,7 +10,6 @@
 
   const casePage = document.querySelector('body.case-v2');
   const editorialPage = document.querySelector('body.home, body.about-page');
-  const revealPage = casePage || editorialPage;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const chapters = casePage?.querySelector('.lx-chapter-jumps');
@@ -64,68 +63,6 @@
     if ('ResizeObserver' in window) new ResizeObserver(observe).observe(back);
     observe();
   }
-
-  // Signature scenes keep their own choreography. On Home, the cover player
-  // also reads is-visible to start only after its card has entered.
-  const items = document.querySelectorAll('.reveal');
-  if (revealPage && 'IntersectionObserver' in window && !reducedMotion.matches) {
-    const selector = casePage
-      ? '.reveal, .lx-sec-title, .sec-head, .lx-h3, .lx-decision > h3, .lx-fig, .wx-shot, .wx-lo, .goal-table.gt, .solution-copy > h3'
-      : '.reveal';
-    const show = (target) => {
-      target.classList.remove('case-reveal-pending');
-      if (editorialPage) target.classList.add('is-visible');
-    };
-    const io = new IntersectionObserver((entries) => {
-      for (const { target, intersectionRatio } of entries) {
-        if (intersectionRatio < 0.1) continue;
-        show(target);
-        io.unobserve(target);
-      }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-    const groups = new Map();
-    const deepLink = document.getElementById(location.hash.slice(1));
-    const candidates = [...revealPage.querySelectorAll(`main :is(${selector})`)].filter((el) => {
-      if (el.parentElement.closest(selector) || el.contains(deepLink) || deepLink?.contains(el)) return false;
-      const { top, height } = el.getBoundingClientRect();
-      return top >= innerHeight && height > 0 && height <= 6 * innerHeight;
-    });
-    if (editorialPage) items.forEach((el) => el.classList.add('is-visible'));
-    for (const el of candidates) {
-      const parent = el.parentElement;
-      const step = groups.get(parent) || 0;
-      if (step > 0) el.style.setProperty('--reveal-step', Math.min(step, 3));
-      groups.set(parent, step + 1);
-      if (editorialPage) el.classList.remove('is-visible');
-      el.classList.add('case-reveal', 'case-reveal-pending');
-      io.observe(el);
-    }
-    revealPage.addEventListener('focusin', ({ target }) => {
-      const section = target.closest('.case-reveal-pending');
-      if (!section) return;
-      section.classList.remove('case-reveal');
-      show(section);
-      io.unobserve(section);
-    });
-    reducedMotion.addEventListener('change', ({ matches }) => {
-      if (!matches) return;
-      io.disconnect();
-      revealPage.querySelectorAll('.case-reveal-pending').forEach(show);
-    });
-  } else if (!revealPage && items.length && document.documentElement.dataset.motion !== 'gsap' && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-        }
-      }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach((el) => io.observe(el));
-  } else if (!casePage) {
-    items.forEach((el) => el.classList.add('is-visible'));
-  }
-
 
   const videos = [...document.querySelectorAll('video')];
   if (videos.length && 'IntersectionObserver' in window) {

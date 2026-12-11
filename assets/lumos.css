@@ -410,9 +410,6 @@
 @media (max-width: 860px) { .lx .lx-research { gap: 36px; } .lx .lx-research p { min-height: 0; } }
 .lx .lx-research .idx { font-weight: 400; }
 .lx .lx-research p { min-height: 0; }
-/* GSAP motion layer (motion.js): content visible by default; hero hidden only until motion starts */
-[data-motion="gsap"] .reveal { opacity: 1; transform: none; transition: none; }
-.motion .lx-hero { visibility: hidden; }
 .lx .st-c, .lx .sr-c { will-change: auto; }
 html.lenis, html.lenis body { scroll-behavior: auto !important; }
 /* Positioning Venn (Figma 104-10439), native SVG */

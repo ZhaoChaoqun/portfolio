@@ -146,7 +146,6 @@ body.alt .next a { color: var(--a-ink); font-family: var(--disp); font-size: cla
 body.alt .next a:hover { color: var(--a-blue); }
 
 /* motion: simple reveal stays; hover lift removed */
-body.alt .reveal { transition-duration: .6s; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {

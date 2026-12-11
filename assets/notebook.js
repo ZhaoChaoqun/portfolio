@@ -7,37 +7,12 @@
   new MutationObserver(upd).observe(pre, { childList: true, subtree: true, characterData: true });
   addEventListener('resize', upd); upd();
 })();
-// One entry per chapter; only a few notebook details retain their draw-on.
+// A few notebook details retain their draw-on; chapter entrances come from motion.js.
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !('IntersectionObserver' in window)) return;
   const root = document.documentElement;
-  const style = getComputedStyle(root);
-  const chapters = new IntersectionObserver(entries => {
-    for (const { target, intersectionRatio } of entries) {
-      if (intersectionRatio < .1) continue;
-      chapters.unobserve(target);
-      if (!target.matches(':focus-within')) {
-        target.animate([{ opacity: .88, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], {
-          duration: parseFloat(style.getPropertyValue('--v2-reveal')),
-          easing: style.getPropertyValue('--v2-ease-out').trim()
-        });
-      }
-    }
-  }, { threshold: .1, rootMargin: '0px 0px -8% 0px' });
-  const deepLink = document.getElementById(location.hash.slice(1));
-  document.querySelectorAll('.nb .nb-head, .wk .wk-section-head').forEach(head => {
-    if (!head.closest('section').contains(deepLink) && head.getBoundingClientRect().top >= innerHeight) {
-      chapters.observe(head);
-    }
-  });
-  motion.addEventListener('change', ({ matches }) => {
-    if (!matches) return;
-    chapters.disconnect();
-    root.classList.remove('nb-anim');
-    document.querySelectorAll('.nb-head, .wk-section-head').forEach(head =>
-      head.getAnimations().forEach(animation => animation.cancel()));
-  });
+  motion.addEventListener('change', ({ matches }) => { if (matches) root.classList.remove('nb-anim'); });
 
   if (!matchMedia('(min-width: 761px)').matches) return;
   const draws = document.querySelectorAll('.nb .nb-callout .nb-mk, .nb .nb-note-hand .nb-mk, .nb .nb-gate .nb-mk');
