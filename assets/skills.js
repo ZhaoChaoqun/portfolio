@@ -247,14 +247,17 @@
     const css = getComputedStyle(reveal);
     const value = property => parseFloat(css.getPropertyValue(property));
     const ease = property => bezier(...css.getPropertyValue(property).split(',').map(Number));
+    const hold = value('--skills-hold-screens') / value('--skills-pin-screens');
     return {
-      start: value('--portal-start'),
-      end: value('--portal-end'),
-      collectionStart: value('--collection-fade-start'),
-      collectionEnd: value('--collection-fade-end'),
+      hold,
+      holdStart: value('--folder-finish'),
+      start: value('--folder-finish') + hold,
+      end: value('--portal-end') + hold,
+      collectionStart: value('--collection-fade-start') + hold,
+      collectionEnd: value('--collection-fade-end') + hold,
       folderStart: value('--folder-start'),
       folderEnd: value('--folder-finish'),
-      heroStart: value('--hero-recede-start'),
+      heroStart: value('--hero-recede-start') + hold,
       roundEnd: value('--portal-round-end'),
       roundScale: value('--portal-round-scale'),
       radius: value('--portal-radius'),
@@ -307,8 +310,11 @@
         surface.style.transform = `scale(${1 - gap})`;
         playground.style.clipPath = `inset(calc(${gap} * var(--portal-origin-y)) ${gap * 50}% ` +
           `calc(${gap} * (100% - var(--portal-origin-y))) round ${timing.radius * (1 - flatten)}px)`;
-        playground.style.visibility = portal > 0 ? 'visible' : 'hidden';
       }),
+      progress => {
+        const visibility = progress >= timing.holdStart ? 'visible' : 'hidden';
+        if (playground.style.visibility !== visibility) playground.style.visibility = visibility;
+      },
       track(timing.collectionStart, timing.collectionEnd, fraction => {
         collection.style.opacity = fraction;
         collection.style.pointerEvents = fraction > .5 ? 'auto' : 'none';
@@ -324,12 +330,12 @@
     let frame = 0, distance;
     function draw() {
       frame = 0;
-      const progress = clamp(scrollY / distance);
+      const progress = scrollY / distance;
       for (const update of tracks) update(progress);
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(draw); }
     function measure() {
-      distance = pinDistance();
+      distance = pinDistance() / (1 + timing.hold);
       schedule();
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -359,15 +365,17 @@
       observer?.disconnect();
       removeEventListener('resize', observe);
       removeEventListener('scroll', checkProgress);
-      animations = shapes.filter(shape => shape.getClientRects().length).map((shape, index) => {
-        const angle = getComputedStyle(shape).getPropertyValue('--angle').trim() || '0deg';
-        return shape.animate([
+      const visibleShapes = shapes.filter(shape => shape.getClientRects().length).map(shape => ({
+        shape,
+        angle: getComputedStyle(shape).getPropertyValue('--angle').trim() || '0deg'
+      }));
+      animations = visibleShapes.map(({ shape, angle }, index) =>
+        shape.animate([
           { transform: `translateY(24px) rotate(calc(${angle} - 10deg)) scale(.76)`, opacity: .38, easing: 'cubic-bezier(.18,.77,.27,1)' },
           { offset: .63, transform: `translateY(-5px) rotate(calc(${angle} + 4deg)) scale(1.055)`, opacity: 1, easing: 'ease-in-out' },
           { offset: .83, transform: `translateY(2px) rotate(calc(${angle} - 1deg)) scale(.985)`, opacity: 1 },
           { transform: `translateY(0) rotate(${angle}) scale(1)`, opacity: 1 }
-        ], { duration: 590, delay: index * 62, fill: 'backwards' });
-      });
+        ], { duration: 590, delay: index * 62, fill: 'backwards' }));
       animations.at(-1).onfinish = () => { playground.dataset.artReady = ''; };
     }
     function checkProgress() {
@@ -375,8 +383,8 @@
     }
     function observe() {
       if (timing) {
-        // Start with the portal, not a later intersection or expansion threshold.
-        popAt = pinDistance() * timing.start;
+        // Let the stickers enter while the compact page is holding still.
+        popAt = pinDistance() * timing.holdStart / (1 + timing.hold);
         checkProgress();
         return;
       }
@@ -781,6 +789,7 @@
 
   reduced.addEventListener('change', setup);
   revealLayout.addEventListener('change', setup);
+  matchMedia('(max-width: 740px)').addEventListener('change', setup);
   setup();
   footerPills();
 })();

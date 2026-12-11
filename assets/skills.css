@@ -26,17 +26,21 @@
 
 .skills-reveal {
   --skills-screen: 100vh;
-  --skills-pin: calc(var(--skills-screen) * 1.8);
+  --skills-pin-screens: 1.8;
+  --skills-hold-screens: .30;
+  --skills-base-pin: calc(var(--skills-screen) * var(--skills-pin-screens));
+  --skills-hold: calc(var(--skills-screen) * var(--skills-hold-screens));
+  --skills-pin: calc(var(--skills-base-pin) + var(--skills-hold));
   --folder-finish: .35;
   --folder-start: 0;
-  --portal-start: .35;
+  --portal-start: var(--folder-finish);
   --portal-end: .84;
   --collection-fade-start: .81;
   --collection-fade-end: .90;
   /* rAF equivalents of the native 86% keyframe and its two easings. */
   --portal-round-end: .86;
   --portal-round-scale: .991;
-  --portal-ease-open: .25672, .48271, .41504, .93126;
+  --portal-ease-open: .42, 0, .36, 1;
   --portal-ease-flat: .31277, .65831, .64539, 1;
   --portal-scale: .18;
   --portal-radius: 40px;
@@ -231,7 +235,7 @@
   [data-scroll-reveal="native"] :is(.skills-flap, .skills-file, .skills-flap-shade) {
     animation: var(--folder-animation) 1ms cubic-bezier(.28, .12, .32, 1) both;
     animation-timeline: scroll(root block);
-    animation-range: calc(var(--skills-pin) * var(--folder-start)) calc(var(--skills-pin) * var(--folder-finish));
+    animation-range: calc(var(--skills-base-pin) * var(--folder-start)) calc(var(--skills-base-pin) * var(--folder-finish));
   }
   [data-scroll-reveal="native"] .skills-flap { --folder-animation: skills-hinge; }
   [data-scroll-reveal="native"] .skills-file { --folder-animation: skills-lift; }
@@ -239,19 +243,33 @@
   [data-scroll-reveal="native"] :is(.skills-play-surface, .skills-playground) {
     animation: var(--portal-animation) 1ms linear both;
     animation-timeline: scroll(root block);
-    animation-range: calc(var(--skills-pin) * var(--portal-start)) calc(var(--skills-pin) * var(--portal-end));
+    animation-range: calc(var(--skills-base-pin) * var(--portal-start) + var(--skills-hold))
+      calc(var(--skills-base-pin) * var(--portal-end) + var(--skills-hold));
   }
-  [data-scroll-reveal="native"] .skills-play-surface { --portal-animation: skills-turn-page; }
-  [data-scroll-reveal="native"] .skills-playground { --portal-animation: skills-clip-page; }
+  [data-scroll-reveal="native"] .skills-play-surface {
+    --portal-animation: skills-turn-page;
+    will-change: transform;
+  }
+  [data-scroll-reveal="native"] .skills-playground {
+    --portal-animation: skills-clip-page;
+    will-change: clip-path;
+    animation-name: skills-clip-page, skills-show-page;
+    animation-timing-function: linear, steps(1, end);
+    animation-range-start: calc(var(--skills-base-pin) * var(--portal-start) + var(--skills-hold)), 0px;
+    animation-range-end: calc(var(--skills-base-pin) * var(--portal-end) + var(--skills-hold)),
+      calc(var(--skills-base-pin) * var(--portal-start));
+  }
   [data-scroll-reveal="native"] .skills-collection {
     animation: skills-fade-collection 1ms linear both;
     animation-timeline: scroll(root block);
-    animation-range: calc(var(--skills-pin) * var(--collection-fade-start)) calc(var(--skills-pin) * var(--collection-fade-end));
+    animation-range: calc(var(--skills-base-pin) * var(--collection-fade-start) + var(--skills-hold))
+      calc(var(--skills-base-pin) * var(--collection-fade-end) + var(--skills-hold));
   }
   [data-scroll-reveal="native"] .skills-hero {
     animation: skills-hero-recede 1ms ease-out both;
     animation-timeline: scroll(root block);
-    animation-range: calc(var(--skills-pin) * var(--hero-recede-start)) calc(var(--skills-pin) * var(--portal-end));
+    animation-range: calc(var(--skills-base-pin) * var(--hero-recede-start) + var(--skills-hold))
+      calc(var(--skills-base-pin) * var(--portal-end) + var(--skills-hold));
   }
 }
 
@@ -266,7 +284,7 @@
 @keyframes skills-turn-page {
   0% {
     transform: scale(var(--portal-scale));
-    animation-timing-function: cubic-bezier(.25672, .48271, .41504, .93126);
+    animation-timing-function: cubic-bezier(.42, 0, .36, 1);
   }
   86% {
     transform: scale(calc(1 - var(--portal-gap) * var(--portal-round-gap)));
@@ -278,17 +296,19 @@
 @keyframes skills-clip-page {
   0% {
     clip-path: var(--portal-closed);
-    visibility: hidden;
-    animation-timing-function: cubic-bezier(.25672, .48271, .41504, .93126);
+    animation-timing-function: cubic-bezier(.42, 0, .36, 1);
   }
   86% {
     clip-path: inset(calc(var(--portal-inset-top) * var(--portal-round-gap))
       calc(var(--portal-inset-x) * var(--portal-round-gap))
       calc(var(--portal-inset-bottom) * var(--portal-round-gap)) round var(--portal-radius));
-    visibility: visible;
     animation-timing-function: cubic-bezier(.31277, .65831, .64539, 1);
   }
-  100% { clip-path: inset(0 round 0px); visibility: visible; }
+  100% { clip-path: inset(0 round 0px); }
+}
+@keyframes skills-show-page {
+  from { visibility: hidden; }
+  to { visibility: visible; }
 }
 @keyframes skills-hero-recede {
   from { transform: scale(1); opacity: 1; visibility: visible; }
@@ -333,7 +353,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: min(calc(var(--skills-screen) * .60), clamp(360px, calc(460px + (100vw - 1141px) * .2), 540px));
+  height: min(calc(var(--skills-screen) * .67), clamp(410px, calc(523px + (100vw - 1141px) * .2), 600px));
 }
 .skills-play-surface::before {
   content: "";
@@ -558,7 +578,8 @@
 
 @media (max-width: 740px) {
   .skills-reveal {
-    --skills-pin: calc(var(--skills-screen) * 1.4);
+    --skills-pin-screens: 1.4;
+    --skills-hold-screens: .18;
     --portal-origin-y: 13%;
     --portal-end: .82;
     --collection-fade-start: .79;
@@ -588,7 +609,7 @@
     text-wrap: balance;
   }
   .skills-deck { justify-self: end; text-align: right; }
-  .skills-play-surface { height: min(calc(var(--skills-screen) * .56), clamp(290px, 87vw, 410px)); }
+  .skills-play-surface { height: min(calc(var(--skills-screen) * .62), clamp(325px, 98vw, 460px)); }
   .skills-playground #skills-slogan { font-size: min(9.25vw, 64px); }
   :is(.skills-shape--cloud, .skills-shape--trefoil, .skills-shape--thin-flower) { display: none; }
   .skills-shape--asterisk { --x: -12%; --size: 44%; bottom: 70%; }
