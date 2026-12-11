@@ -30,9 +30,9 @@
   --folder-finish: .35;
   --folder-start: 0;
   --portal-start: .35;
-  --portal-end: .82;
-  --collection-fade-start: .79;
-  --collection-fade-end: .89;
+  --portal-end: .84;
+  --collection-fade-start: .81;
+  --collection-fade-end: .90;
   /* rAF equivalents of the native 86% keyframe and its two easings. */
   --portal-round-end: .86;
   --portal-round-scale: .991;
@@ -333,7 +333,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: min(calc(var(--skills-screen) * .56), clamp(360px, 36vw, 480px));
+  height: min(calc(var(--skills-screen) * .60), clamp(360px, calc(460px + (100vw - 1141px) * .2), 540px));
 }
 .skills-play-surface::before {
   content: "";
@@ -381,14 +381,14 @@
   color: var(--paint);
   transform: rotate(var(--angle, 0deg));
 }
-.skills-shape--cloud { --x: 12%; --size: min(18%, 225px); --paint: var(--skills-yellow); --angle: 9deg; bottom: 78%; }
+.skills-shape--cloud { --x: 12%; --size: min(18%, 225px); --paint: var(--skills-yellow); --angle: 9deg; bottom: 76%; }
 .skills-shape--asterisk { --x: -5%; --size: min(21%, 280px); --paint: var(--skills-blue); --angle: -8deg; bottom: 68%; }
 .skills-shape--ellipses { --x: 81%; --size: min(20%, 280px); --paint: var(--skills-lavender); --angle: -19deg; bottom: 72%; }
-.skills-shape--trefoil { --x: 88%; --y: 34%; --size: min(7%, 90px); --paint: var(--skills-orange); --angle: 18deg; }
+.skills-shape--trefoil { --x: 88%; --y: 32%; --size: min(7%, 90px); --paint: var(--skills-orange); --angle: 18deg; }
 .skills-shape--hill { --x: -9%; --y: 76%; --size: min(38%, 570px); --paint: var(--skills-green); }
-.skills-shape--thin-flower { --x: 19%; --y: 74%; --size: min(10%, 135px); --paint: var(--skills-blush); --angle: -14deg; }
+.skills-shape--thin-flower { --x: 19%; --y: 75%; --size: min(10%, 135px); --paint: var(--skills-blush); --angle: -14deg; }
 .skills-shape--bloom { --x: 72%; --y: 67%; --size: min(35%, 500px); --paint: var(--skills-lime); --angle: -12deg; }
-.skills-shape--round-flower { --x: 64%; --y: 80%; --size: min(9%, 122px); --paint: var(--skills-pink); --angle: 10deg; }
+.skills-shape--round-flower { --x: 64%; --y: 76%; --size: min(9%, 122px); --paint: var(--skills-pink); --angle: 10deg; }
 @media (prefers-reduced-motion: no-preference) {
   .skills-playground[data-art-ready] .skills-shape use {
     pointer-events: visiblePainted;
@@ -557,7 +557,13 @@
 }
 
 @media (max-width: 740px) {
-  .skills-reveal { --skills-pin: calc(var(--skills-screen) * 1.4); --portal-origin-y: 13%; }
+  .skills-reveal {
+    --skills-pin: calc(var(--skills-screen) * 1.4);
+    --portal-origin-y: 13%;
+    --portal-end: .82;
+    --collection-fade-start: .79;
+    --collection-fade-end: .89;
+  }
   .skills-hero {
     --band-height: clamp(90px, min(32vw, var(--skills-screen) * .23), 175px);
     --info-inset: clamp(17px, min(6.4vw, var(--skills-screen) * .031), 29px);
