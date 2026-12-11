@@ -1,7 +1,7 @@
 /* Site-wide scroll entrances (tokens live in motion.css).
  *   text  — a run of copy (eyebrow, heading, paragraphs, link) as one block: fade + 8px rise, 650ms.
  *   card  — items of a card / metric row and self-contained diagrams: fade + 12px rise, 600ms;
- *           peers of one row start 60ms apart (≤ 120ms) and finish together. Rows of images arrive together;
+ *           peers of one row start 70ms apart (≤ 280ms), each over the full 600ms. Rows of images arrive together;
  *           cards with self-animating skill covers only fade (600ms), together.
  *   media — large images and video: frame fades in while the image settles inside it
  *           (covers 1.04 → 1 over 900ms, in-article screenshots 1.02 → 1 over 800ms); image covers that
@@ -29,10 +29,12 @@
   };
   const RISE = { text: token('--m-y-text', 8), card: token('--m-y-card', 12) };
   const TRIGGER = token('--m-trigger', .96);
+  const LEAD = token('--m-trigger-lead', .25);
   const SCALE = { media: token('--m-scale-media', 1.02), cover: token('--m-scale-cover', 1.04) };
   const HIDDEN = .001; // matches .m-wait in motion.css
-  const STAGGER = token('--m-stagger', 60);
-  const STAGGER_MAX = token('--m-stagger-max', 2);
+  const STAGGER = token('--m-stagger', 70);
+  const STAGGER_MAX = token('--m-stagger-max', 4);
+  const QUICK_FADE = token('--m-dur-fade-quick', 320);
   const COVER = '.story-media, .lx-hero-cover, .rc-hero-cover, .cover--img';
 
   // Own choreography or own layout logic: no entrance on these or anything inside them.
@@ -202,6 +204,9 @@
     // about to start decoding costs a long frame. They are still observed, so their copy enters with them.
     u.still = u.kind === 'cover' && u.drift.length === u.media.length && u.media.every((m) => m.tagName === 'VIDEO');
     if (!u.still) u.el.classList.add('m-wait');
+    // Stacked LUMOS research blocks on phones start a quarter screen early and their opacity lands fast,
+    // so no block is pale when it scrolls in; the rise keeps its full length.
+    u.quick = innerWidth <= 760 && u.el.matches('.lx-research > *');
     pending.add(u);
   }
   const isPending = (el) => [...pending].some((u) => u.el === el || u.el.contains(el) || el.contains(u.el));
@@ -256,7 +261,12 @@
         from.translate = `${t[0]}px ${t[1] + RISE[u.kind]}px`;
         to.translate = `${t[0]}px ${t[1]}px`;
       }
-      el.animate([from, to], timing);
+      if (u.quick) {
+        el.animate([{ opacity: from.opacity }, { opacity: to.opacity }], { ...timing, duration: Math.min(QUICK_FADE, duration) });
+        if (t) el.animate([{ translate: from.translate }, { translate: to.translate }], timing);
+      } else {
+        el.animate([from, to], timing);
+      }
     }
   }
   const showNow = (u) => {
@@ -265,8 +275,8 @@
     u.el.classList.remove('m-wait');
   };
 
-  // Peers of one card / metric row arriving together follow each other 60ms apart in reading order
-  // (at most 120ms); everything else starts at once.
+  // Peers of one card / metric row arriving together follow each other 70ms apart in reading order
+  // (at most 280ms); everything else starts at once.
   function batch(list) {
     const rows = new Map();
     for (const u of list) {
@@ -279,8 +289,7 @@
       if (peers.some((u) => u.kind !== 'card')) { peers.forEach((u) => play(u, 0)); continue; }
       const pos = (u) => u.rect || u.el.getBoundingClientRect();
       peers.sort((a, b) => Math.round(pos(a).top / 32) - Math.round(pos(b).top / 32) || pos(a).left - pos(b).left);
-      // Later peers start later but finish together, so no card lingers fainter than its neighbours.
-      peers.forEach((u, i) => { const d = Math.min(i, STAGGER_MAX) * STAGGER; play(u, d, DUR[u.kind] - d); });
+      peers.forEach((u, i) => play(u, Math.min(i, STAGGER_MAX) * STAGGER));
     }
     syncReveal();
   }
@@ -300,16 +309,20 @@
   };
   // Trigger line at 96% of the viewport height (percentage root margins would resolve against width);
   // covers start the moment they enter. Phones start everything just below the edge (+24px).
-  let ioCopy, ioCover;
-  const io = { unobserve: (el) => { ioCopy?.unobserve(el); ioCover?.unobserve(el); } };
+  // Home video covers never fade, so they lead a quarter screen early: their copy is settled by the time
+  // the video comes into view.
+  let ioCopy, ioCover, ioLead;
+  const io = { unobserve: (el) => { ioCopy?.unobserve(el); ioCover?.unobserve(el); ioLead?.unobserve(el); } };
   const observe = () => {
     ioCopy?.disconnect();
     ioCover?.disconnect();
+    ioLead?.disconnect();
     const phone = innerWidth <= 760 ? token('--m-trigger-phone', 24) : null;
     const bottom = phone ?? -Math.round(innerHeight * (1 - TRIGGER));
     ioCopy = new IntersectionObserver(onEntries, { rootMargin: `0px 0px ${bottom}px 0px` });
     ioCover = new IntersectionObserver(onEntries, { rootMargin: `0px 0px ${phone ?? 0}px 0px` });
-    pending.forEach((u) => (u.kind === 'cover' ? ioCover : ioCopy).observe(u.el));
+    ioLead = new IntersectionObserver(onEntries, { rootMargin: `0px 0px ${Math.round(innerHeight * LEAD)}px 0px` });
+    pending.forEach((u) => (u.still || u.quick ? ioLead : u.kind === 'cover' ? ioCover : ioCopy).observe(u.el));
   };
   observe();
   let lastH = innerHeight;

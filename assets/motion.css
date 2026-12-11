@@ -14,10 +14,12 @@
   --m-y-card: 12px;
   --m-scale-media: 1.02;
   --m-scale-cover: 1.04;
-  --m-stagger: 60ms;     /* between peers of one card / metric row */
-  --m-stagger-max: 2;    /* steps, i.e. ≤ 120ms */
+  --m-stagger: 70ms;     /* between peers of one card / metric row */
+  --m-stagger-max: 4;    /* steps, i.e. ≤ 280ms */
+  --m-dur-fade-quick: 320ms; /* opacity of stacked LUMOS research blocks on phones (rise stays 600ms) */
   --m-trigger: .96;      /* entrances start when an element's top crosses 96% of the viewport height */
   --m-trigger-phone: 24; /* ≤ 760px wide: start 24px before the element enters */
+  --m-trigger-lead: .25; /* Home video covers (no fade) trigger their story a quarter screen early */
   --m-parallax: 2.5%;    /* of the media height, capped at --m-parallax-max */
   --m-parallax-max: 24px;
   --m-overscan: 1.055;   /* > 1 + 2 × --m-parallax, so moving media never shows an edge */
