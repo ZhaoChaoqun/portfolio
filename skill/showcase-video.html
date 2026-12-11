@@ -136,9 +136,9 @@
     </div>
     <div class="nb-block">
       <div class="nb-bh"><p class="nb-label">Method</p><h3 id="design-method">让预览与成片保持一致</h3></div>
-      <div class="nb-frame nb-frame--method"><p class="nb-aside nb-hand">预览 = 成片<svg class="nb-mk nb-arrow nb-arrow--aside" viewBox="0 0 56 40" aria-hidden="true"><path class="nb-mk-s" d="M54.0 6.0 Q4.1 7.1, 9.0 37.0"/><path class="nb-mk-h" d="M2.4 30.9 L9.0 37.0 L12.6 30.1"/></svg></p><ol class="nb-method">
+      <div class="nb-frame nb-frame--method"><ol class="nb-method">
         <li class="reveal"><p class="nb-label">Template</p><h4>模板加占位，动画固定</h4><p>模板只负责动画，监听 init 消息获取标题与主题；收到消息才启动、只播一次，不写死文案。</p></li>
-        <li class="reveal"><p class="nb-aside nb-hand nb-aside--m">预览 = 成片<svg class="nb-mk nb-arrow nb-arrow--aside" viewBox="0 0 56 40" aria-hidden="true"><path class="nb-mk-s" d="M54.0 3.0 Q20.5 7.7, 8.0 36.0"/><path class="nb-mk-h" d="M6.1 27.2 L8.0 36.0 L15.1 32.2"/></svg></p><p class="nb-label">Parity</p><h4>HTML 与 React 双端同构</h4><p>每套 HTML 模板都有对应的 React 组件；新增时先迭代 HTML，再复刻为 React，逐帧对比位置、时长与缓动。</p></li>
+        <li class="reveal"><p class="nb-label">Parity</p><h4>HTML 与 React 双端同构</h4><p>每套 HTML 模板都有对应的 React 组件；新增时先迭代 HTML，再复刻为 React，逐帧对比位置、时长与缓动。</p></li>
         <li class="reveal"><p class="nb-label">Version</p><h4>版本号同步</h4><p>generator 与 render 次版本号一致，render 检测模板版本，提示升级不兼容的模板。</p></li>
         <li class="reveal"><p class="nb-label">Easing</p><h4>缓动映射有文档</h4><p>把 GSAP 到 Remotion Easing 的换算写成文档，避免两端动画“差不多但不一样”。</p></li>
       </ol></div>
