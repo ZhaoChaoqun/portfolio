@@ -87,7 +87,7 @@
   --cv-pull-end: -37.33%;
   transform: translateY(var(--cv-pull-start));
 }
-.cv-flower {
+.cv-stickers {
   --cv-pull-start: 31.68%;
   --cv-pull-end: -22.77%;
   transform: translateY(var(--cv-pull-start));
@@ -97,17 +97,17 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .skill-cover.cv-ready > .cv-art { opacity: 1; }
-  .cv-art :is(.cv-curve, .cv-pen, .cv-flower, .cv-cut, .cv-playhead) {
+  .cv-art :is(.cv-curve, .cv-pen, .cv-stickers, .cv-cut, .cv-playhead) {
     animation: var(--cv-story) 2.6s infinite both paused;
   }
-  .cv-playing .cv-art :is(.cv-curve, .cv-pen, .cv-flower, .cv-cut, .cv-playhead) {
+  .cv-playing .cv-art :is(.cv-curve, .cv-pen, .cv-stickers, .cv-cut, .cv-playhead) {
     animation-play-state: running;
     will-change: transform;
   }
   .cv-playing .cv-art .cv-cut { will-change: opacity; }
   .cv-playing .cv-art .cv-playhead { will-change: transform, opacity; }
   .cv-curve { --cv-story: cv-pull-curve; }
-  :is(.cv-pen, .cv-flower) { --cv-story: cv-pull-detail; }
+  :is(.cv-pen, .cv-stickers) { --cv-story: cv-pull-detail; }
   .cv-cut { --cv-story: cv-preview-cut; }
   .cv-playhead { --cv-story: cv-edit-sweep; }
 }

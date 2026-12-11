@@ -577,3 +577,6 @@ body.wk .wk-block > p.wk-hand--side { margin-top: 24px !important; max-width: 96
 /* Wanxiang #solution: no dividers above or below the Layout block (owner request). */
 .case-page.case-v2.wx #solution > .solution:has(.wx-lo),
 .case-page.case-v2.wx #solution > .solution:has(.wx-lo) + .solution { border-top: 0; }
+
+/* HR Workbench: annotation text in violet on this page only. */
+.case-page.case-v2.lx.rc.hr { --v2-annotation: #8264ee; }

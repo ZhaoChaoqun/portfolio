@@ -1,28 +1,12 @@
 (() => {
-  const point = (x, y) => `${x.toFixed(2)} ${y.toFixed(2)}`;
-  function bloom(petals, fill, centre) {
-    const polar = (angle, radius, handle) => {
-      const t = angle * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
-      return [50 + radius * c, 50 + radius * s, -handle * s, handle * c];
-    };
-    const arc = ([x, y, dx, dy], [nx, ny, ndx, ndy]) =>
-      `C${point(x + dx, y + dy)} ${point(nx - ndx, ny - ndy)} ${point(nx, ny)}`;
-    const valleys = petals.map(([angle, , depth], i) => {
-      const next = petals[(i + 1) % petals.length][0] + (i === petals.length - 1 ? 360 : 0);
-      return polar((angle + next) / 2, depth, 10);
-    });
-    // Adjacent petal subpaths share both their valley tangent and their radial edge.
-    const outline = petals.map(([angle, radius, , crownIn = .55 * (radius - 9), crownOut = crownIn], i) => {
-      const left = valleys[(i + petals.length - 1) % petals.length], right = valleys[i];
-      return `M${point(...left)}${arc(left, polar(angle, radius, crownIn))}${arc(polar(angle, radius, crownOut), right)}C${point(...right)} 50 50 50 50C50 50 ${point(...left)} ${point(...left)}Z`;
-    }).join('');
-    return `<path d="${outline}" fill="${fill}"/><circle cx="50" cy="50" r="7.5" fill="${centre}"/>`;
-  }
-
-  const petals = [[-94, 50, 31, 18.5, 17.8], [-15, 48, 33, 17, 17.5], [51, 43, 32], [125, 46, 31], [201, 45, 33]];
-  const pinkFlower = bloom(petals, '#f387b4', '#ffd2e6');
-  const yellowFlower = bloom(petals, '#ffda57', '#d48440');
-  const cloud = 'M30 90C15 90 3 82 3 69C3 57 11 50 18 45C25 40 22 31 26 22C30 13 39 8 49 9C62 10 69 20 69 32C69 39 71 44 77 46C83 48 90 43 96 51C99 55 101 57 101 63C101 75 90 84 77 86C66 88 61 84 52 85C42 86 40 90 30 90Z';
+  // Paths from the Skills hero sticker band, inlined so the covers also render on Home.
+  const stickers = {
+    radial: 'M45 7Q44 3 49 3L57 3Q62 4 61 9L59 31Q58 35 62 32L80 18Q84 15 87 19L91 25Q94 29 90 32L70 44Q66 47 71 47L94 48Q98 48 98 52L97 61Q96 65 91 64L69 60Q65 59 68 63L83 81Q86 85 82 88L75 93Q71 95 68 91L56 71Q53 67 52 72L50 94Q50 98 45 98L37 96Q33 95 34 90L39 69Q40 65 36 68L18 82Q14 85 11 81L7 74Q5 70 10 67L30 56Q34 54 29 53L6 51Q2 50 3 46L4 38Q5 34 10 35L32 41Q36 42 34 38L19 19Q16 15 20 12L27 8Q31 6 34 11L44 31Q47 36 47 31Z',
+    star: 'M37 7C37 2 42 2 43 6L53 29Q55 33 59 31L81 17C84 15 88 17 85 22L69 43Q67 46 71 48L94 60C98 62 96 67 92 66L65 63Q61 62 62 67L63 93C63 98 58 99 57 94L46 71Q44 67 40 69L19 82C15 85 12 82 15 78L30 57Q33 54 29 52L6 40C2 38 3 33 7 34L33 37Q38 38 38 34Z',
+    stack: 'M48 3C74 2 97 10 97 22 97 29 90 35 80 38 91 40 98 46 98 53 98 60 91 66 81 69 91 71 96 76 96 82 95 93 74 98 52 98 27 98 3 93 3 82 3 75 11 70 22 68 10 65 4 60 4 53 4 46 10 41 21 38 9 35 3 29 3 22 3 11 24 4 48 3Z',
+    arch: 'M3 75C3 38 24 5 57 3 92-1 118 23 123 58 126 79 117 94 104 95 92 97 84 89 82 74 79 59 74 49 62 50 50 50 44 61 42 76 40 91 31 96 20 96 9 96 2 87 3 75Z',
+    cloud: 'M25 78C8 76 1 67 2 55 3 44 12 38 24 38 19 24 26 12 40 9 50 6 60 10 65 18 70 6 83 1 96 5 109 10 113 20 109 32 123 33 131 43 130 55 128 73 108 79 89 77 75 81 54 80 43 77 36 79 30 79 25 78Z'
+  };
   const wave = [3, 5, 9, 6, 11, 5, 8, 4, 6, 10, 4, 9, 5, 11, 7, 5, 9, 12, 4, 7, 10, 5, 3, 6]
     .map((h, i) => `M${754 + i * 15} ${337 - h}v${h * 2}`).join('');
 
@@ -48,7 +32,8 @@
           </g>`, 'cv-curve')}
         ${layer([996, 121, 142, 100], `
           <path d="M1001 212C1029 212 1024 172 1059 172" fill="none" stroke="#f6bfd5" stroke-opacity=".92" stroke-width="3" stroke-linecap="round"/>
-          <g transform="translate(1084 171) rotate(9) scale(.9) translate(-50 -50)">${pinkFlower}</g>`, 'cv-flower')}
+          <path d="${stickers.radial}" transform="translate(1044 125) rotate(7 50 50) scale(.86)" fill="#fadce8"/>
+          <path d="${stickers.star}" transform="translate(1095 167) rotate(-7 50 50) scale(.4)" fill="#e9c7f7"/>`, 'cv-stickers')}
         ${layer([934, 212, 49, 61], `
           <path d="M936 213l2 43 10-10 8 17 8-4-9-17 16-4Z" fill="#fff" stroke="#332043" stroke-width="2.7" stroke-linejoin="round"/>`, 'cv-pen')}`
     },
@@ -63,8 +48,11 @@
           <rect x="737" y="115" width="384" height="150" rx="3" fill="#f387b4"/>
           <path d="M737 245Q870 163 1008 202Q1086 221 1121 246v16q0 3-3 3H740q-3 0-3-3Z" fill="#f6bfd5"/>
           <path d="M752 147v-16h16m322 117h16v-16" fill="none" stroke="#332043" stroke-width="2.5"/>
-          <path d="${cloud}" transform="translate(775 149) rotate(-7) scale(.82)" fill="#5058d9"/>
-          <g transform="translate(1034 201) rotate(12) scale(.83) translate(-50 -50)">${yellowFlower}</g>
+          <path d="${stickers.stack}" transform="translate(775 153) rotate(-9 50 50) scale(.75)" fill="#dedaff"/>
+          <svg x="737" y="115" width="384" height="150" viewBox="737 115 384 150" overflow="hidden">
+            <path d="${stickers.cloud}" transform="translate(1002 214) scale(.81)" fill="#cae568"/>
+            <path d="${stickers.arch}" transform="translate(986 162) rotate(11 63 49) scale(.82)" fill="#fff6ad"/>
+          </svg>
           <circle cx="928" cy="190" r="37" fill="#332043"/>
           <path d="M919 173l26 17-26 17Z" fill="#ffda57"/>
           <circle cx="1039" cy="137" r="5" fill="#883454"/>
@@ -76,7 +64,8 @@
         ${layer([737, 115, 384, 150], `
           <rect x="737" y="115" width="384" height="150" rx="3" fill="#f6bfd5"/>
           <path d="M737 116h263L886 265H740q-3 0-3-3Z" fill="#5058d9"/>
-          <g transform="translate(969 191) rotate(12) scale(1.45) translate(-50 -50)">${yellowFlower}</g>
+          <path d="${stickers.cloud}" transform="translate(952 199) scale(1.17)" fill="#cae568"/>
+          <path d="${stickers.arch}" transform="translate(884 127) rotate(-11 63 49) scale(1.2)" fill="#fff6ad"/>
           <path d="M752 147v-16h16m322 117h16v-16" fill="none" stroke="#332043" stroke-width="2.5"/>
           <rect x="1045" y="125" width="68" height="25" rx="3" fill="#f6bfd5"/>
           <circle cx="1053" cy="137" r="5" fill="#883454"/>
