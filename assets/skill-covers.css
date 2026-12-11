@@ -74,7 +74,7 @@
   letter-spacing: .035em;
 }
 
-.cv-art-label { font-size: 30px; }
+.cv-art-label { font-size: 33px; }
 .cv-cut-label { font-size: 23px; }
 .cv-rule { stroke: currentColor; stroke-opacity: .42; stroke-width: 2; }
 .cv-lead { font: italic 300 84px "Fraunces", Georgia, serif; }
@@ -102,8 +102,10 @@
   }
   .cv-playing .cv-art :is(.cv-curve, .cv-pen, .cv-flower, .cv-cut, .cv-playhead) {
     animation-play-state: running;
-    will-change: transform, opacity;
+    will-change: transform;
   }
+  .cv-playing .cv-art .cv-cut { will-change: opacity; }
+  .cv-playing .cv-art .cv-playhead { will-change: transform, opacity; }
   .cv-curve { --cv-story: cv-pull-curve; }
   :is(.cv-pen, .cv-flower) { --cv-story: cv-pull-detail; }
   .cv-cut { --cv-story: cv-preview-cut; }
@@ -121,14 +123,14 @@
 }
 
 @keyframes cv-preview-cut {
-  0%, 22%, 89%, 100% { opacity: 0; }
-  27%, 83% { opacity: 1; }
+  0%, 31%, 89%, 100% { opacity: 0; }
+  36%, 83% { opacity: 1; }
 }
 
 @keyframes cv-edit-sweep {
-  0% { transform: translateX(-1090.625%); opacity: 1; animation-timing-function: cubic-bezier(.32,.43,.58,1); }
-  79% { transform: translateX(0); opacity: 1; }
-  87% { transform: translateX(0); opacity: 0; }
-  88% { transform: translateX(-1090.625%); opacity: 0; }
+  0% { transform: translateX(-1090.625%); opacity: 1; animation-timing-function: cubic-bezier(.34,.38,.62,1); }
+  84% { transform: translateX(0); opacity: 1; }
+  90% { transform: translateX(0); opacity: 0; }
+  91% { transform: translateX(-1090.625%); opacity: 0; }
   100% { transform: translateX(-1090.625%); opacity: 1; }
 }

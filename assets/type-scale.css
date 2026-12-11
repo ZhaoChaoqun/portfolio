@@ -566,3 +566,9 @@ body.wk .wk-block > p.wk-hand--side { margin-top: 24px !important; max-width: 96
 .home a.sk-card--cover { display: block; color: inherit; text-decoration: none; cursor: pointer; }
 .home a.sk-card--cover .sk-media { margin-bottom: 0; }
 .home a.sk-card--cover:focus-visible { outline: 2px solid var(--v2-accent); outline-offset: 4px; }
+
+/* LUMOS glass references: image-to-caption gap (48px reviewed, then -10px per owner). */
+.case-page.case-v2.lx .lx-glassref figure > figcaption { margin-top: 38px; }
+
+/* LUMOS: the brick-red annotation text becomes #FF3BA5 on this page only. */
+.case-page.case-v2.lx.lx--chapters { --v2-annotation: #ff3ba5; }
