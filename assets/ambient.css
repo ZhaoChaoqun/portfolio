@@ -22,22 +22,20 @@ body:is(.home, .about-page, .skills-page)::after {
   background: transparent;
 }
 
+/* About: solid, hard-edged section bands; each wash stays inside its own section. */
 .about-page .about-main > :is(.about-intro, .approach, .about-outro) {
   --ambient-warm-x: 90%;
   --ambient-cool-x: 3%;
-  --ambient-fade: clamp(48px, 9vw, 120px);
   background:
     radial-gradient(ellipse clamp(230px, 35vw, 540px) 28% at var(--ambient-warm-x) 29%, #f8e9de, transparent),
     radial-gradient(ellipse clamp(200px, 32vw, 500px) 28% at var(--ambient-cool-x) 71%, #e0e6f4, transparent),
-    linear-gradient(#fff, #ececee var(--ambient-fade), #ececee calc(100% - var(--ambient-fade)), #fff)
-    #fff;
+    #ececee;
 }
 
 .about-page .about-main > .about-intro {
   background-image:
     radial-gradient(ellipse clamp(230px, 35vw, 540px) 43% at 90% 15%, #f8e9de, transparent),
-    radial-gradient(ellipse clamp(200px, 32vw, 500px) 28% at 3% 71%, #e0e6f4, transparent),
-    linear-gradient(#ececee calc(100% - var(--ambient-fade)), #fff);
+    radial-gradient(ellipse clamp(200px, 32vw, 500px) 28% at 3% 71%, #e0e6f4, transparent);
 }
 
 .about-page .about-main > .approach {
