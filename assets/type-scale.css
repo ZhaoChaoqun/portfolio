@@ -462,7 +462,7 @@ body.nbp .nb .nb-cta, body.wk .wk .wk-cta:not(.wk-cta--quiet), .wk .wk-cta:not(.
 }
 body.nbp .nb .nb-cta svg, .wk .wk-cta svg { transform: none !important; transition: none !important; }
 body.nbp .nb .nb-cta:is(:hover, :focus-visible, :active) { background: var(--nb-lime) !important; color: #111 !important; transform: none !important; }
-.wk .wk-cta:not(.wk-cta--quiet):is(:hover, :focus-visible, :active) { background: #ceed78 !important; color: #111 !important; transform: none !important; }
+.wk .wk-cta:not(.wk-cta--quiet):is(:hover, :focus-visible, :active) { background: var(--wk-violet) !important; color: #fff !important; transform: none !important; }
 
 /* Showcase: Skill-files stats all styled like the lead "8 套场景模板". */
 .nb .nb-stats li b { font-size: 72px !important; padding-top: 0 !important; }
