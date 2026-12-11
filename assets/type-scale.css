@@ -408,3 +408,78 @@ body.home .site-footer .contact-line { display: flex; }
 /* Skills cards: copy stacked like the Home skill cards, link under the text. */
 .skills-page .skills-card-copy { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; align-items: start; }
 .skills-page .skills-card-copy > .link-arrow { justify-self: start; margin-top: 14px; }
+
+/* About: approach subtitle centred under its heading. */
+.about-main #approach .center-head > p:not(.eyebrow-s) { text-align: center; }
+
+/* Showcase skill page */
+/* Numbers: one solid black disc with a white numeral everywhere. */
+.nb .nb-num, .nb .nb-step .nb-num, .nb .nb-head .nb-num {
+  display: grid; place-items: center; width: 30px !important; height: 30px !important; margin: 0;
+  border-radius: 50%; background: #111; color: #fff;
+  font: 500 13px/1 "Outfit", var(--v2-sans) !important; letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+.nb .nb-num span { padding: 0 !important; background: none !important; transform: none !important; }
+.nb .is-gate .nb-num::before { content: none !important; }
+/* Section heads: one column, number on top, everything flush left. */
+.nb .nb-head { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "num" "h2" "lede" !important; justify-items: start !important; text-align: left; margin-left: 0 !important; column-gap: 0 !important; }
+.nb .nb-head .nb-num { margin-bottom: 4px; }
+/* Background notes: three equal centred columns sharing row lines. */
+.nb .nb-notes { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: repeat(5, auto); }
+.nb .nb-notes > .nb-note { display: grid !important; grid-row: span 5; grid-template-rows: subgrid; justify-items: center; align-items: start; row-gap: 12px; margin-top: 0 !important; padding-left: 0; border-left: 0; text-align: center; }
+.nb .nb-note .nb-icon { align-self: end; margin-bottom: 0 !important; }
+.nb .nb-note-hand { justify-content: center; margin-top: 0 !important; }
+@media (max-width: 760px) {
+  .nb .nb-notes { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none; }
+  .nb .nb-notes > .nb-note { grid-row: auto; grid-template-rows: none; }
+}
+body.nbp .nb .nb-notes .nb-note > p { text-align: center !important; text-wrap: balance !important; word-break: keep-all !important; }
+@media (min-width: 761px) and (max-width: 1199px) {
+  body.nbp .nb .nb-notes .nb-note > p { text-wrap: wrap !important; word-break: normal !important; }
+}
+
+/* Skill sub-pages: Back matches the case-page Back exactly. */
+body.sk-page a.back {
+  top: 30px; left: clamp(16px, 3.4vw, 44px); gap: 9px; height: auto;
+  padding: 10px 18px 10px 14px; border: 0 !important; border-radius: 999px;
+  background: rgba(247, 248, 249, .86) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: #111 !important; font: 500 var(--v2-ui) var(--en, "Outfit"), var(--zh, sans-serif) !important;
+  letter-spacing: .06em !important; text-transform: none; box-shadow: none;
+}
+body.sk-page a.back svg { width: 18px; height: 18px; stroke: currentColor; transition: transform var(--v2-hover) var(--v2-ease-out); }
+@media (max-width: 760px) { body.sk-page a.back { top: 14px; } }
+@media (hover: hover) and (pointer: fine) {
+  body.sk-page a.back:hover { color: #000 !important; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
+  body.sk-page a.back:hover svg { transform: translateX(-3px); }
+}
+body.sk-page a.back:is(:focus-visible, :active) { color: #000 !important; border-color: transparent !important; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
+body.sk-page a.back:focus-visible svg { transform: translateX(-3px); }
+
+/* Skill sub-pages: primary CTA stays put; hover/focus swaps to lime with dark ink. */
+body.nbp .nb .nb-cta, body.wk .wk .wk-cta:not(.wk-cta--quiet), .wk .wk-cta:not(.wk-cta--quiet) {
+  transform: none !important;
+  transition: background-color .2s ease, color .2s ease !important;
+}
+body.nbp .nb .nb-cta svg, .wk .wk-cta svg { transform: none !important; transition: none !important; }
+body.nbp .nb .nb-cta:is(:hover, :focus-visible, :active) { background: var(--nb-lime) !important; color: #111 !important; transform: none !important; }
+.wk .wk-cta:not(.wk-cta--quiet):is(:hover, :focus-visible, :active) { background: #ceed78 !important; color: #111 !important; transform: none !important; }
+
+/* Showcase: Skill-files stats all styled like the lead "8 套场景模板". */
+.nb .nb-stats li b { font-size: 72px !important; padding-top: 0 !important; }
+.nb .nb-stats li .nb-hl { --hl: var(--nb-stat-hl) !important; background: var(--hl) 0 76% / 100% 46% no-repeat !important; }
+.nb .nb-stats { --nb-stat-hl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-30%25' width='110%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .5' numOctaves='2' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Cg filter='url(%23r)' fill='%23c6f329'%3E%3Cpath fill-opacity='.74' d='M6 14 C60 11 140 9 188 8 C194 9 198 14 196 20 C192 27 186 31 180 32 C130 33 60 35 8 36 C3 30 3 19 6 14 Z'/%3E%3Cpath fill-opacity='.3' d='M150 10 C170 9 186 9 192 11 L190 30 C176 31 162 31 150 31 Z'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* Showcase closing: same size, weight and colour as the Wanxiang closing, centred. */
+body.nbp .nb .nb-closing > p:first-child { font: 300 var(--v2-body) var(--v2-prose) !important; color: var(--v2-secondary) !important; letter-spacing: -.01em !important; text-align: center !important; }
+
+/* Skill file viewer: fade the code itself instead of painting a white band over it. */
+.sk-viewer.has-more::after, .nb .sk-viewer::after, .nb .sk-viewer.has-more::after { content: none !important; }
+.sk-viewer.has-more pre { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent) !important; mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent) !important; }
+
+/* Hand-drawn arrows ~18% lighter. */
+.nb .nb-mk { stroke-width: 2.95 !important; }
+.nb .nb-arrow--flow { stroke-width: 2.95 !important; }
+@media (max-width: 760px) { .nb .nb-mk { stroke-width: 2.15 !important; } .nb .nb-arrow--flow { stroke-width: 2.3 !important; } }
+.wk .wk-mk { stroke-width: 1.75 !important; }
+.nb .nb-stats li b { font-weight: 400 !important; color: var(--t1) !important; line-height: .95 !important; }
+.nb .nb-stats li b .nb-hl { padding: 0 .3em !important; }
