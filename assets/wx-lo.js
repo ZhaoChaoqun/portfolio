@@ -3,7 +3,7 @@
   if (!svg) return;
   const VIEW_W = svg.viewBox.baseVal.width;
   const BODY_PX = 13;
-  const GAP_PX = 4;
+  const GAP_PX = 10;
   const groups = [...svg.querySelectorAll('.wl-label')].map((g) => {
     const head = g.querySelector('.wl-label-heading');
     const body = g.querySelector('.wl-label-body');

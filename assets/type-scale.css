@@ -250,8 +250,8 @@ body .lx-glassref :is(.gr-img, .gr-img .mm-shell, .gr-img img) { border-radius: 
 body.case-page .case-main :is(.closing, .lx-closing) p { text-align: center !important; }
 
 /* Text links keep a 44px hit area but sit 20px closer to the copy above. */
-.home main .link-arrow:not(.skill-cta) { margin-top: -8px; }
-.home main .lab-head .link-arrow:not(.skill-cta) { margin-top: 8px; }
+.home main .link-arrow:not(.skill-cta) { margin-top: 8px; }
+.home main .lab-head .link-arrow:not(.skill-cta) { margin-top: 24px; }
 
 /* Skill CTAs read as the same quiet text link as the home "View details". */
 body .link-arrow.skill-cta.skill-cta {
@@ -284,8 +284,24 @@ body .link-arrow.skill-cta svg {
   .home .sk-card:hover .link-arrow.skill-cta svg { transform: translateX(3px); }
 }
 body .link-arrow.skill-cta:focus-visible { color: #000; }
-.home .sk-card .link-arrow.skill-cta { margin-top: -18px; }
+.home .sk-card .link-arrow.skill-cta { margin-top: -2px; }
 
 /* Skills page: more air under the covers and above the keyword pile. */
 .skills-page .skills-card-copy { padding-top: clamp(28px, 3.2vw, 46px); }
 .skills-page .skills-pile { margin-top: clamp(40px, 5.6vw, 80px); }
+
+/* Home bridge: +60px above and a 60px longer rule (about +32px on phones). */
+.home section.bridge { margin-top: clamp(32px, 4.2vw, 60px); }
+.home section.bridge .bridge-line { block-size: clamp(48px, calc(16px + 4.2vw), 74px); }
+
+/* Home work covers zoom gently while the whole story is hovered. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home .story .story-media { overflow: hidden; }
+  .home .story .story-media :is(video, img) { transition: transform 600ms var(--v2-ease-out); }
+  .home .story:hover .story-media :is(video, img) { transform: scale(1.04); }
+}
+
+/* Wanxiang diagnosis: muted rose labels for the three misalignments. */
+.case-page.case-v2.wx { --wx-rose: #a8506f; }
+.case-page.case-v2.wx #diagnosis .grid-3.ruled .idx,
+.case-page.case-v2.wx .wx-lc li > span { color: var(--wx-rose) !important; }

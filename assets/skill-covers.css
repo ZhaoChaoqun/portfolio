@@ -33,36 +33,80 @@
   object-fit: contain;
 }
 
-.skill-cover.cv-ready > .cv-poster { opacity: 0; }
-.skill-cover:not(.cv-ready) > .cv-art { opacity: 0; }
-
 .cv-art {
   fill: currentColor;
+  opacity: 0;
   pointer-events: none;
   user-select: none;
 }
 
 .cv-meta {
   font: 500 36px ui-monospace, "SF Mono", Consolas, monospace;
-  letter-spacing: .04em;
+  letter-spacing: .05em;
 }
 
-.cv-token-label { font: 600 35px ui-monospace, "SF Mono", Consolas, monospace; }
-.cv-rule { stroke: currentColor; stroke-opacity: .56; stroke-width: 1.5; }
-.cv-lead { font: italic 300 83px "Fraunces", Georgia, serif; word-spacing: .07em; }
-[data-skill-cover="video"] .cv-lead { font-size: 78px; }
-.cv-display, .cv-credit { font-family: "Cover Bricolage", system-ui, sans-serif; font-weight: 800; }
-.cv-credit { font-size: 38px; letter-spacing: -.02em; }
-.cv-credit-italic { font: italic 300 40px "Fraunces", Georgia, serif; }
-.cv-button-outline { transform-box: fill-box; transform-origin: center; }
-[data-skill-cover="ea"] .cv-enter--third { --cv-enter-offset: 5px; }
+.cv-button-label { font: 500 43px ui-monospace, "SF Mono", Consolas, monospace; }
+.cv-rule { stroke: currentColor; stroke-opacity: .42; stroke-width: 2; }
+.cv-lead { font: italic 300 84px "Fraunces", Georgia, serif; }
+.cv-display { font: 800 268px "Cover Bricolage", system-ui, sans-serif; letter-spacing: -.035em; }
+[data-skill-cover="ea"] .cv-meta { font-size: 43px; }
+[data-skill-cover="ea"] .cv-lead { letter-spacing: .008em; }
+[data-skill-cover="ea"] .cv-display { font-size: 247px; letter-spacing: .004em; }
+.cv-square, .cv-radius-before { opacity: 0; }
+.cv-progress {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(.955665);
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .cv-seen .cv-enter { animation: cv-enter .8s cubic-bezier(.2,.68,.27,1) both; }
-  .cv-seen .cv-enter--second { animation-delay: .11s; }
-  .cv-seen .cv-enter--third { animation-delay: .23s; }
-  .skill-cover:not(.cv-playing) .cv-enter { animation-play-state: paused; }
-  .cv-playing :is(.cv-film, .cv-token, .cv-cursor, .cv-button-outline) { will-change: transform; }
+  .skill-cover.cv-ready > .cv-poster { opacity: 0; }
+  .skill-cover.cv-ready > .cv-art { opacity: 1; }
+
+  .cv-art :is(.cv-token, .cv-square, .cv-radius-before, .cv-radius-after, .cv-playhead, .cv-progress) {
+    animation: var(--cv-story) 10s cubic-bezier(.44, 0, .28, 1) -5.4s infinite both paused;
+  }
+  .cv-playing .cv-art :is(.cv-token, .cv-square, .cv-radius-before, .cv-radius-after, .cv-playhead, .cv-progress) { animation-play-state: running; }
+  .cv-token { --cv-story: cv-drag-token; }
+  .cv-square { --cv-story: cv-button-radius; }
+  .cv-radius-before { --cv-story: cv-radius-before; }
+  .cv-radius-after { --cv-story: cv-radius-after; }
+  .cv-playhead { --cv-story: cv-sweep-playhead; }
+  .cv-progress { --cv-story: cv-sweep-progress; }
 }
 
-@keyframes cv-enter { from { opacity: 0; transform: translateY(var(--cv-enter-offset, 14px)); } }
+@keyframes cv-drag-token {
+  0%, 23%, 93%, 100% { transform: translate(-66px, -20px); opacity: 1; }
+  46%, 76% { transform: translate(0, 0); opacity: 1; }
+  82% { transform: translate(0, 0); opacity: 0; }
+  83%, 88% { transform: translate(-66px, -20px); opacity: 0; }
+}
+
+@keyframes cv-button-radius {
+  0%, 34%, 91%, 100% { opacity: 1; }
+  47%, 81% { opacity: 0; }
+}
+
+@keyframes cv-radius-before {
+  0%, 39%, 90%, 100% { opacity: 1; }
+  44%, 86% { opacity: 0; }
+}
+
+@keyframes cv-radius-after {
+  0%, 44%, 85%, 100% { opacity: 0; }
+  49%, 81% { opacity: 1; }
+}
+
+@keyframes cv-sweep-playhead {
+  0%, 24%, 94%, 100% { transform: translateX(-370px); opacity: 1; }
+  54%, 77% { transform: translateX(0); opacity: 1; }
+  83% { transform: translateX(0); opacity: 0; }
+  84%, 89% { transform: translateX(-370px); opacity: 0; }
+}
+
+@keyframes cv-sweep-progress {
+  0%, 24%, 94%, 100% { transform: scaleX(.044335); opacity: 1; }
+  54%, 77% { transform: scaleX(.955665); opacity: 1; }
+  83% { transform: scaleX(.955665); opacity: 0; }
+  84%, 89% { transform: scaleX(.044335); opacity: 0; }
+}
