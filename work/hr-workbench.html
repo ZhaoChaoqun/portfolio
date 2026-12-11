@@ -9,15 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.13">
+<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.14">
 <link rel="stylesheet" href="../assets/lumos.css?v=122">
 <link rel="stylesheet" href="../assets/rc.css?v=54">
 <link rel="stylesheet" href="../assets/hr.css?v=29">
 <script defer src="../assets/site.js?v=20261210-v2.8"></script>
 <script defer src="../assets/media-motion.js?v=2"></script>
 <script defer src="../assets/thinking-dots.js?v=6"></script>
-<link rel="stylesheet" href="../assets/type-scale.css?v=16">
+<link rel="stylesheet" href="../assets/type-scale.css?v=23">
 <link rel="stylesheet" href="../assets/media-motion.css?v=2">
+<script defer src="../assets/orphan-guard.js?v=4"></script>
 </head>
 <body class="case-page case-v2 lx rc hr">
 <a class="skip-link" href="#content">跳至项目内容</a>
@@ -48,8 +49,8 @@
       <h3 class="lx-h3"><small>Challenges</small>三个挑战：空间、工具区与链路</h3>
       <div class="lx-goals">
         <article class="reveal"><span>01</span><h4>多栏空间如何分配</h4><p>Agent 自带侧边栏、对话区与可选的详情区，加上工具区最多四栏；屏幕尺寸各异，固定比例只适合一部分任务。</p></article>
-        <article class="reveal"><span>02</span><h4>侧栏工具如何承载与编排</h4><p>工具区位于侧边、宽度有限，官方与用户生成的工具形态各异；而 HR 的常用工具很少变动，编排应交给规则，而非频繁手<span class="prose-end">动调整。</span></p></article>
-        <article class="reveal"><span>03</span><h4>如何精准指向要改的内容</h4><p>用文字描述工具中的某处内容，费力且易指错，Agent 难以定位；选取作为新交互，还需让用户自然发现、理<span class="prose-end">解用法。</span></p></article>
+        <article class="reveal"><span>02</span><h4>侧栏工具如何承载与编排</h4><p>工具区位于侧边、宽度有限，官方与用户生成的工具形态各异；而 HR 的常用工具很少变动，编排应交给规则，而非频繁手动调整。</p></article>
+        <article class="reveal"><span>03</span><h4>如何精准指向要改的内容</h4><p>用文字描述工具中的某处内容，费力且易指错，Agent 难以定位；选取作为新交互，还需让用户自然发现、理解用法。</p></article>
       </div>
     </div>
     <div class="lx-block">
@@ -57,8 +58,8 @@
       <p>三个挑战逐层依赖：工具区获得的宽度决定工具卡形态与编排方式，容器与编排稳定后，往返链路才有落点。设计因此由外向内推导——空间 → 工具区（容器与编排）→ 链路，每层先确立一条原则。</p>
       <div class="lx-goals">
         <article class="reveal"><span>空间</span><h4>比例可调，形态有界</h4><p>Agent 与工具区比例连续可调，压缩时按优先级渐进收起，形态始终有界。</p></article>
-        <article class="reveal"><span>工具区</span><h4>容器统一，布局由规则驱动</h4><p>大小卡分层承载差异，布局按工具属性自动成对，减少手<span class="prose-end">动编排。</span></p></article>
-        <article class="reveal"><span>链路</span><h4>所见即所选，选中即可改</h4><p>选取工具卡元素带入对话，输入框与工具顶栏均<span class="prose-end">可发起。</span></p></article>
+        <article class="reveal"><span>工具区</span><h4>容器统一，布局由规则驱动</h4><p>大小卡分层承载差异，布局按工具属性自动成对，减少手动编排。</p></article>
+        <article class="reveal"><span>链路</span><h4>所见即所选，选中即可改</h4><p>选取工具卡元素带入对话，输入框与工具顶栏均可发起。</p></article>
       </div>
     </div>
   </section>
@@ -67,7 +68,7 @@
     <div class="lx-sec-title">
       <span>02</span>
       <h2 id="s2">框架布局：多栏并存与渐进收起</h2>
-      <p>Agent 自身已有侧边栏、对话区与详情区，加上工具区，复杂时四栏并存。我从三个层面建立布局规则：默认比例以对话为主、工具为辅；空间不足时各区按优先级渐进收起；收起后保留窄栏，入口常驻、一<span class="prose-end">键恢复。</span></p>
+      <p>Agent 自身已有侧边栏、对话区与详情区，加上工具区，复杂时四栏并存。我从三个层面建立布局规则：默认比例以对话为主、工具为辅；空间不足时各区按优先级渐进收起；收起后保留窄栏，入口常驻、一键恢复。</p>
     </div>
 
     <div class="lx-block">
@@ -84,15 +85,15 @@
     <div class="lx-sec-title">
       <span>03</span>
       <h2 id="s3">工具区：分级容器与规则化编排</h2>
-      <p>HR 在一段周期内关注的内容相对固定，布局调整频次低；工具又以数据类内容为主，更需要完整的展示空间，而非高自由度的排布。因此我以统一容器承载差异、以规则替代自由布局，从容器分级、属性排布与添加编排三个层面，让工具区在有限宽度下保<span class="prose-end">持秩序。</span></p>
+      <p>HR 在一段周期内关注的内容相对固定，布局调整频次低；工具又以数据类内容为主，更需要完整的展示空间，而非高自由度的排布。因此我以统一容器承载差异、以规则替代自由布局，从容器分级、属性排布与添加编排三个层面，让工具区在有限宽度下保持秩序。</p>
     </div>
 
     <div class="lx-block">
       <ol class="rc-steps rc-steps--stack rc-steps--notop">
         <li class="reveal"><span>Container</span><h4>小卡常驻，大卡专注</h4><p>小卡常驻侧栏，呈现精简功能或摘要；点击全屏按钮即展开为近全屏弹窗，承载完整内容与功能，关闭后回到原位、状态保留。容器只约定外框与通用操作，内部可由需求方设计或用户以 AI 生成；无精简版的工具，小卡展示内容开头，限高并在卡内滚动。</p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/hr/hr-smallcard-2400.jpg?v=2" srcset="../assets/img/hr/hr-smallcard-1200.jpg?v=2 1200w, ../assets/img/hr/hr-smallcard-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1025" alt="小卡规范：左侧为人才标签小卡，中间标注标题区、操作区与内容区，右侧加高小卡标注最大可滚动高度" loading="lazy" decoding="async"></figure><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/hr/hr-bigcard-2400.jpg?v=1" srcset="../assets/img/hr/hr-bigcard-1200.jpg?v=1 1200w, ../assets/img/hr/hr-bigcard-2400.jpg?v=1 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1025" alt="大卡：人才标签以近全屏弹窗展开，左侧为标签列表，中间为筛选栏与人员表格，右侧附设计标注" loading="lazy" decoding="async"></figure></li>
-        <li class="reveal"><span>Layout</span><h4>属性成对，同行等高</h4><p>每个工具在属性中声明“可单双栏”或“仅单栏”。工具区默认单栏；宽度到达临界值后，可双栏的工具按顺序两两成对并排，无配对对象的撑开为单栏。工具卡高度可自由拉伸，成对时两卡同步调高，保持<span class="prose-end">行对齐。</span></p><figure class="lx-fig hr-pr2 rc-step-fig"><img class="hr-pr2-full" src="../assets/img/hr/hr-pr-full-2400.jpg?v=1" srcset="../assets/img/hr/hr-pr-full-1200.jpg?v=1 1200w, ../assets/img/hr/hr-pr-full-2400.jpg?v=1 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="703" alt="工具按属性成对：左图单栏，A、B、D 为单双栏，C 为仅单栏，纵向排列；箭头指向右图按属性成对，A、B 并排同高，C、D 各占一行。图例：01 A B 按顺序成对并排，高度同步；02 C 仅单栏，独占一行；03 D 无配对对象，撑开为单栏" loading="lazy" decoding="async"><div class="hr-pr2-m"><div class="hr-pr2-dia"><img src="../assets/img/hr/hr-pr-1.jpg?v=1" width="1100" height="728" alt="单栏：A、B、D 为单双栏，C 为仅单栏，四张工具卡纵向排列" loading="lazy" decoding="async"><b>单栏</b></div><img class="hr-pr2-arrow" src="../assets/img/hr/hr-pr-arrow.png?v=1" width="532" height="40" alt="" aria-hidden="true"><div class="hr-pr2-dia"><img src="../assets/img/hr/hr-pr-2.jpg?v=1" width="1100" height="728" alt="按属性成对：A、B 并排同高，C、D 各占一行" loading="lazy" decoding="async"><b>按属性成对</b></div><ol class="hr-pr2-legend"><li><img src="../assets/img/hr/hr-pr-n1.png?v=1" width="120" height="120" alt="01" loading="lazy" decoding="async"><span>A B 按顺序成对并排，高度同步</span></li><li><img src="../assets/img/hr/hr-pr-n2.png?v=1" width="120" height="120" alt="02" loading="lazy" decoding="async"><span>C 仅单栏，独占一行</span></li><li><img src="../assets/img/hr/hr-pr-n3.png?v=1" width="120" height="120" alt="03" loading="lazy" decoding="async"><span>D 无配对对象，撑开为单栏</span></li></ol></div></figure></li>
-        <li class="reveal"><span>Order</span><h4>添加与编排</h4><p>添加有两条路径：在工具市场浏览时一键添加到常用，或在“工具编排”页边看布局边添加；前者服务发现，后者服务整理，入口贴合各自场景。编排上，工具区仅保留置顶，满足高频的快速调整；拖拽排序集中在编排页，并可预览保存前的配对结果。日常使用时工具区保持稳定、不易误操作，需要调整时也能一步到位；顺序变化后按同一规则重新成对，结果<span class="prose-end">可预期。</span></p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/hr/hr-market-2400.jpg?v=2" srcset="../assets/img/hr/hr-market-1200.jpg?v=2 1200w, ../assets/img/hr/hr-market-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1286" alt="HR Agent 工具市场：按市场、我创建的、收藏与最近访问分类并支持搜索，工具卡可一键添加到常用，右侧为常用工具区" loading="lazy" decoding="async"></figure><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/hr/hr-compose-2400.jpg?v=2" srcset="../assets/img/hr/hr-compose-1200.jpg?v=2 1200w, ../assets/img/hr/hr-compose-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1286" alt="“工具编排”页：左侧按来源列出工具并可逐个添加，右侧预览双列布局，快捷入口与随手记成对并排，落户进度独占一行" loading="lazy" decoding="async"></figure></li>
-        <li class="reveal"><span>Visual</span><h4>层级与配色</h4><p>工具区以浅蓝紫渐变底承托白卡，与近白的对话区形成明确的层级：以底色分层替代描边与投影，去除线框带来的视觉噪音；渐变底保持通透轻盈，白卡承载数据内容，阅读焦点自然落在卡片上。多栏并存时，底色同时界定工具区的空间边界，对话与工具一<span class="prose-end">眼可辨。</span></p></li>
+        <li class="reveal"><span>Layout</span><h4>属性成对，同行等高</h4><p>每个工具在属性中声明“可单双栏”或“仅单栏”。工具区默认单栏；宽度到达临界值后，可双栏的工具按顺序两两成对并排，无配对对象的撑开为单栏。工具卡高度可自由拉伸，成对时两卡同步调高，保持行对齐。</p><figure class="lx-fig hr-pr2 rc-step-fig"><img class="hr-pr2-full" src="../assets/img/hr/hr-pr-full-2400.jpg?v=1" srcset="../assets/img/hr/hr-pr-full-1200.jpg?v=1 1200w, ../assets/img/hr/hr-pr-full-2400.jpg?v=1 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="703" alt="工具按属性成对：左图单栏，A、B、D 为单双栏，C 为仅单栏，纵向排列；箭头指向右图按属性成对，A、B 并排同高，C、D 各占一行。图例：01 A B 按顺序成对并排，高度同步；02 C 仅单栏，独占一行；03 D 无配对对象，撑开为单栏" loading="lazy" decoding="async"><div class="hr-pr2-m"><div class="hr-pr2-dia"><img src="../assets/img/hr/hr-pr-1.jpg?v=1" width="1100" height="728" alt="单栏：A、B、D 为单双栏，C 为仅单栏，四张工具卡纵向排列" loading="lazy" decoding="async"><b>单栏</b></div><img class="hr-pr2-arrow" src="../assets/img/hr/hr-pr-arrow.png?v=1" width="532" height="40" alt="" aria-hidden="true"><div class="hr-pr2-dia"><img src="../assets/img/hr/hr-pr-2.jpg?v=1" width="1100" height="728" alt="按属性成对：A、B 并排同高，C、D 各占一行" loading="lazy" decoding="async"><b>按属性成对</b></div><ol class="hr-pr2-legend"><li><img src="../assets/img/hr/hr-pr-n1.png?v=1" width="120" height="120" alt="01" loading="lazy" decoding="async"><span>A B 按顺序成对并排，高度同步</span></li><li><img src="../assets/img/hr/hr-pr-n2.png?v=1" width="120" height="120" alt="02" loading="lazy" decoding="async"><span>C 仅单栏，独占一行</span></li><li><img src="../assets/img/hr/hr-pr-n3.png?v=1" width="120" height="120" alt="03" loading="lazy" decoding="async"><span>D 无配对对象，撑开为单栏</span></li></ol></div></figure></li>
+        <li class="reveal"><span>Order</span><h4>添加与编排</h4><p>添加有两条路径：在工具市场浏览时一键添加到常用，或在“工具编排”页边看布局边添加；前者服务发现，后者服务整理，入口贴合各自场景。编排上，工具区仅保留置顶，满足高频的快速调整；拖拽排序集中在编排页，并可预览保存前的配对结果。日常使用时工具区保持稳定、不易误操作，需要调整时也能一步到位；顺序变化后按同一规则重新成对，结果可预期。</p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/hr/hr-market-2400.jpg?v=2" srcset="../assets/img/hr/hr-market-1200.jpg?v=2 1200w, ../assets/img/hr/hr-market-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1286" alt="HR Agent 工具市场：按市场、我创建的、收藏与最近访问分类并支持搜索，工具卡可一键添加到常用，右侧为常用工具区" loading="lazy" decoding="async"></figure><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/hr/hr-compose-2400.jpg?v=2" srcset="../assets/img/hr/hr-compose-1200.jpg?v=2 1200w, ../assets/img/hr/hr-compose-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1286" alt="“工具编排”页：左侧按来源列出工具并可逐个添加，右侧预览双列布局，快捷入口与随手记成对并排，落户进度独占一行" loading="lazy" decoding="async"></figure></li>
+        <li class="reveal"><span>Visual</span><h4>层级与配色</h4><p>工具区以浅蓝紫渐变底承托白卡，与近白的对话区形成明确的层级：以底色分层替代描边与投影，去除线框带来的视觉噪音；渐变底保持通透轻盈，白卡承载数据内容，阅读焦点自然落在卡片上。多栏并存时，底色同时界定工具区的空间边界，对话与工具一眼可辨。</p></li>
       </ol>
     </div>
   </section>
@@ -122,13 +123,13 @@
     </div>
       <div class="lx-goals lx-goals--sm rc-change">
         <article class="reveal"><span>产出</span><h4>规则思路，可供复用</h4><p>多栏收起、容器编排与元素选取均以规则求解。落地仍需结合具体场景，但优先级让位、属性驱动排布与“以指代述”等思路可迁移复用。</p></article>
-        <article class="reveal"><span>验证</span><h4>小屏复核，多栏可用</h4><p>在 13 英寸画布上复核多栏并存的边界布局：各区收窄、收起后仍保持可读、可操作，验证整套规则在小屏条件下同<span class="prose-end">样成立。</span></p></article>
-        <article class="reveal"><span>反思</span><h4>待验假设，持续校准</h4><p>方案处于灰度阶段，以下假设有待上线验证：用户是否会主动调整比例，窄栏入口能否被及时找回，选取入口是否易<span class="prose-end">于发现。</span></p></article>
+        <article class="reveal"><span>验证</span><h4>小屏复核，多栏可用</h4><p>在 13 英寸画布上复核多栏并存的边界布局：各区收窄、收起后仍保持可读、可操作，验证整套规则在小屏条件下同样成立。</p></article>
+        <article class="reveal"><span>反思</span><h4>待验假设，持续校准</h4><p>方案处于灰度阶段，以下假设有待上线验证：用户是否会主动调整比例，窄栏入口能否被及时找回，选取入口是否易于发现。</p></article>
       </div>
   </section>
 
   <section class="lx-closing" aria-label="结语">
-    <p>对话负责生成，工具负责沉淀与复用；本项目的设计目标，是让两者边界清晰、往<span class="prose-end">返顺畅。</span></p>
+    <p>对话负责生成，工具负责沉淀与复用；本项目的设计目标，是让两者边界清晰、往返顺畅。</p>
     <cite>HR Workbench</cite>
   </section>
 

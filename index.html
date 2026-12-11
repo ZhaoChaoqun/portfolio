@@ -11,13 +11,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&text=Qihuan&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Instrument+Serif:ital@1&text=Hi,%27mQhuan.UXDesigr%20&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261210-v2.13">
+<link rel="stylesheet" href="assets/site.css?v=20261210-v2.14">
 <link rel="stylesheet" href="assets/skill.css?v=13">
-<link rel="stylesheet" href="assets/skill-covers.css?v=12">
+<link rel="stylesheet" href="assets/skill-covers.css?v=13">
 <script defer src="assets/site.js?v=20261210-v2.8"></script>
 <script defer src="assets/hero-fx.js?v=20261126c"></script>
-<script defer src="assets/skill-covers.js?v=12"></script>
-<link rel="stylesheet" href="assets/type-scale.css?v=16">
+<script defer src="assets/skill-covers.js?v=13"></script>
+<link rel="stylesheet" href="assets/type-scale.css?v=23">
+<script defer src="assets/orphan-guard.js?v=4"></script>
+<script defer src="assets/card-link.js?v=1"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#work">跳到作品</a>
@@ -54,7 +56,7 @@
   </section>
 
   <section class="stories wrap" aria-label="精选项目">
-    <article class="story reveal">
+    <article data-card-link class="story reveal">
       <div class="story-media story-video">
         <video muted loop playsinline preload="metadata" poster="assets/video/lumos-demo-poster.webp?v=2" width="1950" height="1300" aria-hidden="true" aria-label="Lumos 录屏：HR 提问与 AI 回答、数据卡片与看板">
           <source src="assets/video/lumos-demo.webm?v=2" type="video/webm">
@@ -63,12 +65,12 @@
       </div>
       <div>
         <h2>LUMOS · HR AI Experience Design</h2>
-        <p>从 0 到 1 搭建面向全体 HR 的 AI 产品体验：提问、理解、结果、沉淀形成完整链路；并将验证过的设计沉淀为企业应用 AI 设计体系，支撑 5+ 产品场<span class="prose-end">景落地。</span></p>
-        <a class="link-arrow" href="work/lumos.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>从 0 到 1 搭建面向全体 HR 的 AI 产品体验：提问、理解、结果、沉淀形成完整链路；并将验证过的设计沉淀为企业应用 AI 设计体系，支撑 5+ 产品场景落地。</p>
+        <a class="link-arrow link-arrow--ui" href="work/lumos.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
 
-    <article class="story story--reverse story--band reveal">
+    <article data-card-link class="story story--reverse story--band reveal">
       <div class="story-media story-video">
         <video muted loop playsinline preload="metadata" poster="assets/video/wanxiang-demo-poster.webp?v=1" width="1950" height="1300" aria-hidden="true" aria-label="万相 2.0 演示录屏">
           <source src="assets/video/wanxiang-demo.webm?v=1" type="video/webm">
@@ -78,25 +80,25 @@
       <div>
         <h2>万相2.0 · HR Data Platform Redesign</h2>
         <p>围绕管理者与 HRBP 的数据消费场景，重构信息架构与分析路径，以标准分析容器承载 80% 以上的人力数据，让人力数据平台从“报表集合”升级为可按需组装的数据产品。</p>
-        <a class="link-arrow" href="work/wanxiang.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link-arrow link-arrow--ui" href="work/wanxiang.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </article>
   </section>
 
-  <section class="work-index work-index--reverse wrap reveal" aria-labelledby="rec-title">
+  <section data-card-link class="work-index work-index--reverse wrap reveal" aria-labelledby="rec-title">
     <div class="index-intro">
       <h2 id="rec-title">招聘系统 AI 建设</h2>
-      <p>以“AI 执行标准动作，人保留关键判断”为原则，定义从岗位画像到面试沉淀 5 段主链路的人机分<span class="prose-end">工体验。</span></p>
-      <a class="link-arrow" href="work/recruiting.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p>以“AI 执行标准动作，人保留关键判断”为原则，定义从岗位画像到面试沉淀 5 段主链路的人机分工体验。</p>
+      <a class="link-arrow link-arrow--ui" href="work/recruiting.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="story-media rc-cover"><img src="assets/img/home-rc-cover-2400.jpg?v=6" srcset="assets/img/home-rc-cover-1200.jpg?v=6 1200w, assets/img/home-rc-cover-2400.jpg?v=6 2400w" sizes="(max-width: 860px) calc(100vw - 40px), 768px" width="2400" height="1575" alt="招聘系统 AI 建设封面" loading="lazy" decoding="async"></div>
   </section>
 
-  <section class="work-index wrap reveal" aria-labelledby="hr-title">
+  <section data-card-link class="work-index wrap reveal" aria-labelledby="hr-title">
     <div class="index-intro">
       <h2 id="hr-title">HR Workbench</h2>
-      <p>LUMOS 的再升级：在企业级 Agent 平台上，左侧 Agent、右侧工具区，让对话与工具在同一张桌面<span class="prose-end">上协作。</span></p>
-      <a class="link-arrow" href="work/hr-workbench.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p>LUMOS 的再升级：在企业级 Agent 平台上，左侧 Agent、右侧工具区，让对话与工具在同一张桌面上协作。</p>
+      <a class="link-arrow link-arrow--ui" href="work/hr-workbench.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="story-media rc-cover"><img src="assets/img/hr/home-hr-cover-2400.jpg?v=4" srcset="assets/img/hr/home-hr-cover-1200.jpg?v=4 1200w, assets/img/hr/home-hr-cover-2400.jpg?v=4 2400w" sizes="(max-width: 860px) calc(100vw - 40px), 768px" width="2400" height="1575" alt="HR 工作台封面：HR Agent 界面，左侧会话导航，中部对话输入与建议卡片，右侧工具区" loading="lazy" decoding="async"></div>
   </section>
@@ -105,28 +107,28 @@
     <div class="lab-head reveal">
       <div>
         <h2 id="lab-title">Agent Skills</h2>
-        <p>把设计方法写成 Agent 可执行的 Skill：一套把<span class="prose-end">分镜表</span>变成产品宣传视频，一套让生成的 UI <span class="prose-end">遵守 EA 设计规范。</span></p>
-        <a class="link-arrow" href="skill.html">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>把设计方法写成 Agent 可执行的 Skill：一套把分镜表变成产品宣传视频，一套让生成的 UI 遵守 EA 设计规范。</p>
+        <a class="link-arrow link-arrow--ui" href="skill.html">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
     <div class="sk-cards">
-      <article class="sk-card sk-card--video reveal">
+      <article data-card-link class="sk-card sk-card--video reveal">
         <figure class="sk-media skill-cover" data-skill-cover="video" lang="en">
-          <img class="cv-poster" src="assets/img/skill/skill-video-cover-home-1200.jpg?v=4" srcset="assets/img/skill/skill-video-cover-home-1200.jpg?v=4 1200w, assets/img/skill/skill-video-cover-home-2400.jpg?v=4 2400w" sizes="(max-width: 760px) calc(100vw - 40px), 640px" width="1200" height="750" loading="lazy" decoding="async" alt="From storyboard to Video — Product Showcase Video Skill">
+          <img class="cv-poster" src="assets/img/skill/skill-video-cover-home-1200.jpg?v=5" srcset="assets/img/skill/skill-video-cover-home-1200.jpg?v=5 1200w, assets/img/skill/skill-video-cover-home-2400.jpg?v=5 2400w" sizes="(max-width: 760px) calc(100vw - 40px), 640px" width="1200" height="750" loading="lazy" decoding="async" alt="From storyboard to Video — Product Showcase Video Skill">
         </figure>
         <span class="sk-card-eyebrow">Skill · Product Showcase Video</span>
         <h3>产品​宣传视频​技能包</h3>
         <p>showcase-generator、showcase-audio、showcase-render 三件套：从分镜表生成 HTML 预览，确认后配音、混音，最后渲染为 MP4。</p>
-        <a class="link-arrow skill-cta" href="skill/showcase-video.html" aria-label="View details: Product Showcase Video"><span>View details</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link-arrow link-arrow--ui skill-cta" href="skill/showcase-video.html" aria-label="View details: Product Showcase Video"><span>View details</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
-      <article class="sk-card reveal">
+      <article data-card-link class="sk-card reveal">
         <figure class="sk-media skill-cover" data-skill-cover="ea" lang="en">
-          <img class="cv-poster" src="assets/img/skill/skill-ea-cover-1200.jpg?v=18" srcset="assets/img/skill/skill-ea-cover-1200.jpg?v=18 1200w, assets/img/skill/skill-ea-cover-2400.jpg?v=18 2400w" sizes="(max-width: 760px) calc(100vw - 40px), 640px" width="1200" height="750" loading="lazy" decoding="async" alt="We made AI a UI Designer — EA Design System Skill">
+          <img class="cv-poster" src="assets/img/skill/skill-ea-cover-1200.jpg?v=19" srcset="assets/img/skill/skill-ea-cover-1200.jpg?v=19 1200w, assets/img/skill/skill-ea-cover-2400.jpg?v=19 2400w" sizes="(max-width: 760px) calc(100vw - 40px), 640px" width="1200" height="750" loading="lazy" decoding="async" alt="We made AI a UI Designer — EA Design System Skill">
         </figure>
         <span class="sk-card-eyebrow">Skill · EA Design System</span>
         <h3>EA 设计规范​生成 UI Skill</h3>
         <p>前置规则、Token、布局容器、基础组件、业务组件五层规则，约束 Agent 先读规范、选容器，再按模板生成并自检。</p>
-        <a class="link-arrow skill-cta skill-cta--ea" href="skill/ea-design-system.html" aria-label="View details: EA Design System"><span>View details</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link-arrow link-arrow--ui skill-cta skill-cta--ea" href="skill/ea-design-system.html" aria-label="View details: EA Design System"><span>View details</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
   </section>

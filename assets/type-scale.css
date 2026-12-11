@@ -103,7 +103,7 @@ body { font: 400 var(--v2-body) var(--en); }
   min-inline-size: 0;
   justify-self: stretch;
   text-align: start;
-  text-wrap: pretty !important;
+  text-wrap: wrap !important;
   word-break: normal !important;
   overflow-wrap: anywhere !important;
   line-break: strict;
@@ -253,37 +253,47 @@ body.case-page .case-main :is(.closing, .lx-closing) p { text-align: center !imp
 .home main .link-arrow:not(.skill-cta) { margin-top: 8px; }
 .home main .lab-head .link-arrow:not(.skill-cta) { margin-top: 24px; }
 
-/* Skill CTAs read as the same quiet text link as the home "View details". */
-body .link-arrow.skill-cta.skill-cta {
-  gap: var(--v2-space-2);
+/* One quiet text link for Home "View details"/"View all" and the Skills CTAs. */
+body:is(.home, .skills-page) .link-arrow.link-arrow--ui {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v2-space-2) !important;
+  min-block-size: 44px;
   min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--v2-secondary);
-  font: 300 13px/18px var(--v2-sans);
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--v2-secondary) !important;
+  font: 300 var(--v2-ui) var(--v2-sans) !important;
+  letter-spacing: normal;
+  text-decoration: none !important;
+  text-shadow: none;
   text-wrap: nowrap;
-  transition: none;
+  transition: none !important;
 }
-body .link-arrow.skill-cta svg {
+body:is(.home, .skills-page) .link-arrow.link-arrow--ui svg {
+  position: relative;
+  top: 0;
   flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  color: currentColor;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: currentColor !important;
   rotate: none !important;
-  transition: transform var(--v2-hover) var(--v2-ease-out);
+  transform: none;
+  transition: transform var(--v2-hover) var(--v2-ease-out) !important;
 }
+body:is(.home, .skills-page) .link-arrow.link-arrow--ui:focus-visible { color: #000 !important; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
+body:is(.home, .skills-page) .link-arrow.link-arrow--ui:focus-visible svg { transform: translateX(3px); }
 @media (hover: hover) and (pointer: fine) {
-  body .link-arrow.skill-cta:hover,
-  .home .sk-card:hover .link-arrow.skill-cta { color: #000; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
-  body .link-arrow.skill-cta:hover svg,
-  .home .sk-card:hover .link-arrow.skill-cta svg { transform: translateX(3px); }
+  body:is(.home, .skills-page) .link-arrow.link-arrow--ui:hover,
+  body.home :is(.story, .work-index, .sk-card):hover .link-arrow.link-arrow--ui { color: #000 !important; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
+  body:is(.home, .skills-page) .link-arrow.link-arrow--ui:hover svg,
+  body.home :is(.story, .work-index, .sk-card):hover .link-arrow.link-arrow--ui svg { transform: translateX(3px); }
 }
-body .link-arrow.skill-cta:focus-visible { color: #000; }
 .home .sk-card .link-arrow.skill-cta { margin-top: -2px; }
 
 /* Skills page: more air under the covers and above the keyword pile. */
@@ -296,9 +306,9 @@ body .link-arrow.skill-cta:focus-visible { color: #000; }
 
 /* Home work covers zoom gently while the whole story is hovered. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .home .story .story-media { overflow: hidden; }
-  .home .story .story-media :is(video, img) { transition: transform 600ms var(--v2-ease-out); }
-  .home .story:hover .story-media :is(video, img) { transform: scale(1.04); }
+  .home :is(.story, .work-index) .story-media { overflow: hidden; }
+  .home :is(.story, .work-index) .story-media :is(video, img) { transition: transform 600ms var(--v2-ease-out); }
+  .home :is(.story, .work-index):hover .story-media :is(video, img) { transform: scale(1.04); }
 }
 
 /* Wanxiang diagnosis: muted rose labels for the three misalignments. */
@@ -307,19 +317,77 @@ body .link-arrow.skill-cta:focus-visible { color: #000; }
 .case-page.case-v2.wx .wx-lc li > span { color: var(--wx-rose) !important; }
 
 /* LUMOS hero centred like the other case heroes. */
-.case-page.case-v2.lx .lx-hero :is(p.sub, .lx-meta) { text-align: center; }
-.case-page.case-v2.lx .lx-hero .lx-meta > div { justify-items: center; }
+.case-page.case-v2.lx.lx--chapters .lx-hero :is(p.sub, .lx-meta) { text-align: center; }
+.case-page.case-v2.lx.lx--chapters .lx-hero .lx-meta > div { justify-items: center; }
 
 /* LUMOS: glass references and the Why/How/Effect rows share one three-column grid. */
-.case-page.case-v2.lx { --lx-tri-cols: repeat(3, minmax(0, 1fr)); --lx-tri-gap: calc(20px + clamp(20px, 5.9%, 64px)); }
-.case-page.case-v2.lx :is(.lx-glassref, .lx-goals.lx-goals--sm) { grid-template-columns: var(--lx-tri-cols) !important; column-gap: var(--lx-tri-gap) !important; }
+.case-page.case-v2.lx.lx--chapters { --lx-tri-cols: repeat(3, minmax(0, 1fr)); --lx-tri-gap: calc(20px + clamp(20px, 5.9%, 64px)); }
+.case-page.case-v2.lx.lx--chapters :is(.lx-glassref, .lx-goals.lx-goals--sm) { grid-template-columns: var(--lx-tri-cols) !important; column-gap: var(--lx-tri-gap) !important; }
 .case-page .lx-glassref figcaption { margin-top: calc(clamp(16px, 2.2vw, 30px) + 44px); }
 @media (max-width: 560px) {
-  .case-page.case-v2.lx :is(.lx-glassref, .lx-goals.lx-goals--sm) { grid-template-columns: 1fr !important; }
+  .case-page.case-v2.lx.lx--chapters :is(.lx-glassref, .lx-goals.lx-goals--sm) { grid-template-columns: 1fr !important; }
   .case-page .lx-glassref figcaption { margin-top: 56px; }
 }
 
 /* LUMOS: no rules between blocks and decisions; spacing alone separates them. */
-.case-page.case-v2.lx main :is(.lx-block, .lx-decision, .lx-group) { border-top: 0 !important; padding-top: 0 !important; }
-.case-page.case-v2.lx main .lx-decision + .lx-decision { margin-top: var(--v2-group-near) !important; }
-.case-page.case-v2.lx main .lx-block:not(.lx-group) + .lx-block:not(.lx-group) { margin-top: var(--v2-group) !important; }
+.case-page.case-v2.lx.lx--chapters main :is(.lx-block, .lx-decision, .lx-group) { border-top: 0 !important; padding-top: 0 !important; }
+.case-page.case-v2.lx.lx--chapters main .lx-decision + .lx-decision { margin-top: var(--v2-group-near) !important; }
+.case-page.case-v2.lx.lx--chapters main .lx-block:not(.lx-group) + .lx-block:not(.lx-group) { margin-top: var(--v2-group) !important; }
+
+/* Body paragraphs fill every line; orphan-guard.js handles a lone final character. */
+main p { text-wrap: wrap !important; }
+main p:not(.lx-comp-items) { word-break: normal !important; }
+.case-page.case-v2.lx .lx-comp .lx-comp-items { word-break: normal !important; }
+
+/* Recruiting / HR steps: no rule above any steps list; the 2- and 3-column lists drop their item dividers too. */
+body .rc-steps { border-top: 0 !important; }
+body .rc-steps:is(.rc-steps--2, .rc-steps--3):not(.rc-steps--stack) > li { border-left: 0 !important; border-bottom: 0 !important; }
+
+/* Recruiting: termination modal takes the larger share next to its notes. */
+@media (min-width: 761px) { .rc .rc-split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; } }
+
+/* All four case heroes centred: eyebrow, title, subtitle and meta. */
+.case-page.case-v2 .lx-hero :is(.eyebrow, h1, p.sub, .lx-meta) { text-align: center; }
+.case-page.case-v2 .lx-hero .lx-meta > div { justify-items: center; }
+
+/* Skills: Back to top gets 80px of air above and below without growing its hit area. */
+.skills-page .skills-footer-top { margin: 84px auto 92px; }
+
+/* About contact: phone and email on one line, no underline; stacked and centred on phones. */
+.about-main .about-outro .about-contact-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 2em; margin: var(--v2-space-4) 0 0; font: 300 var(--v2-ui) var(--v2-sans); }
+.about-main .about-outro .about-contact-line a { margin-top: 0; text-decoration: none !important; border-bottom: 0 !important; }
+.about-main .about-outro .about-contact-line a::after { content: none !important; }
+@media (max-width: 480px) { .about-main .about-outro .about-contact-line { flex-direction: column; row-gap: 0; } }
+
+/* Whole cards are click targets on Works and Skills; text stays selectable. */
+[data-card-link] { cursor: pointer; }
+[data-card-link] :is(p, h2, h3, span, strong) { cursor: text; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .skills-page .skills-card .skills-media { overflow: hidden; }
+  .skills-page .skills-card .skills-media > * { transition: scale 600ms var(--v2-ease-out); }
+  .skills-page .skills-card:hover .skills-media > * { scale: 1.04; }
+  .home .sk-card .sk-media { overflow: hidden; }
+  .home .sk-card .sk-media > * { transition: scale 600ms var(--v2-ease-out); }
+  .home .sk-card:hover .sk-media > * { scale: 1.04; }
+}
+@media (hover: hover) and (pointer: fine) {
+  body.skills-page .skills-card:hover .link-arrow.link-arrow--ui { color: #000 !important; text-shadow: -.16px 0 0 #000, .16px 0 0 #000; }
+  body.skills-page .skills-card:hover .link-arrow.link-arrow--ui svg { transform: translateX(3px); }
+}
+
+/* One divider standard site-wide (the Recruiting strategy-card rule). */
+:root { --div-rule-c: rgba(24, 24, 24, .14); --div-rule-w: .5px; --div-rule: var(--div-rule-w) solid var(--div-rule-c); }
+body:is(.case-page, .about-page, .skills-page),
+body:is(.case-page, .about-page, .skills-page) :is(.lx, .wx, .wk, .nb, .rc, .hr) {
+  --hair: var(--div-rule-c) !important;
+  --line: var(--div-rule-c) !important;
+  --about-line: var(--div-rule-c) !important;
+  --wk-rule: var(--div-rule-c) !important;
+  --nb-rule: var(--div-rule-c) !important;
+}
+/* Pills and framed panels keep their own outline tone. */
+.wk .sk-pick, .wk.sk-page .sk-files, .wk .wk-cta--quiet { border-color: #e5e6ee; }
+.nb .nb-card header { border-bottom-color: var(--div-rule-c); }
+.nb .nb-card dl { border-top-color: var(--div-rule-c) !important; }
+.nb .nb-paper .sk-table :is(th, td) { border-bottom-color: var(--div-rule-c) !important; }
+.wx .evidence > .wx-after { border-color: var(--div-rule-c) !important; }

@@ -8,14 +8,14 @@
 
 .skill-cover {
   --cv-paper: #5058d9;
+  --cv-poster-paper: #5057d9;
   --cv-ink: #ceed78;
-  --cv-start: -7.6s;
 }
 
 .skill-cover[data-skill-cover="video"] {
   --cv-paper: #ffda57;
+  --cv-poster-paper: #ffda56;
   --cv-ink: #332043;
-  --cv-start: -7.7s;
 }
 
 .sk-card .skill-cover, .skills-card .skill-cover {
@@ -35,7 +35,7 @@
   object-fit: contain;
 }
 
-.cv-art {
+.skill-cover > .cv-art {
   container-type: size;
   opacity: 0;
   pointer-events: none;
@@ -61,83 +61,74 @@
   fill: currentColor;
 }
 
-.cv-strip {
-  overflow: hidden;
-  border-radius: 1.477833% / 4.8%;
-  background: #f6bfd5;
+/* The JPEG supplies the static type and paper; only the small illustration is live. */
+.cv-base { display: none; }
+.cv-patch { background: var(--cv-poster-paper); }
+.skill-cover.cv-poster-failed > .cv-poster { opacity: 0; }
+.skill-cover.cv-poster-failed > .cv-art { opacity: 1; }
+.cv-poster-failed .cv-base { display: block; }
+.cv-poster-failed .cv-patch { display: none; }
+
+.cv-meta, .cv-art-label, .cv-cut-label {
+  font: 500 41px ui-monospace, "SF Mono", Consolas, monospace;
+  letter-spacing: .035em;
 }
 
-.cv-meta {
-  font: 500 36px ui-monospace, "SF Mono", Consolas, monospace;
-  letter-spacing: .05em;
-}
-
-.cv-button-label { font: 500 43px ui-monospace, "SF Mono", Consolas, monospace; }
+.cv-art-label { font-size: 30px; }
+.cv-cut-label { font-size: 23px; }
 .cv-rule { stroke: currentColor; stroke-opacity: .42; stroke-width: 2; }
 .cv-lead { font: italic 300 84px "Fraunces", Georgia, serif; }
-.cv-display { font: 800 268px "Cover Bricolage", system-ui, sans-serif; letter-spacing: -.035em; }
-[data-skill-cover="ea"] .cv-meta { font-size: 43px; }
-[data-skill-cover="ea"] .cv-lead { letter-spacing: .008em; }
-[data-skill-cover="ea"] .cv-display { font-size: 247px; letter-spacing: .004em; }
-.cv-square, .cv-radius-before { opacity: 0; }
-.cv-progress {
-  width: 100%;
-  height: 100%;
-  background: #f387b4;
-  transform-origin: left center;
-  transform: scaleX(.955665);
+.cv-display { font: 800 209px "Cover Bricolage", system-ui, sans-serif; letter-spacing: -.008em; }
+[data-skill-cover="video"] .cv-display { font-size: 252px; }
+
+.cv-curve { transform-origin: center 94.23%; transform: scaleY(.68); }
+.cv-pen {
+  --cv-pull-start: 51.93%;
+  --cv-pull-end: -37.33%;
+  transform: translateY(var(--cv-pull-start));
 }
+.cv-flower {
+  --cv-pull-start: 31.68%;
+  --cv-pull-end: -22.77%;
+  transform: translateY(var(--cv-pull-start));
+}
+.cv-cut { opacity: 0; }
+.cv-playhead { transform: translateX(-1090.625%); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .skill-cover.cv-ready > .cv-poster { opacity: 0; }
   .skill-cover.cv-ready > .cv-art { opacity: 1; }
-
-  .cv-art :is(.cv-token, .cv-square, .cv-radius-before, .cv-radius-after, .cv-playhead, .cv-progress) {
-    animation: var(--cv-story) 10s cubic-bezier(.44, 0, .28, 1) var(--cv-start) infinite both paused;
+  .cv-art :is(.cv-curve, .cv-pen, .cv-flower, .cv-cut, .cv-playhead) {
+    animation: var(--cv-story) 2.6s infinite both paused;
   }
-  .cv-playing .cv-art :is(.cv-token, .cv-square, .cv-radius-before, .cv-radius-after, .cv-playhead, .cv-progress) { animation-play-state: running; }
-  .cv-playing .cv-art :is(.cv-token, .cv-playhead, .cv-progress) { will-change: transform, opacity; }
-  .cv-playing .cv-art :is(.cv-square, .cv-radius-before, .cv-radius-after) { will-change: opacity; }
-  .cv-token { --cv-story: cv-drag-token; }
-  .cv-square { --cv-story: cv-button-radius; }
-  .cv-radius-before { --cv-story: cv-radius-before; }
-  .cv-radius-after { --cv-story: cv-radius-after; }
-  .cv-playhead { --cv-story: cv-sweep-playhead; }
-  .cv-progress { --cv-story: cv-sweep-progress; }
+  .cv-playing .cv-art :is(.cv-curve, .cv-pen, .cv-flower, .cv-cut, .cv-playhead) {
+    animation-play-state: running;
+    will-change: transform, opacity;
+  }
+  .cv-curve { --cv-story: cv-pull-curve; }
+  :is(.cv-pen, .cv-flower) { --cv-story: cv-pull-detail; }
+  .cv-cut { --cv-story: cv-preview-cut; }
+  .cv-playhead { --cv-story: cv-edit-sweep; }
 }
 
-@keyframes cv-drag-token {
-  0%, 23%, 93%, 100% { transform: translate(var(--cv-x-from), var(--cv-y-from)); opacity: 1; }
-  46%, 76% { transform: translate(0, 0); opacity: 1; }
-  82% { transform: translate(0, 0); opacity: 0; }
-  83%, 88% { transform: translate(var(--cv-x-from), var(--cv-y-from)); opacity: 0; }
+@keyframes cv-pull-curve {
+  0%, 100% { transform: scaleY(.68); animation-timing-function: cubic-bezier(.27,.58,.24,1); }
+  46% { transform: scaleY(1.23); animation-timing-function: cubic-bezier(.42,.07,.45,1); }
 }
 
-@keyframes cv-button-radius {
-  0%, 34%, 91%, 100% { opacity: 1; }
-  47%, 81% { opacity: 0; }
+@keyframes cv-pull-detail {
+  0%, 100% { transform: translateY(var(--cv-pull-start)); animation-timing-function: cubic-bezier(.27,.58,.24,1); }
+  46% { transform: translateY(var(--cv-pull-end)); animation-timing-function: cubic-bezier(.42,.07,.45,1); }
 }
 
-@keyframes cv-radius-before {
-  0%, 39%, 90%, 100% { opacity: 1; }
-  44%, 86% { opacity: 0; }
+@keyframes cv-preview-cut {
+  0%, 22%, 89%, 100% { opacity: 0; }
+  27%, 83% { opacity: 1; }
 }
 
-@keyframes cv-radius-after {
-  0%, 44%, 85%, 100% { opacity: 0; }
-  49%, 81% { opacity: 1; }
-}
-
-@keyframes cv-sweep-playhead {
-  0%, 24%, 94%, 100% { transform: translateX(var(--cv-x-from)); opacity: 1; }
-  54%, 77% { transform: translateX(0); opacity: 1; }
-  83% { transform: translateX(0); opacity: 0; }
-  84%, 89% { transform: translateX(var(--cv-x-from)); opacity: 0; }
-}
-
-@keyframes cv-sweep-progress {
-  0%, 24%, 94%, 100% { transform: scaleX(.044335); opacity: 1; }
-  54%, 77% { transform: scaleX(.955665); opacity: 1; }
-  83% { transform: scaleX(.955665); opacity: 0; }
-  84%, 89% { transform: scaleX(.044335); opacity: 0; }
+@keyframes cv-edit-sweep {
+  0% { transform: translateX(-1090.625%); opacity: 1; animation-timing-function: cubic-bezier(.32,.43,.58,1); }
+  79% { transform: translateX(0); opacity: 1; }
+  87% { transform: translateX(0); opacity: 0; }
+  88% { transform: translateX(-1090.625%); opacity: 0; }
+  100% { transform: translateX(-1090.625%); opacity: 1; }
 }

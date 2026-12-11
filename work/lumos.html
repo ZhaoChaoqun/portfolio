@@ -9,13 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.13">
+<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.14">
 <link rel="stylesheet" href="../assets/lumos.css?v=128">
 <script defer src="../assets/site.js?v=20261210-v2.8"></script>
 <script defer src="../assets/media-motion.js?v=2"></script>
 <script defer src="../assets/thinking-dots.js?v=6"></script>
-<link rel="stylesheet" href="../assets/type-scale.css?v=16">
+<link rel="stylesheet" href="../assets/type-scale.css?v=23">
 <link rel="stylesheet" href="../assets/media-motion.css?v=2">
+<script defer src="../assets/orphan-guard.js?v=4"></script>
 </head>
 <body class="case-page case-v2 lx lx--chapters">
 <a class="skip-link" href="#content">跳至项目内容</a>
@@ -58,7 +59,7 @@
       <span>01</span>
       <h2 id="s1">项目背景</h2>
       <p>一线 HR 每天要回答大量重复而琐碎的问题：某个部门的人数、某位员工的假期、一项政策怎么适用、一组数据该怎么解读。这些工作离不开准确的数据，也离不开专业的判断。</p>
-      <p>LUMOS是快手面向 HR 的 AI 产品，名字取自“点亮”：用 AI 解放重复劳动，并借助 AI 的知识与经验提升工作质量。这是一个从 0 到 1 的项目，沿着调研 → 推导 → 搭建的路径，建立起一套可被企业应用复用的 AI 产品设<span class="prose-end">计语言。</span></p>
+      <p>LUMOS是快手面向 HR 的 AI 产品，名字取自“点亮”：用 AI 解放重复劳动，并借助 AI 的知识与经验提升工作质量。这是一个从 0 到 1 的项目，沿着调研 → 推导 → 搭建的路径，建立起一套可被企业应用复用的 AI 产品设计语言。</p>
     </div>
     <div class="lx-block">
       <h3 class="lx-h3"><small>Research</small>调研：趋势、竞品与我们自己的定位</h3>
@@ -66,7 +67,7 @@
         <article class="reveal">
           <span class="idx">TRENDS</span>
           <h4>设计流行趋势</h4>
-          <p>趋势很多，但都指向空间秩序与<span class="prose-end">精致细节。</span></p>
+          <p>趋势很多，但都指向空间秩序与精致细节。</p>
           <ul class="lx-rtags"><li>轻层次</li><li>玻璃质感</li><li>动态渐变</li><li>微动效</li><li>暗色模式</li><li>强排版</li></ul>
         </article>
         <article class="reveal">
@@ -78,7 +79,7 @@
         <article class="reveal">
           <span class="idx">POSITIONING</span>
           <h4>企业 AI 的定位与用户</h4>
-          <p>多业务、多角色，共同诉求是可信的辅<span class="prose-end">助决策。</span></p>
+          <p>多业务、多角色，共同诉求是可信的辅助决策。</p>
           <ul class="lx-rtags"><li>辅助决策</li><li>可信表达</li><li>界面质感</li><li>多业务通配</li></ul>
         </article>
       </div><figure class="lx-fig lx-venn" data-slot="venn-positioning">
@@ -117,11 +118,11 @@ function u(){var w=v.getBoundingClientRect().width;if(w)v.style.setProperty('--v
 
     <div class="lx-block">
       <h3 class="lx-h3"><small>Goals</small>设计目标</h3>
-      <p>LUMOS 服务 HR 和管理者，帮助他们查数据、读政策、辅助决策。人力数据密集且敏感，业务场景多元，用户对界面质感的期待也越来越高——由此带来<span class="prose-end">审美适配</span>、效率与信任、跨业务兼容三个挑战，也对应出三个设计目标。</p>
+      <p>LUMOS 服务 HR 和管理者，帮助他们查数据、读政策、辅助决策。人力数据密集且敏感，业务场景多元，用户对界面质感的期待也越来越高——由此带来审美适配、效率与信任、跨业务兼容三个挑战，也对应出三个设计目标。</p>
       <div class="lx-goals">
         <article class="reveal"><span>01</span><h4>智感视觉</h4><p>将多元的设计趋势克制地转化，用柔性的光感营造人文温度与 AI 氛围。</p></article>
         <article class="reveal"><span>02</span><h4>清晰可信</h4><p>为密集的人力数据降噪，将不可见的 AI 工作转译为清晰且可信的过程反馈。</p></article>
-        <article class="reveal"><span>03</span><h4>品牌兼容</h4><p>为多场景的人力业务定义一套通配的设计语言，保证体验一致、新场景低<span class="prose-end">成本接入。</span></p></article>
+        <article class="reveal"><span>03</span><h4>品牌兼容</h4><p>为多场景的人力业务定义一套通配的设计语言，保证体验一致、新场景低成本接入。</p></article>
       </div>
     </div>
 
@@ -175,30 +176,30 @@ if('IntersectionObserver'in window)new IntersectionObserver(function(e){f.classL
         <figure class="reveal"><div class="gr-img"><img src="../assets/img/lumos/glass-ref-user.webp" width="1000" height="1000" alt="用户心智参考：玻璃折射下的精致质感" loading="lazy" decoding="async" data-slot="glass-ref-user"></div><figcaption><strong>用户心智</strong><span>高级感 精致度</span></figcaption></figure>
       </div>
       <div class="lx-goals lx-goals--sm">
-        <article class="reveal"><span>Why</span><p>质感贴合 AI 的科技感；多层透明天然形成空间感；清透优雅回应用户对高级感与精致度<span class="prose-end">的期待。</span></p></article>
+        <article class="reveal"><span>Why</span><p>质感贴合 AI 的科技感；多层透明天然形成空间感；清透优雅回应用户对高级感与精致度的期待。</p></article>
         <article class="reveal"><span>How</span><p>梯度透明度与背景高斯模糊；透明卡片堆叠与微投影；渐变边框与大圆角。</p></article>
-        <article class="reveal"><span>Effect</span><p>界面轻盈、有 AI 的氛围，而信息层级依旧清<span class="prose-end">晰可读。</span></p></article>
+        <article class="reveal"><span>Effect</span><p>界面轻盈、有 AI 的氛围，而信息层级依旧清晰可读。</p></article>
       </div>
     </div>
 
     <!-- 色 -->
     <div class="lx-block" id="v-color">
       <h3 class="lx-h3"><small>Colour · 色</small>蓝紫弥散：专业可信，也创新未来</h3>
-      <p>色彩上，我选择了蓝紫色的弥散渐变。蓝色承载专业与可信，紫色承载创新与未来，两者的交融表达了可信与创新的融合，重要的是弥散渐变通过模拟光的散射和流体的律动，营造了柔和的光感和能量的<span class="prose-end">流动感。</span></p>
+      <p>色彩上，我选择了蓝紫色的弥散渐变。蓝色承载专业与可信，紫色承载创新与未来，两者的交融表达了可信与创新的融合，重要的是弥散渐变通过模拟光的散射和流体的律动，营造了柔和的光感和能量的流动感。</p>
       <figure class="lx-cs reveal">
         <div class="lx-cs-frame"><picture><source srcset="../assets/img/lumos/color-system.webp?v=2" type="image/webp"><img src="../assets/img/lumos/color-system.png?v=2" width="1800" height="800" alt="弥散渐变色彩系统：专业可信 → 创新未来的色彩轴，模拟光散射、色点推挤交融、“漂浮”光团" loading="lazy" decoding="async" data-slot="color-system"></picture></div>
       </figure>
       <div class="lx-goals lx-goals--sm">
         <article class="reveal"><span>Why</span><p>HR AI 需要同时传达两种气质：专业可信的底色，与创新未来的想象。</p></article>
-        <article class="reveal"><span>How</span><p>模拟光的散射与流体的律动；只用在输入框、语音等 AI 交互的关键位置，其余区域<span class="prose-end">保持克制。</span></p></article>
-        <article class="reveal"><span>Effect</span><p>柔和的光感与由内而外的能量流动感，让界面有温度，也让 AI 显得生动<span class="prose-end">、可亲近。</span></p></article>
+        <article class="reveal"><span>How</span><p>模拟光的散射与流体的律动；只用在输入框、语音等 AI 交互的关键位置，其余区域保持克制。</p></article>
+        <article class="reveal"><span>Effect</span><p>柔和的光感与由内而外的能量流动感，让界面有温度，也让 AI 显得生动、可亲近。</p></article>
       </div>
     </div>
 
     <!-- 动 -->
     <div class="lx-block" id="v-motion">
       <h3 class="lx-h3"><small>Motion · 动</small>微动效：让 AI 有“生命力”</h3>
-      <p>动效的核心理念，是让 AI 有生命力，而不是一个冷冰冰的工具。从倾听、思考到回应，每个环节都用克制的动态反馈告诉用户：AI 正在为<span class="prose-end">你工作。</span></p>
+      <p>动效的核心理念，是让 AI 有生命力，而不是一个冷冰冰的工具。从倾听、思考到回应，每个环节都用克制的动态反馈告诉用户：AI 正在为你工作。</p>
       <div class="lx-vis-pair lx-vis-pair--even">
         <figure class="lx-fig reveal"><div class="lx-shot lx-vid"><video muted loop playsinline preload="metadata" width="1926" height="1188" poster="../assets/video/lumos-input-motion-poster.webp?v=1" aria-label="输入框背景动效录屏" data-slot="lumos-26-input-motion"><source src="../assets/video/lumos-input-motion.webm?v=1" type="video/webm"><source src="../assets/video/lumos-input-motion.mp4?v=1" type="video/mp4"></video></div><figcaption class="figcap"><b>INPUT</b>输入框背景的流动渐变象征 AI 的“思考”和“响应”。</figcaption></figure>
         <figure class="lx-fig reveal"><div class="lx-shot lx-vid"><video muted loop playsinline preload="metadata" width="1926" height="1188" poster="../assets/video/lumos-voice-motion-poster.webp?v=1" aria-label="语音动效录屏" data-slot="lumos-27-voice-motion"><source src="../assets/video/lumos-voice-motion.webm?v=1" type="video/webm"><source src="../assets/video/lumos-voice-motion.mp4?v=1" type="video/mp4"></video></div><figcaption class="figcap"><b>VOICE</b>半透明蓝色波浪，营造轻盈灵动的 AI 响应。</figcaption></figure>
@@ -206,7 +207,7 @@ if('IntersectionObserver'in window)new IntersectionObserver(function(e){f.classL
       <div class="lx-goals lx-goals--sm">
         <article class="reveal"><span>Why</span><p>AI 的工作过程不可见，静态界面会放大等待的漫长与结果的不确定。</p></article>
         <article class="reveal"><span>How</span><p>流动渐变表达思考与响应；半透明波浪表达倾听；Logo 微动效表达持续运行。</p></article>
-        <article class="reveal"><span>Effect</span><p>让“正在倾听”“正在思考”成为看得见的状态，用感性的动态反馈弥补<span class="prose-end">黑盒焦虑。</span></p></article>
+        <article class="reveal"><span>Effect</span><p>让“正在倾听”“正在思考”成为看得见的状态，用感性的动态反馈弥补黑盒焦虑。</p></article>
       </div>
     </div>
 
@@ -228,7 +229,7 @@ if('IntersectionObserver'in window)new IntersectionObserver(function(e){f.classL
 
     <div class="lx-block lx-block--first">
       <h3 class="lx-h3"><small>Structure</small>结构：三种 AI 介入框架</h3>
-      <p>AI 时代，用户的行为发生了变化。传统产品里，用户只需执行操作（Do）；在 AI 产品里，用户还要提供信息（Chat）。根据意图类型和产品模式形成的象限图来看，可以把市面上的产品归纳为三种 AI 介<span class="prose-end">入方式。</span></p>
+      <p>AI 时代，用户的行为发生了变化。传统产品里，用户只需执行操作（Do）；在 AI 产品里，用户还要提供信息（Chat）。根据意图类型和产品模式形成的象限图来看，可以把市面上的产品归纳为三种 AI 介入方式。</p>
       <figure class="lx-fig lx-ai" data-slot="ai-frameworks">
         <div class="lx-ai-stage">
 <svg class="ai-p ai-p-l" viewBox="200 290 635 1685" data-vb-mobile="30 290 940 550" role="img" aria-label="AI 时代的用户行为：执行行为 DO + 提供信息 Chat">
@@ -352,7 +353,7 @@ f();addEventListener('resize',u);q.addEventListener&&q.addEventListener('change'
     <div class="lx-sec-title">
       <span>04</span>
       <h2 id="s4x">统一的基座，灵活的扩展</h2>
-      <p>除人力外，财务、采购等业务系统也在建设各自的 AI 能力。它们共用同一套视觉基座，只在少数扩展位上体现各自的品牌，既保持体验一致，也保留业务<span class="prose-end">辨识度。</span></p>
+      <p>除人力外，财务、采购等业务系统也在建设各自的 AI 能力。它们共用同一套视觉基座，只在少数扩展位上体现各自的品牌，既保持体验一致，也保留业务辨识度。</p>
     </div>
 
     <div class="lx-block">
@@ -423,7 +424,7 @@ f();addEventListener('resize',u);q.addEventListener&&q.addEventListener('change'
   </section>
 
   <section class="lx-closing" aria-label="结语">
-    <p>从点亮一个产品，到点亮一组产品——让 AI 既有值得信赖的秩序，也有让人愿意靠近<span class="prose-end">的温度。</span></p>
+    <p>从点亮一个产品，到点亮一组产品——让 AI 既有值得信赖的秩序，也有让人愿意靠近的温度。</p>
     <cite>LUMOS · HR AI Experience Design</cite>
   </section>
 

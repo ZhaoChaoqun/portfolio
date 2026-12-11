@@ -10,15 +10,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap">
 <link rel="preload" href="../assets/fonts/tiancha-sub.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.13">
+<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.14">
 <link rel="stylesheet" href="../assets/skill.css?v=20261210-p3">
-<link rel="stylesheet" href="../assets/wk.css?v=20261210-p5">
+<link rel="stylesheet" href="../assets/wk.css?v=20261210-p5r">
 <script defer src="../assets/site.js?v=20261210-v2.8"></script>
 <script defer src="../assets/media-motion.js?v=2"></script>
 <script defer src="../assets/skill.js?v=5"></script>
 <script defer src="../assets/notebook.js?v=20261210-p6"></script>
-<link rel="stylesheet" href="../assets/type-scale.css?v=16">
+<link rel="stylesheet" href="../assets/type-scale.css?v=23">
 <link rel="stylesheet" href="../assets/media-motion.css?v=2">
+<script defer src="../assets/orphan-guard.js?v=4"></script>
 </head>
 <body class="case-page lx sk-page wk">
 <a class="skip-link" href="#content">跳​至​项目内容</a>
@@ -29,7 +30,7 @@
     <div class="wk-hero-copy">
       <p class="wk-label">Skills · EA Design System <span class="nw">/ Agent Skill</span></p>
       <h1 id="ec-title"><span class="nw">EA 设计规范</span> <span class="nw">生成 <span class="wk-under">UI<svg class="wk-draw" viewBox="0 0 76 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 Q38 1 74 5"/></svg></span> Skill</span></h1>
-      <p class="wk-hero-sub">把设计规范，写成 Agent 生成页面时<span class="nw"><mark class="ec-hl">必须遵守</mark><span class="prose-end">的约束</span></span></p>
+      <p class="wk-hero-sub">把设计规范，写成 Agent 生成页面时<span class="nw"><mark class="ec-hl">必须遵守</mark>的约束</span></p>
       <a class="wk-cta" href="#skill-files">查看 Skill 文件<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
     <figure class="wk-hero-visual">
@@ -50,9 +51,9 @@
     <div class="wk-block">
       <h3 class="wk-subhead"><small>Challenges</small>规范​里​记录​的<span class="nw">典型偏差</span></h3>
       <div class="wk-challenges">
-        <article><span>01</span><h4>细节​凭​经验补全</h4><p>人员列的姓名被做成<mark class="ec-hl">蓝色链接</mark>，无绩效数据时显示破折号，临近截止的日期被加粗，都与规范要<span class="prose-end">求不符。</span></p></article>
+        <article><span>01</span><h4>细节​凭​经验补全</h4><p>人员列的姓名被做成<mark class="ec-hl">蓝色链接</mark>，无绩效数据时显示破折号，临近截止的日期被加粗，都与规范要求不符。</p></article>
         <article><span>02</span><h4>内部​组件​库写错</h4><p>模型缺少 @toft/react 的训练数据，容易写错 <mark class="ec-hl">prop</mark>，导致样式失效或渲染异常。</p></article>
-        <article><span>03</span><h4>容器选错</h4><p>需要右侧打开的内容被画成<mark class="ec-hl">居中弹窗</mark>，复杂内容被塞进弹窗，或者直接生成没有页面容器的<span class="prose-end">裸表格。</span></p></article>
+        <article><span>03</span><h4>容器选错</h4><p>需要右侧打开的内容被画成<mark class="ec-hl">居中弹窗</mark>，复杂内容被塞进弹窗，或者直接生成没有页面容器的裸表格。</p></article>
       </div>
       <p class="wk-hand wk-hand--note">让规范变成流程 ✓</p>
       <p class="wk-space-before">因此目标不是再写一份更长的规范，而是让规范变成流程：Agent 必须先读、先声明、先选容器，生成时只能使用规范内的值，生成后还要逐项自检。</p>
@@ -67,9 +68,9 @@
     </div>
     <div class="wk-block">
       <ol class="wk-steps">
-        <li><span>00 · Flow</span><h4>生成​前置规则</h4><p>阅读顺序、冲突优先级、页面结构计划、页面类型识别、生成方式、阅读声明、Checklist 与返<span class="prose-end">工规则。</span></p></li>
+        <li><span>00 · Flow</span><h4>生成​前置规则</h4><p>阅读顺序、冲突优先级、页面结构计划、页面类型识别、生成方式、阅读声明、Checklist 与返工规则。</p></li>
         <li><span>01 · Tokens</span><h4>设计​变量 Token 规范</h4><p>文本、背景、主色、语义色、边框、遮罩与状态色，字号与字重，4px 节奏间距、圆角与阴影，以及场景决策表。</p></li>
-        <li><span>02 · Containers</span><h4>页面​布局​容器​模板规范</h4><p>主页类、详情页、抽屉、弹窗四类容器；Top Header、左侧导航、Body 与 Main 的结构，以及各节点的 padding <span class="prose-end">速查表。</span></p></li>
+        <li><span>02 · Containers</span><h4>页面​布局​容器​模板规范</h4><p>主页类、详情页、抽屉、弹窗四类容器；Top Header、左侧导航、Body 与 Main 的结构，以及各节点的 padding 速查表。</p></li>
         <li><span>03 · Components</span><h4>基础组件​高精度规范</h4><p>图标、按钮、输入框、选择器、单选与多选、开关、标签、Tabs、表单、分页与提示类组件的模板和验收项。</p></li>
         <li><span>04 · Business</span><h4>表格​业务组件规范</h4><p>表格硬约束、行高与列宽、列类型样式、表头语义到列类型的决策、操作区、分页与空态，以及 columns schema。</p></li>
         <li><span>Assets</span><h4>三份​填写模板</h4><p>页面结构计划、生成前阅读声明与 columns schema 模板，均摘自规则原文，供 Agent 在生成前直接填写。</p></li>
@@ -116,7 +117,7 @@
       <h3 class="wk-subhead"><small>Tokens</small>只用​规范​内​的值</h3>
       <p>颜色、字号、字重、间距、圆角与阴影只能取自 Token 规范。规范未覆盖时，先用最接近的已有 Token，再用组件默认样式；仍不满足，就停止并提示补充 Token，不自行估一个“差不多”的值。</p>
       <div class="wk-tokens wk-space-before"><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">01</p><h4>色彩</h4><p>文本、背景、主色与语义色，只能取自 Token。</p></div></div><div class="wk-tk-card"><div class="wk-tk-line"><p class="wk-tk-k">Text &amp; Background</p><ul class="wk-sw"><li><i style="background:#1F2329"></i><span>text-primary</span><code>#1F2329</code></li><li><i style="background:#5C6066"></i><span>text-secondary</span><code>#5C6066</code></li><li><i style="background:#95999E"></i><span>text-tertiary</span><code>#95999E</code></li><li><i style="background:#C4C7CC"></i><span>text-quaternary</span><code>#C4C7CC</code></li><li><i style="background:#FFFFFF"></i><span>background-primary</span><code>#FFFFFF</code></li><li><i style="background:#F5F7FA"></i><span>page-background</span><code>#F5F7FA</code></li></ul></div><div class="wk-tk-line"><p class="wk-tk-k">Theme &amp; Semantic</p><ul class="wk-sw"><li><i style="background:#0C63FA"></i><span>theme-default</span><code>#0C63FA</code></li><li><i style="background:#EDF4FF"></i><span>theme-light-default</span><code>#EDF4FF</code></li><li><i style="background:#06BF75"></i><span>success-default</span><code>#06BF75</code></li><li><i style="background:#FC860F"></i><span>warning-default</span><code>#FC860F</code></li><li><i style="background:#FC3232"></i><span>danger-default</span><code>#FC3232</code></li></ul></div></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">02</p><h4>字体</h4><p>字阶取自规范，只用两种字重。</p></div></div><div class="wk-tk-card"><div class="wk-type"><div class="wk-aa-box"><p class="wk-aa">Aa</p><p class="wk-type-name">PingFang SC · 400 / 500</p></div><table class="wk-type-t"><thead><tr><th>Token</th><th>size / lh</th><th>weight</th></tr></thead><tbody><tr><td class="wk-type-s" style="font-size:32px;font-weight:500">一级标题</td><td>32 / 36</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:24px;font-weight:500">三级标题</td><td>24 / 28</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:18px;font-weight:500">页面级标题</td><td>18 / 22</td><td>500</td></tr><tr><td class="wk-type-s" style="font-size:14px;font-weight:400">正文、表格</td><td>14 / 20</td><td>400</td></tr><tr><td class="wk-type-s" style="font-size:12px;font-weight:400">小文本、备注</td><td>12 / 16</td><td>400</td></tr></tbody></table></div></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">03</p><h4>间距</h4><p>以 4px 为基础单位递增。</p></div></div><div class="wk-tk-card"><ul class="wk-space"><li><i style="width:4px;height:4px"></i><span>4</span></li><li><i style="width:8px;height:8px"></i><span>8</span></li><li><i style="width:12px;height:12px"></i><span>12</span></li><li><i style="width:16px;height:16px"></i><span>16</span></li><li><i style="width:20px;height:20px"></i><span>20</span></li><li><i style="width:24px;height:24px"></i><span>24</span></li><li><i style="width:32px;height:32px"></i><span>32</span></li><li><i style="width:40px;height:40px"></i><span>40</span></li></ul></div></div><div class="wk-tk-row"><div class="wk-tk-meta"><div><p class="wk-tk-n">04</p><h4>圆角</h4><p>外大内小，逐级收小。</p></div></div><div class="wk-tk-card"><ul class="wk-radius"><li><i style="border-radius:0"></i><span>0</span></li><li><i style="border-radius:2px"></i><span>2</span></li><li><i style="border-radius:4px"></i><span>4</span></li><li><i style="border-radius:8px"></i><span>8</span></li><li><i style="border-radius:12px"></i><span>12</span></li><li><i style="border-radius:999px"></i><span>full</span></li></ul></div></div><div class="wk-tk-row">
-        <div class="wk-tk-meta"><div><p class="wk-tk-n">05</p><h4>栅格</h4><p>表单布局共 24 等分，通过 <code>span</code> 控制栅<span class="prose-end">格占比。</span></p></div></div>
+        <div class="wk-tk-meta"><div><p class="wk-tk-n">05</p><h4>栅格</h4><p>表单布局共 24 等分，通过 <code>span</code> 控制栅格占比。</p></div></div>
         <div class="wk-tk-card"><div class="wk-grid" aria-hidden="true"></div><p class="wk-tk-k">24 columns</p></div>
       </div></div>
       <p class="wk-caption">以上数值摘自 01-设计变量Token规范；表单栅格见 03-基础组件高精度规范。</p>
@@ -129,7 +130,7 @@
 
     <div class="wk-block">
       <h3 class="wk-subhead"><small>Checklist</small>生成​之后，<span class="nw">逐项​自检返工</span></h3>
-      <p>生成完成后按五份 Checklist 自检：生成前置、Token、页面容器、基础组件与表格。页面尺寸、容器类型、Main 背景与间距、抽屉位置、弹窗居中、遮罩、表格结构等任一项不符合，都要先修正<span class="prose-end">再交付。</span></p>
+      <p>生成完成后按五份 Checklist 自检：生成前置、Token、页面容器、基础组件与表格。页面尺寸、容器类型、Main 背景与间距、抽屉位置、弹窗居中、遮罩、表格结构等任一项不符合，都要先修正再交付。</p>
     </div>
   </section>
 
@@ -143,9 +144,9 @@
       <p class="wk-hand wk-hand--gate" aria-hidden="true">前<mark class="wk-loop">两步<svg class="wk-draw" viewBox="0 0 70 38" preserveAspectRatio="none" aria-hidden="true"><path d="M55 6 C29 -2 5 8 4 22 C3 36 44 38 61 28 C75 19 64 5 43 5"/></svg></mark>是门禁 ✓<svg class="wk-mk" viewBox="0 0 52 36" aria-hidden="true"><path class="wk-mk-s" d="M5 6 Q40 7 43 30"/><path class="wk-mk-h" d="M35.44 22.01 L43 30 L48.26 20.34"/></svg></p>
       <ol class="wk-steps wk-gates">
         <li><span>Step 01</span><h4>阅读规则</h4><p>依次完整阅读 00 到 03；页面包含表格、列表、分页、批量操作或行操作时，再阅读 04。</p></li>
-        <li><span>Step 02</span><h4>输出​阅读声明</h4><p>在生成任何内容之前输出声明，写明页面类型、容器与尺寸；未输出声明视<span class="prose-end">为未读。</span></p></li>
+        <li><span>Step 02</span><h4>输出​阅读声明</h4><p>在生成任何内容之前输出声明，写明页面类型、容器与尺寸；未输出声明视为未读。</p></li>
         <li><span>Step 03</span><h4>识别​页面​并​选容器</h4><p>按关键词识别主页类、详情页、抽屉或弹窗；主页类再确定内容排布与导航类型。</p></li>
-        <li><span>Step 04</span><h4>建立​结构计划</h4><p>填写页面结构计划；含表格时建立 columns schema，并按表头语义为每列确定<span class="prose-end">列类型。</span></p></li>
+        <li><span>Step 04</span><h4>建立​结构计划</h4><p>填写页面结构计划；含表格时建立 columns schema，并按表头语义为每列确定列类型。</p></li>
         <li><span>Step 05</span><h4>按​模板生成</h4><p>先搭 Header、Body、Main、Footer 骨架，再按模板实现组件，所有视觉值只取自 Token。</p></li>
         <li><span>Step 06</span><h4>自检​并返工</h4><p>逐项核对五份 Checklist，发现不符合先修正，再交付设计稿或代码。</p></li>
       </ol>

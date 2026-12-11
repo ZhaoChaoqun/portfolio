@@ -9,17 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.13">
+<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.14">
 <script defer src="../assets/site.js?v=20261210-v2.8"></script>
 <script defer src="../assets/media-motion.js?v=2"></script>
 <script defer src="../assets/thinking-dots.js?v=6"></script>
 <script defer src="../assets/parallax-pills.js?v=4"></script>
 <script defer src="../assets/wx-lo.js?v=2"></script>
-<link rel="stylesheet" href="../assets/type-scale.css?v=16">
+<link rel="stylesheet" href="../assets/type-scale.css?v=23">
 <link rel="stylesheet" href="../assets/wanxiang-diagnosis.css?v=15">
 <link rel="stylesheet" href="../assets/media-motion.css?v=2">
 <link rel="stylesheet" href="../assets/wx-carousel.css?v=16">
 <script defer src="../assets/wx-carousel.js?v=8"></script>
+<script defer src="../assets/orphan-guard.js?v=4"></script>
 </head>
 <body class="case-page case-v2 wx">
 <a class="skip-link" href="#content">跳至项目内容</a>
@@ -53,7 +54,7 @@
     <header class="sec-head">
       <p class="eyebrow">01</p>
       <h2 id="bg-title">项目背景</h2>
-      <p>万相是面向 HR 与管理者的人力数据消费与分析平台，承载组织、员工数据及报表明细。随着功能不断叠加，信息组织与操作引导逐渐与用户的实际需要发<span class="prose-end">生错位。</span></p>
+      <p>万相是面向 HR 与管理者的人力数据消费与分析平台，承载组织、员工数据及报表明细。随着功能不断叠加，信息组织与操作引导逐渐与用户的实际需要发生错位。</p>
     </header>
     <div class="wx-voices" aria-label="用户原声">
       <p class="eyebrow">User voices · 用户原声</p>
@@ -95,7 +96,7 @@
       <section class="wx-diagnostic" aria-labelledby="dx-topics">
         <header>
           <h3 id="dx-topics">“看专题”的低效</h3>
-          <p>数据分散，有主题的深度消费场景，<span class="prose-end">查找链路长，需要重复劳动</span></p>
+          <p>数据分散，有主题的深度消费场景，查找链路长，需要重复劳动</p>
         </header>
         <figure class="wx-dx-shot">
           <img src="../assets/img/wx-dx2-topics-2400.jpg?v=1" srcset="../assets/img/wx-dx2-topics-1200.jpg?v=1 1200w, ../assets/img/wx-dx2-topics-2400.jpg?v=1 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="903" alt="专题数据在组织总体概览与报表中心之间的查找链路" loading="lazy" decoding="async">
@@ -116,9 +117,9 @@
       <p>从三个问题出发，逐层拆解设计目标：</p>
     </header>
     <div class="goal-table gt">
-      <article><span class="gt-n">01</span><svg class="gt-ic gt-ic1" viewBox="0 0 80 80" aria-hidden="true"><g class="gt-p gt-p3"><path pathLength="1" style="--i:0" d="M40 51L68 60L40 69L12 60Z"/></g><g class="gt-p gt-p2"><path pathLength="1" style="--i:1" d="M40 31L68 40L40 49L12 40Z"/></g><g class="gt-p gt-p1"><path pathLength="1" style="--i:2" d="M40 11L68 20L40 29L12 20Z"/></g><g class="gt-rail"><path class="gt-ln" pathLength="1" style="--i:7" d="M12 20V60M68 20V60"/></g></svg><h3>架构 · 角色化重组</h3><p>对齐用户心智重组信息结构，优化布局，让层级主<span class="prose-end">次分明。</span></p><em>解决“给谁看”</em></article>
-      <article><span class="gt-n">02</span><svg class="gt-ic gt-ic2" viewBox="0 0 80 80" aria-hidden="true"><rect pathLength="1" style="--i:0" x="12" y="12" width="56" height="56"/><circle pathLength="1" style="--i:1" cx="12" cy="12" r="4" class="gt-ring"/><circle pathLength="1" style="--i:2" cx="68" cy="12" r="4" class="gt-ring"/><circle pathLength="1" style="--i:3" cx="68" cy="68" r="4" class="gt-ring"/><circle pathLength="1" style="--i:4" cx="12" cy="68" r="4" class="gt-ring"/><g class="gt-in"><path pathLength="1" style="--i:5" d="M12 40H40V68"/></g><g class="gt-ar"><path pathLength="1" style="--i:6" d="M40 40L51.5 28.5"/><path pathLength="1" style="--i:7" d="M44.5 28.5H51.5V35.5"/></g></svg><h3>交互 · 规范化封装</h3><p>定义标准化数据容器，强化视觉表达，降低用户认<span class="prose-end">知成本。</span></p><em>解决“怎么看”</em></article>
-      <article><span class="gt-n">03</span><svg class="gt-ic gt-ic3" viewBox="0 0 80 80" aria-hidden="true"><circle pathLength="1" style="--i:0" cx="30" cy="30" r="20"/><g class="gt-mv"><rect pathLength="1" style="--i:1" x="37" y="17" width="30" height="30"/></g><path pathLength="1" style="--i:2" d="M42 34L66 70H18Z"/></svg><h3>内容 · 灵活组合</h3><p>灵活配置数据并保存业务逻辑，缩短从查找到分析<span class="prose-end">的路径。</span></p><em>解决“看专题”</em></article>
+      <article><span class="gt-n">01</span><svg class="gt-ic gt-ic1" viewBox="0 0 80 80" aria-hidden="true"><g class="gt-p gt-p3"><path pathLength="1" style="--i:0" d="M40 51L68 60L40 69L12 60Z"/></g><g class="gt-p gt-p2"><path pathLength="1" style="--i:1" d="M40 31L68 40L40 49L12 40Z"/></g><g class="gt-p gt-p1"><path pathLength="1" style="--i:2" d="M40 11L68 20L40 29L12 20Z"/></g><g class="gt-rail"><path class="gt-ln" pathLength="1" style="--i:7" d="M12 20V60M68 20V60"/></g></svg><h3>架构 · 角色化重组</h3><p>对齐用户心智重组信息结构，优化布局，让层级主次分明。</p><em>解决“给谁看”</em></article>
+      <article><span class="gt-n">02</span><svg class="gt-ic gt-ic2" viewBox="0 0 80 80" aria-hidden="true"><rect pathLength="1" style="--i:0" x="12" y="12" width="56" height="56"/><circle pathLength="1" style="--i:1" cx="12" cy="12" r="4" class="gt-ring"/><circle pathLength="1" style="--i:2" cx="68" cy="12" r="4" class="gt-ring"/><circle pathLength="1" style="--i:3" cx="68" cy="68" r="4" class="gt-ring"/><circle pathLength="1" style="--i:4" cx="12" cy="68" r="4" class="gt-ring"/><g class="gt-in"><path pathLength="1" style="--i:5" d="M12 40H40V68"/></g><g class="gt-ar"><path pathLength="1" style="--i:6" d="M40 40L51.5 28.5"/><path pathLength="1" style="--i:7" d="M44.5 28.5H51.5V35.5"/></g></svg><h3>交互 · 规范化封装</h3><p>定义标准化数据容器，强化视觉表达，降低用户认知成本。</p><em>解决“怎么看”</em></article>
+      <article><span class="gt-n">03</span><svg class="gt-ic gt-ic3" viewBox="0 0 80 80" aria-hidden="true"><circle pathLength="1" style="--i:0" cx="30" cy="30" r="20"/><g class="gt-mv"><rect pathLength="1" style="--i:1" x="37" y="17" width="30" height="30"/></g><path pathLength="1" style="--i:2" d="M42 34L66 70H18Z"/></svg><h3>内容 · 灵活组合</h3><p>灵活配置数据并保存业务逻辑，缩短从查找到分析的路径。</p><em>解决“看专题”</em></article>
     </div>
   </section>
 
@@ -132,7 +133,7 @@
       <div class="solution-copy">
         <p class="label">Navigation</p>
         <h3>导航：从“功能索引”到“场景分类”</h3>
-        <p>通过分析使用数据，我发现管理者与 BP 的关注始终集中在组织与员工两类对象上。基于真实使用场景重构侧边栏：高频的组织分析与员工明细前置，专题监测收进自定义分析，低频的明细数据作为工具入<span class="prose-end">口后置。</span></p>
+        <p>通过分析使用数据，我发现管理者与 BP 的关注始终集中在组织与员工两类对象上。基于真实使用场景重构侧边栏：高频的组织分析与员工明细前置，专题监测收进自定义分析，低频的明细数据作为工具入口后置。</p>
       </div>
       <figure class="reveal wx-shot"><img src="../assets/img/wx-role2-2400.jpg?v=4" srcset="../assets/img/wx-role2-1200.jpg?v=4 1200w, ../assets/img/wx-role2-2400.jpg?v=4 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1522" alt="万相 2.0 角色化重组：首页与按场景分类的导航" loading="lazy" decoding="async"></figure>
     </div>
@@ -217,7 +218,7 @@
         <div class="wx-sc-comparison">
           <div class="wx-sc-group">
             <h4>改版前</h4>
-            <p>大部分指标的数据结构和底层的数据分析逻辑一致，但是表层形<span class="prose-end">态不一。</span></p>
+            <p>大部分指标的数据结构和底层的数据分析逻辑一致，但是表层形态不一。</p>
             <figure class="wx-shot"><img src="../assets/img/wx-before3-2400.jpg?v=1" srcset="../assets/img/wx-before3-1200.jpg?v=1 1200w, ../assets/img/wx-before3-2400.jpg?v=1 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="962" alt="万相 1.0 改版前：指标中心与组织页面" loading="lazy" decoding="async"></figure>
           </div>
           <div class="wx-sc-group">
@@ -227,14 +228,14 @@
         </div>
       </div>
       <div class="evidence ba wx-ba">
-        <div><span class="eyebrow">Before</span><p style="margin-top:10px">同样的结构和分析逻辑，却对应千差万别<span class="prose-end">的形态。</span></p></div>
+        <div><span class="eyebrow">Before</span><p style="margin-top:10px">同样的结构和分析逻辑，却对应千差万别的形态。</p></div>
         <div class="wx-after"><span class="eyebrow">After</span><div class="wx-after-row"><div class="wx-big"><strong>80<small>%</small></strong><span>以上数据统一使用标准容器</span></div><i class="wx-dot" aria-hidden="true"></i><p>这个容器还被同业务域的产品直接调用，例如 AI 产品 Lumos 的数据详情展示。</p></div></div>
       </div>
       <div class="wx-sub"><h4>规范化封装的复用价值</h4></div>
       <div class="grid-3 ruled wx-val">
-        <article><span class="idx">效率</span><h3>降低设计与开发成本</h3><p>一次设计、多场景复用，新页面直接调<span class="prose-end">用容器。</span></p></article>
-        <article><span class="idx">体验</span><h3>形成一致性认知</h3><p>页面跟随规则生长，各页面视觉节奏保<span class="prose-end">持统一。</span></p></article>
-        <article><span class="idx">业务</span><h3>支持灵活性配置</h3><p>卡片封装与解耦，保持高度的独立性与<span class="prose-end">兼容性。</span></p></article>
+        <article><span class="idx">效率</span><h3>降低设计与开发成本</h3><p>一次设计、多场景复用，新页面直接调用容器。</p></article>
+        <article><span class="idx">体验</span><h3>形成一致性认知</h3><p>页面跟随规则生长，各页面视觉节奏保持统一。</p></article>
+        <article><span class="idx">业务</span><h3>支持灵活性配置</h3><p>卡片封装与解耦，保持高度的独立性与兼容性。</p></article>
       </div>
     </div>
 
@@ -250,7 +251,7 @@
       </div>
 
       <div class="wx-split wx-split--org">
-        <div class="wx-split-copy"><div class="wx-sub"><h4>组织演变</h4></div><p class="wx-sub-p">过去需要在报表中心按生效起止日期逐个字段比对变化。现在以时间轴为底座，用泳道展示组织和人员属性的变更历史，<span class="prose-end">变迁脉络</span><span class="prose-end">一目了然。</span></p></div>
+        <div class="wx-split-copy"><div class="wx-sub"><h4>组织演变</h4></div><p class="wx-sub-p">过去需要在报表中心按生效起止日期逐个字段比对变化。现在以时间轴为底座，用泳道展示组织和人员属性的变更历史，变迁脉络一目了然。</p></div>
         <figure class="wx-shot wx-float-shot reveal" style="--wx-shot-radius-y: 4.02%">
           <picture>
             <source type="image/webp" srcset="../assets/img/wx-org2-1200.webp?v=4 1200w, ../assets/img/wx-org2-2400.webp?v=4 2400w" sizes="(max-width: 860px) calc(100vw - 36px), (max-width: 1200px) 66vw, 720px">
@@ -266,7 +267,7 @@
             <img src="../assets/img/wx-flow2-2400.jpg?v=4" srcset="../assets/img/wx-flow2-1200.jpg?v=4 1200w, ../assets/img/wx-flow2-2400.jpg?v=4 2400w" sizes="(max-width: 860px) calc(100vw - 36px), (max-width: 1200px) 66vw, 720px" width="2400" height="1347" alt="人员流动：期初人数加流入、减流出的等式，配合按职级的条形对比" loading="lazy" decoding="async">
           </picture>
         </figure>
-        <div class="wx-split-copy"><div class="wx-sub"><h4>人员流动</h4></div><p class="wx-sub-p">数值卡融合加减等式，表格融合条形图，再用颜色、箭头、实心柱和空心柱增加信息维度。不必再逐行核对期初与期末人数，一眼看清各职级的流<span class="prose-end">动分布。</span></p></div>
+        <div class="wx-split-copy"><div class="wx-sub"><h4>人员流动</h4></div><p class="wx-sub-p">数值卡融合加减等式，表格融合条形图，再用颜色、箭头、实心柱和空心柱增加信息维度。不必再逐行核对期初与期末人数，一眼看清各职级的流动分布。</p></div>
       </div>
       <div class="wx-split">
         <div class="wx-split-copy"><div class="wx-sub"><h4>组织架构</h4></div><p class="wx-sub-p">以组织树为骨架，节点卡片按层级着色、承载可选指标。管理者逐级展开即可横向对比各部门的核心数据，快速定位需要关注的团队。</p></div>
@@ -283,7 +284,7 @@
       <div class="solution-copy">
         <p class="label">05 · Asset supermarket</p>
         <h3>数据资产超市：自定义你的货架</h3>
-        <p>有了标准容器，万相 2.0 变成一个“资产超市”：用户可以按自己的使用场景，把常看的数据整理成“日常关注”的货架，专题数据不必再反<span class="prose-end">复查找。</span></p>
+        <p>有了标准容器，万相 2.0 变成一个“资产超市”：用户可以按自己的使用场景，把常看的数据整理成“日常关注”的货架，专题数据不必再反复查找。</p>
       </div>
       <figure class="reveal wx-shot"><img src="../assets/img/wx-market-2400.jpg?v=2" srcset="../assets/img/wx-market-1200.jpg?v=2 1200w, ../assets/img/wx-market-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1491" alt="数据资产超市：按使用场景自定义“日常关注”货架，勾选并组装常看的数据模块" loading="lazy" decoding="async"></figure>
       <div class="wx-sub"><h4 id="wx-more-title">其他关键页面</h4></div>

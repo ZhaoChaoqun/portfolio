@@ -9,14 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.13">
+<link rel="stylesheet" href="../assets/site.css?v=20261210-v2.14">
 <link rel="stylesheet" href="../assets/lumos.css?v=122">
 <link rel="stylesheet" href="../assets/rc.css?v=59">
 <script defer src="../assets/site.js?v=20261210-v2.8"></script>
 <script defer src="../assets/media-motion.js?v=2"></script>
 <script defer src="../assets/thinking-dots.js?v=6"></script>
-<link rel="stylesheet" href="../assets/type-scale.css?v=16">
+<link rel="stylesheet" href="../assets/type-scale.css?v=23">
 <link rel="stylesheet" href="../assets/media-motion.css?v=2">
+<script defer src="../assets/orphan-guard.js?v=4"></script>
 </head>
 <body class="case-page case-v2 lx rc">
 <a class="skip-link" href="#content">跳至项目内容</a>
@@ -50,19 +51,19 @@
       <p>这是招聘人员第一次在日常流程中与 AI 协作，期待与疑虑并存。因此问题不是“哪里还能加 AI”，而是如何让他们低门槛地用起来、核对得了 AI 的结论、知道何时接手，以及改判原因如何为后续评估提供参考。拆解下来是三个挑战：</p>
       <div class="lx-goals">
         <article class="reveal"><span>01</span><h4>表单配置成本高</h4><p>招聘人员原本要逐项填写职位表单，如何让 AI 通过对话或参考简历代为填写，同时让每一项都看得清、改得动？</p></article>
-        <article class="reveal"><span>02</span><h4>结果难以被信任</h4><p>一个匹配度分数或一句“匹配”说服不了招聘人员，如何把 AI 的判断依据呈现得可核对，让人敢采纳又不必逐<span class="prose-end">份复核？</span></p></article>
-        <article class="reveal"><span>03</span><h4>人的角色难以界定</h4><p>AI 与人在同一条流程里交替推进，如何让交接点、改判入口和改判记录被清晰看见，让人始终掌<span class="prose-end">握主动？</span></p></article>
+        <article class="reveal"><span>02</span><h4>结果难以被信任</h4><p>一个匹配度分数或一句“匹配”说服不了招聘人员，如何把 AI 的判断依据呈现得可核对，让人敢采纳又不必逐份复核？</p></article>
+        <article class="reveal"><span>03</span><h4>人的角色难以界定</h4><p>AI 与人在同一条流程里交替推进，如何让交接点、改判入口和改判记录被清晰看见，让人始终掌握主动？</p></article>
       </div>
     </div>
 
     <div class="lx-block">
       <h3 class="lx-h3"><small>Goals</small>设计目标</h3>
-      <p>设计目标从招聘人员的三个疑问出发：用起来省不省事？AI 的结果能不能信？哪些交给 AI，哪些由我来定？最后一问拆成两面：何时由人接手，人的判断如<span class="prose-end">何留下。</span></p>
+      <p>设计目标从招聘人员的三个疑问出发：用起来省不省事？AI 的结果能不能信？哪些交给 AI，哪些由我来定？最后一问拆成两面：何时由人接手，人的判断如何留下。</p>
       <div class="lx-goals rc-goals4">
-        <article class="reveal"><span>01</span><h4>用得轻</h4><p>对话描述或上传参考简历即可生成人选要求，每一项都可查看、<span class="prose-end">可修改。</span></p></article>
-        <article class="reveal"><span>02</span><h4>信得过</h4><p>AI 给出明确的推荐结论与匹配度，并附上可核对的依据；采纳与否，始终由<span class="prose-end">人判断。</span></p></article>
-        <article class="reveal"><span>03</span><h4>控得住</h4><p>每一段的 AI 介入都可以关闭；索要附件简历等关键动作前，由人确认<span class="prose-end">或改判。</span></p></article>
-        <article class="reveal"><span>04</span><h4>可校准</h4><p>人的改判与原因被记录下来，并以此持续调优 AI <span class="prose-end">的评估。</span></p></article>
+        <article class="reveal"><span>01</span><h4>用得轻</h4><p>对话描述或上传参考简历即可生成人选要求，每一项都可查看、可修改。</p></article>
+        <article class="reveal"><span>02</span><h4>信得过</h4><p>AI 给出明确的推荐结论与匹配度，并附上可核对的依据；采纳与否，始终由人判断。</p></article>
+        <article class="reveal"><span>03</span><h4>控得住</h4><p>每一段的 AI 介入都可以关闭；索要附件简历等关键动作前，由人确认或改判。</p></article>
+        <article class="reveal"><span>04</span><h4>可校准</h4><p>人的改判与原因被记录下来，并以此持续调优 AI 的评估。</p></article>
       </div>
     </div>
   </section>
@@ -78,10 +79,10 @@
       <h3 class="lx-h3"><small>Interaction</small>四个交互策略</h3>
       <p>四个目标最终要落到界面上。我把散落在五段链路里的 AI 交互，收敛成四种可复用的界面模式：</p>
       <div class="lx-goals lx-goals--sm rc-goals4 rc-strat">
-        <article class="reveal"><h4>对话输入，表单回填</h4><p>对话描述或上传简历，AI 按必备、加分、排除给出建议，勾选<span class="prose-end">后填入。</span></p></article>
-        <article class="reveal"><h4>结论分层，依据可展开</h4><p>首屏给出结论、匹配度与判定理由，必备、加分、排除逐项展<span class="prose-end">开可查。</span></p></article>
-        <article class="reveal"><h4>关键动作前留人工入口</h4><p>索要附件简历等付费动作由人确认；是否让 AI 自动执行，由人按职<span class="prose-end">位决定。</span></p></article>
-        <article class="reveal"><h4>改判即记录</h4><p>保留 AI 原判、标出人机分歧，原因以选项记录，提交不打<span class="prose-end">断流程。</span></p></article>
+        <article class="reveal"><h4>对话输入，表单回填</h4><p>对话描述或上传简历，AI 按必备、加分、排除给出建议，勾选后填入。</p></article>
+        <article class="reveal"><h4>结论分层，依据可展开</h4><p>首屏给出结论、匹配度与判定理由，必备、加分、排除逐项展开可查。</p></article>
+        <article class="reveal"><h4>关键动作前留人工入口</h4><p>索要附件简历等付费动作由人确认；是否让 AI 自动执行，由人按职位决定。</p></article>
+        <article class="reveal"><h4>改判即记录</h4><p>保留 AI 原判、标出人机分歧，原因以选项记录，提交不打断流程。</p></article>
       </div>
     </div>
 
@@ -167,9 +168,9 @@
       <figure class="lx-fig rc-plain reveal"><img src="../assets/img/rc/rc-nlconfig-2400.jpg?v=3" srcset="../assets/img/rc/rc-nlconfig-1200.jpg?v=3 1200w, ../assets/img/rc/rc-nlconfig-2400.jpg?v=3 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1575" alt="自然语言配置界面：右侧对话抽屉生成必备、加分、排除建议，左侧职位表单保持可见" loading="lazy" decoding="async" data-slot="rc-config"></figure>
       <figure class="lx-fig rc-plain rc-fig-follow reveal"><img src="../assets/img/rc/rc-nlinput1-2400.jpg?v=2" srcset="../assets/img/rc/rc-nlinput1-1200.jpg?v=2 1200w, ../assets/img/rc/rc-nlinput1-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1332" alt="自然语言输入界面：右侧对话抽屉与左侧职位表单并置" loading="lazy" decoding="async"></figure>
       <ol class="rc-steps rc-steps--4">
-        <li class="reveal"><span>Layout</span><h4>对话与表单并置，变更全程可见</h4><p>采用右侧抽屉承载对话与上传，左侧表单始终可见；AI 生成的结果实时回填至原有表单结构。用户无需跳出当前任务，操作沉浸连贯，每一处变更都在视<span class="prose-end">线之内。</span></p></li>
-        <li class="reveal"><span>Guide</span><h4>渐进式引导，降低表达门槛</h4><p>首屏以欢迎语明确 AI 的能力边界；输入框预置必备、加分、排除三类提示模板，以结构化填空替代自由描述，帮助用户快速、准确地表<span class="prose-end">达需求。</span></p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/rc/rc-nlinput2-2400.jpg?v=2" srcset="../assets/img/rc/rc-nlinput2-1200.jpg?v=2 1200w, ../assets/img/rc/rc-nlinput2-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1332" alt="自然语言输入界面：欢迎引导与预置必备、加分、排除提示模板的输入框" loading="lazy" decoding="async"></figure></li>
-        <li class="reveal"><span>Transparent</span><h4>过程白盒化，AI 行为可感知</h4><p>上传阶段识别并标记文件格式与人才库链接；确认卡片逐条呈现解析结果，并对过严或过宽的条件给出调整建议，勾选确认后才写入；写入后以回执卡片反馈填充数量与具体枚举值。输入、处理、输出均对用<span class="prose-end">户可见。</span></p></li>
+        <li class="reveal"><span>Layout</span><h4>对话与表单并置，变更全程可见</h4><p>采用右侧抽屉承载对话与上传，左侧表单始终可见；AI 生成的结果实时回填至原有表单结构。用户无需跳出当前任务，操作沉浸连贯，每一处变更都在视线之内。</p></li>
+        <li class="reveal"><span>Guide</span><h4>渐进式引导，降低表达门槛</h4><p>首屏以欢迎语明确 AI 的能力边界；输入框预置必备、加分、排除三类提示模板，以结构化填空替代自由描述，帮助用户快速、准确地表达需求。</p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/rc/rc-nlinput2-2400.jpg?v=2" srcset="../assets/img/rc/rc-nlinput2-1200.jpg?v=2 1200w, ../assets/img/rc/rc-nlinput2-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1332" alt="自然语言输入界面：欢迎引导与预置必备、加分、排除提示模板的输入框" loading="lazy" decoding="async"></figure></li>
+        <li class="reveal"><span>Transparent</span><h4>过程白盒化，AI 行为可感知</h4><p>上传阶段识别并标记文件格式与人才库链接；确认卡片逐条呈现解析结果，并对过严或过宽的条件给出调整建议，勾选确认后才写入；写入后以回执卡片反馈填充数量与具体枚举值。输入、处理、输出均对用户可见。</p></li>
         <li class="reveal"><span>Structure</span><h4>色彩编码与卡片容器，强化信息层级</h4><p>以色彩编码区分必备、加分、排除三类条件，以卡片容器聚合同类信息，建立清晰的视觉层级，降低核对时的认知负荷。</p></li>
       </ol>
     </div>
@@ -203,7 +204,7 @@
 
     <div class="lx-block">
       <h3 class="lx-h3"><small>Interview</small>面试提示：提示有据，结论留给面试官</h3>
-      <p>面试提示沿用评估结果的同一套设计方法：轻量标签、浮层按需深入、色彩编码。不同的是，承载的信息从“结论”变为“提示”，场景从列表扫读变为候选人信息页中的辅助阅读。AI 基于简历解析与前序面试记录生成提示，明确标注“仅供参考”，每一条均可溯源，最终评价由面试官独<span class="prose-end">立做出。</span></p>
+      <p>面试提示沿用评估结果的同一套设计方法：轻量标签、浮层按需深入、色彩编码。不同的是，承载的信息从“结论”变为“提示”，场景从列表扫读变为候选人信息页中的辅助阅读。AI 基于简历解析与前序面试记录生成提示，明确标注“仅供参考”，每一条均可溯源，最终评价由面试官独立做出。</p>
       <figure class="lx-fig rc-plain rc-video"><video muted loop playsinline preload="none" width="2824" height="1768" poster="../assets/video/rc-iv-hint-poster.webp?v=1" aria-label="候选人信息页录屏：左侧简历，右侧“AI 识别 · 仅供参考”卡片按简历注意事项、面评注意事项与前序面试概要分组，悬停标签弹出说明、追问建议与来源浮层，下方为面试纪要"><source src="../assets/video/rc-iv-hint.mp4?v=1" type="video/mp4"><source src="../assets/video/rc-iv-hint.webm?v=1" type="video/webm"></video></figure>
       <ol class="rc-steps rc-steps--2 rc-steps--notop rc-steps--stack">
         <li class="reveal"><span>Compact</span><h4>紧凑呈现，不挤占原有信息</h4><p>页面汇集了简历、AI 提示、面试纪要与面评等多类信息。AI 提示卡片保持紧凑，不挤占简历与面试纪要的阅读空间。说明收进悬停浮层，需要时查看，每条提示均可追溯至原始材料；右上角的点赞与点踩用于反馈提示质量。</p></li>
@@ -226,7 +227,7 @@
       <ol class="rc-steps rc-steps--3">
         <li class="reveal"><span>Checkpoint</span><h4>人工节点明确标出</h4><p>确认匹配、索要附件简历是需要人工介入的节点，在卡片状态与操作按钮中明确标出；付费动作的决定权收拢至招聘人员。</p></li>
         <li class="reveal"><span>Balance</span><h4>额度内置，不跳出操作</h4><p>悬停卡片时出现与当前状态对应的操作按钮，按钮旁直接显示渠道剩余额度，无需跳出到渠道网站查询。</p></li>
-        <li class="reveal"><span>Priority</span><h4>待确认优先</h4><p>列表把待人工确认的候选人排在上方；顶部统计待人工确认、投递成功与已获取简历，进度一<span class="prose-end">目了然。</span></p></li>
+        <li class="reveal"><span>Priority</span><h4>待确认优先</h4><p>列表把待人工确认的候选人排在上方；顶部统计待人工确认、投递成功与已获取简历，进度一目了然。</p></li>
       </ol>
     </div>
 
@@ -235,9 +236,9 @@
       <p>职位管理列表新增“人选要求”与“智能招聘”两列，以状态标签回显各职位的配置情况与 AI 介入程度；点击编辑即可进入该职位的智能招聘配置页，按招聘流程自上而下设置。全局总览与单点编辑共用同一入口，减少跨页查找。</p>
       <figure class="lx-fig rc-plain"><img src="../assets/img/rc/rc-jobs-ai-2400.jpg?v=3" srcset="../assets/img/rc/rc-jobs-ai-1200.jpg?v=3 1200w, ../assets/img/rc/rc-jobs-ai-2400.jpg?v=3 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1200" alt="职位管理列表：新增“人选要求”列与“智能招聘”列（寻聘、初筛两栏），以状态标签回显未开启、已开启、自动通过、自动淘汰与通过&amp;淘汰，上方为带“新”角标的批量操作栏" loading="lazy" decoding="async"></figure>
       <ol class="rc-steps rc-steps--3 rc-steps--notop rc-steps--stack">
-        <li class="reveal"><span>Status</span><h4>全局可见，就地编辑</h4><p>“智能招聘”列按寻聘与初筛分栏，以颜色编码的状态标签将各职位的 AI 介入程度可视化：灰色表示未开启，绿色表示已开启，初筛再细分为自动通过、自动淘汰与通过 &amp; 淘汰。列式布局具备高可扫视性，招聘人员一屏即可掌握全局状态；编辑图标紧邻标签，从当前列表一步进入该职位的配置，无需先打开职<span class="prose-end">位详情。</span></p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/rc/rc-job-setting-2400.jpg?v=2" srcset="../assets/img/rc/rc-job-setting-1200.jpg?v=2 1200w, ../assets/img/rc/rc-job-setting-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1200" alt="职位智能招聘配置页：上方为简历获取渠道，下方简历评估分别展示 R 初筛与用人部门评估的智能评估、自动通过、自动淘汰开关及条件设置" loading="lazy" decoding="async"></figure></li>
+        <li class="reveal"><span>Status</span><h4>全局可见，就地编辑</h4><p>“智能招聘”列按寻聘与初筛分栏，以颜色编码的状态标签将各职位的 AI 介入程度可视化：灰色表示未开启，绿色表示已开启，初筛再细分为自动通过、自动淘汰与通过 &amp; 淘汰。列式布局具备高可扫视性，招聘人员一屏即可掌握全局状态；编辑图标紧邻标签，从当前列表一步进入该职位的配置，无需先打开职位详情。</p><figure class="lx-fig rc-plain rc-step-fig"><img src="../assets/img/rc/rc-job-setting-2400.jpg?v=2" srcset="../assets/img/rc/rc-job-setting-1200.jpg?v=2 1200w, ../assets/img/rc/rc-job-setting-2400.jpg?v=2 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1200" alt="职位智能招聘配置页：上方为简历获取渠道，下方简历评估分别展示 R 初筛与用人部门评估的智能评估、自动通过、自动淘汰开关及条件设置" loading="lazy" decoding="async"></figure></li>
         <li class="reveal"><span>Proximity</span><h4>后果前置，操作可预期</h4><p>每个开关旁以辅助说明文字明示执行后果，例如不匹配后自动归档、匹配后自动推进至下一环节。开启前即可预判 AI 将执行的动作，后果透明、心中有数，放心把动作交给 AI。</p></li>
-        <li class="reveal"><span>Disclosure</span><h4>条件随开关渐进展开</h4><p>开启自动通过或自动淘汰后，才展开通过条件、淘汰条件与淘汰原因；关闭即收起。配置项随开关状态渐进披露，未启用的能力不增加界面复杂度，配置页始终简<span class="prose-end">洁可读。</span></p></li>
+        <li class="reveal"><span>Disclosure</span><h4>条件随开关渐进展开</h4><p>开启自动通过或自动淘汰后，才展开通过条件、淘汰条件与淘汰原因；关闭即收起。配置项随开关状态渐进披露，未启用的能力不增加界面复杂度，配置页始终简洁可读。</p></li>
       </ol>
     </div>
   </section>
@@ -253,11 +254,11 @@
       <h3 class="lx-h3"><small>Override</small>单次改判：分歧被看见、被记录</h3>
       <p>人机分歧有两个方向：AI 判为匹配，招聘人员却决定终止流程；或 AI 判为不匹配，招聘人员认为可以推进。难点在于：既要让改判没有阻力，又要让招聘人员愿意配合留下原因，使每一次改判都成为可用于校准的有效反馈。下方以“终止流程”弹窗为例。</p>
       <div class="rc-split">
-        <figure class="lx-fig rc-panel rc-modal"><img src="../assets/img/rc/rc-disagree-1120.jpg?v=3" srcset="../assets/img/rc/rc-disagree-560.jpg?v=3 560w, ../assets/img/rc/rc-disagree-1120.jpg?v=3 1120w" sizes="(min-width: 1200px) 460px, (min-width: 761px) 42vw, calc(100vw - 40px)" width="1120" height="1085" alt="终止流程弹窗：确认按钮上方的“人机判断不一致原因”模块标出 AI 当前结果“匹配（84分）”，以复选框列出可多选的原因" loading="lazy" decoding="async"></figure>
+        <figure class="lx-fig rc-panel rc-modal"><img src="../assets/img/rc/rc-disagree-1120.jpg?v=3" srcset="../assets/img/rc/rc-disagree-560.jpg?v=3 560w, ../assets/img/rc/rc-disagree-1120.jpg?v=3 1120w" sizes="(min-width: 1200px) 580px, (min-width: 761px) 52vw, calc(100vw - 40px)" width="1120" height="1085" alt="终止流程弹窗：确认按钮上方的“人机判断不一致原因”模块标出 AI 当前结果“匹配（84分）”，以复选框列出可多选的原因" loading="lazy" decoding="async"></figure>
         <div class="rc-mech">
           <article class="reveal"><h4>视觉突显，嵌入提交路径</h4><p>反馈模块置于表单末尾、确认按钮之上，用户完成终止操作前必然经过，无需额外跳转或二次弹窗，反馈被自然嵌入既有的提交流程。模块的淡橙渐变背景，在以灰白为主的表单中形成醒目的暖色区块，构成视觉焦点，用户的视线自然落在此处。</p></article>
-          <article class="reveal"><h4>预设选项，低成本表达</h4><p>不一致原因以复选框平铺、可多选，点选即可完成，无需额外输入，将反馈成本降<span class="prose-end">至最低。</span></p></article>
-          <article class="reveal"><h4>说明反馈用途，提升参与意愿</h4><p>提示文案明确反馈去向：“根据反馈原因，智能评估模型会持续优化”。用户了解这一步的价值而非额外负担，更愿意给<span class="prose-end">出原因。</span></p></article>
+          <article class="reveal"><h4>预设选项，低成本表达</h4><p>不一致原因以复选框平铺、可多选，点选即可完成，无需额外输入，将反馈成本降至最低。</p></article>
+          <article class="reveal"><h4>说明反馈用途，提升参与意愿</h4><p>提示文案明确反馈去向：“根据反馈原因，智能评估模型会持续优化”。用户了解这一步的价值而非额外负担，更愿意给出原因。</p></article>
         </div>
       </div>
     </div>
@@ -268,7 +269,7 @@
       <figure class="lx-fig rc-plain"><img src="../assets/img/rc/rc-calibration-2400.jpg?v=3" srcset="../assets/img/rc/rc-calibration-1200.jpg?v=3 1200w, ../assets/img/rc/rc-calibration-2400.jpg?v=3 2400w" sizes="(min-width: 1200px) 1080px, calc(100vw - 40px)" width="2400" height="1200" alt="R 初筛智能校准：左侧抽屉按低通过率与高通过率分组列出职位及自动初筛状态，右侧职位详情给出问题结论、可选择调整建议与最近 7 天典型样本，可接受建议并修改人选要求" loading="lazy" decoding="async"></figure>
       <ol class="rc-steps rc-steps--2">
         <li class="reveal"><span>Segment</span><h4>抽屉承载，异常聚焦</h4><p>智能校准以侧边抽屉承载，不打断当前列表的上下文。职位按低通过率、高通过率分组，异常职位一眼可扫视；每个职位以状态标签回显自动初筛状态，并就近提供“去配置”入口，缩短处理路径。</p></li>
-        <li class="reveal"><span>Suggest</span><h4>层级下钻，一步采纳</h4><p>抽屉内可下钻至职位校准详情，先呈现问题结论与调整建议，典型样本附于其后，作为判断依据。建议项以复选框呈现，勾选确认即采纳，无需返回配置页逐项改写，调整成本更低、响<span class="prose-end">应更快。</span></p></li>
+        <li class="reveal"><span>Suggest</span><h4>层级下钻，一步采纳</h4><p>抽屉内可下钻至职位校准详情，先呈现问题结论与调整建议，典型样本附于其后，作为判断依据。建议项以复选框呈现，勾选确认即采纳，无需返回配置页逐项改写，调整成本更低、响应更快。</p></li>
       </ol>
     </div>
   </section>
@@ -280,14 +281,14 @@
       <p>五段链路落地后，关键环节的自动化与准确率均超出目标，并带来可观的人力节省：</p>
     </div>
     <div class="lx-metrics rc-kpis">
-      <div><strong>77.95<small>%</small></strong><span class="rc-kpi-t">投递自动化率</span><span class="rc-kpi-d">目标 60%</span></div>
+      <div><strong>77.95<small>%</small></strong><span class="rc-kpi-t">投递自动化率</span></div>
       <div><strong>309.68<small>人天</small></strong><span class="rc-kpi-t">寻聘年节省人力</span></div>
-      <div><strong>87<small>%</small></strong><span class="rc-kpi-t">AI 简历筛选准确率</span><span class="rc-kpi-d">目标 60%</span></div>
+      <div><strong>87<small>%</small></strong><span class="rc-kpi-t">AI 简历筛选准确率</span></div>
     </div>
   </section>
 
   <section class="lx-closing" aria-label="结语">
-    <p>好的 AI 招聘，不是让 AI 替人做决定，而是让人把判断力用在最值得<span class="prose-end">的地方。</span></p>
+    <p>好的 AI 招聘，不是让 AI 替人做决定，而是让人把判断力用在最值得的地方。</p>
     <cite>Recruiting AI · Human-in-the-loop Design</cite>
   </section>
 

@@ -1112,7 +1112,7 @@ html:has(body.wx) { background: #f7f8f9; }
 }
 @media (max-width: 860px) { .about-main .about-card { width: 100%; max-width: 100%; margin-inline: 0; } }
 /* Chrome's pretty wrapping only nudges the last lines, which prevents one-character orphans without early breaks */
-.about-main :is(.approach-grid p, .impact-item .detail, .journey-node .journey-copy, .about-bio p) { text-wrap: pretty !important; word-break: normal !important; overflow-wrap: normal !important; }
+.about-main :is(.approach-grid p, .impact-item .detail, .journey-node .journey-copy, .about-bio p) { text-wrap: wrap !important; word-break: normal !important; overflow-wrap: normal !important; }
 
 /* Design system v2 — editorial roles. Applied to the four work cases in phase 1;
    Home, Skills, About and the notebook/WorkOS detail themes retain their styles. */
@@ -1251,7 +1251,7 @@ html:has(body.wx) { background: #f7f8f9; }
 }
 .case-page.case-v2 :is(.lx-sec, .case-section) :is(p, .rc-kpi-d) {
   /* Supersede the legacy card-grid wrapping override on the four cases only. */
-  text-wrap: pretty !important;
+  text-wrap: wrap !important;
 }
 .case-page.case-v2 :is(.lx-sec, .case-section) p :is(b, strong) { font-weight: 550; }
 
