@@ -483,3 +483,29 @@ body.nbp .nb .nb-closing > p:first-child { font: 300 var(--v2-body) var(--v2-pro
 .wk .wk-mk { stroke-width: 1.75 !important; }
 .nb .nb-stats li b { font-weight: 400 !important; color: var(--t1) !important; line-height: .95 !important; }
 .nb .nb-stats li b .nb-hl { padding: 0 .3em !important; }
+
+/* EA skill page */
+body.wk .wk-hero .wk-hero-sub { text-align: center; }
+body.wk #background.wk-section { border-top: 0 !important; margin-top: 46px !important; padding-top: 0 !important; }
+/* Swatches: token name and value on one line. */
+.wk .wk-sw li { display: flex !important; align-items: center; gap: 8px; white-space: nowrap; }
+.wk .wk-sw code { color: var(--wk-muted); }
+/* Type table: more air per row, block centred against the Aa specimen. */
+.wk .wk-type { align-items: center; }
+.wk .wk-type-t :is(td, th) { padding-block: 12px !important; }
+@media (max-width: 760px) { .wk .wk-type-t :is(td, th) { padding-block: 9px !important; } }
+body.wk .wk-caption { text-align: center !important; }
+/* Closing and project nav identical to the Showcase skill page. */
+body.wk section.wk-closing { display: grid !important; justify-items: center !important; gap: 24px !important; margin-top: 0 !important; padding: 64px 0 clamp(64px, 6.7vw, 96px) !important; border: 0 !important; color: #111 !important; font-weight: 400 !important; text-align: center; }
+body.wk section.wk-closing > p:first-child { margin: 0; font: 300 var(--v2-body) var(--v2-prose) !important; color: var(--v2-secondary) !important; letter-spacing: -.01em !important; text-align: center !important; }
+body.wk section.wk-closing mark { padding: 0 .14em !important; background: linear-gradient(#a4ff00, #a4ff00) 0 86% / 100% 52% no-repeat !important; border-radius: 2px 6px 3px 5px / 6px 3px !important; color: inherit; }
+body.wk section.wk-closing mark::before, body.wk section.wk-closing mark::after { content: none !important; }
+body.wk section.wk-closing .wk-sign { display: block !important; margin: 0 !important; color: var(--v2-tertiary) !important; font: 400 22px/27.5px TianCha, "Kaiti SC", STKaiti, cursive !important; letter-spacing: .02em !important; }
+body.wk section.wk-closing .wk-sign svg { display: none; }
+body.wk nav.next { padding: 28px 0 clamp(56px, 6.1vw, 88px) !important; border-top: .5px dashed var(--div-rule-c) !important; color: #111 !important; font-weight: 400 !important; }
+body.wk nav.next .eyebrow { font-weight: 500 !important; line-height: 16.5px !important; letter-spacing: .14em !important; }
+body.wk nav.next a:is(.prev, .nxt) { display: inline !important; gap: 0 !important; }
+body.wk :is(section.wk-closing, nav.next, nav.next > div, nav.next a) { font-family: -apple-system, "system-ui", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif !important; }
+body.wk nav.next { padding-bottom: clamp(56px, 6.12vw, 88px) !important; }
+body.wk .case-main .wk-hero .wk-hero-sub, body.wk .wk-hero p.wk-hero-sub { text-align: center !important; justify-self: center; }
+@media (max-width: 560px) { .wk .wk-sw li { white-space: normal; flex-wrap: wrap; row-gap: 0; } }
