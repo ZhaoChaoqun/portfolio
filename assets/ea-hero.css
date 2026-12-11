@@ -1,0 +1,53 @@
+.wk .wk-hero-visual.ea-hero-cards {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 1920 / 904;
+  overflow: visible;
+  background: transparent;
+}
+
+.ea-hero-cards__item {
+  position: absolute;
+  inset-block-start: 6.6372%;
+}
+
+.ea-hero-cards__item--token {
+  inset-inline-start: 3.125%;
+  inline-size: 32.8125%;
+}
+
+.ea-hero-cards__item--list {
+  inset-inline-start: 38.6458%;
+  inline-size: 58.2292%;
+  z-index: 1;
+}
+
+.wk .ea-hero-cards .ea-hero-cards__item > .mm-shell { overflow: visible; }
+
+/* These two floating cards intentionally opt out of the global borderless media rule. */
+.wk .ea-hero-cards .ea-hero-cards__item img {
+  border-radius: clamp(8px, 1.875cqw, 18px) !important;
+  box-shadow:
+    0 clamp(9px, 2.5cqw, 24px) clamp(22px, 6.25cqw, 60px) rgb(20 20 60 / .12),
+    0 clamp(2px, .42cqw, 4px) clamp(5px, 1.25cqw, 12px) rgb(20 20 60 / .06) !important;
+}
+
+@media (max-width: 600px) {
+  .wk .wk-hero-visual.ea-hero-cards { aspect-ratio: 4 / 3; }
+
+  .ea-hero-cards__item {
+    inset-inline-start: 3.8527%;
+    inline-size: 92.2945%;
+  }
+
+  .ea-hero-cards__item--list { inset-block-start: 4.7945%; }
+  .ea-hero-cards__item--token { inset-block-start: 85.9589%; }
+
+  /* The original mobile composite has loose swatches, not a rectangular token card. */
+  .wk .ea-hero-cards .ea-hero-cards__item--token img {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 2px 4px rgb(20 20 60 / .10));
+  }
+}

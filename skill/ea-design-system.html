@@ -17,8 +17,9 @@
 <script defer src="../assets/media-motion.js?v=2"></script>
 <script defer src="../assets/skill.js?v=5"></script>
 <script defer src="../assets/notebook.js?v=20261210-p6"></script>
-<link rel="stylesheet" href="../assets/type-scale.css?v=41">
+<link rel="stylesheet" href="../assets/type-scale.css?v=49">
 <link rel="stylesheet" href="../assets/media-motion.css?v=2">
+<link rel="stylesheet" href="../assets/ea-hero.css?v=1">
 <script defer src="../assets/orphan-guard.js?v=4"></script>
 </head>
 <body class="case-page lx sk-page wk">
@@ -33,11 +34,19 @@
       <p class="wk-hero-sub">把设计规范，写成 Agent 生成页面时<span class="nw">必须遵守的约束</span></p>
       <a class="wk-cta" href="#skill-files">查看 Skill 文件<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
-    <figure class="wk-hero-visual">
-      <picture>
-        <source media="(max-width: 600px)" srcset="../assets/img/skill/skill-ea-hero-mobile-780.webp 780w, ../assets/img/skill/skill-ea-hero-mobile-1168.webp 1168w" sizes="(max-width: 400px) calc(100vw - 42px), calc(90vw - 2px)" width="780" height="585">
-        <img src="../assets/img/skill/skill-ea-hero-960.webp" srcset="../assets/img/skill/skill-ea-hero-960.webp 960w, ../assets/img/skill/skill-ea-hero-1920.webp 1920w" sizes="(max-width: 1066px) 90vw, 960px" width="1920" height="904" alt="按 EA 规范生成的员工绩效列表，附设计 Token 示例" decoding="async" fetchpriority="high">
-      </picture>
+    <figure class="wk-hero-visual ea-hero-cards">
+      <div class="ea-hero-cards__item ea-hero-cards__item--token">
+        <picture>
+          <source media="(max-width: 600px)" srcset="../assets/img/skill/skill-ea-hero-card-token-mobile-780.webp?v=1 720w, ../assets/img/skill/skill-ea-hero-card-token-mobile-1168.webp?v=1 1078w" sizes="calc(92.295vw - max(36.92px, 9.23vw))" width="1078" height="44">
+          <img src="../assets/img/skill/skill-ea-hero-card-token-960.webp?v=1" srcset="../assets/img/skill/skill-ea-hero-card-token-960.webp?v=1 315w, ../assets/img/skill/skill-ea-hero-card-token-1920.webp?v=1 630w" sizes="min(29.53125vw, 315px)" width="630" height="784" alt="EA 设计 Token 示例" decoding="async">
+        </picture>
+      </div>
+      <div class="ea-hero-cards__item ea-hero-cards__item--list">
+        <picture>
+          <source media="(max-width: 600px)" srcset="../assets/img/skill/skill-ea-hero-card-list-mobile-780.webp?v=1 720w, ../assets/img/skill/skill-ea-hero-card-list-mobile-1168.webp?v=1 1078w" sizes="calc(92.295vw - max(36.92px, 9.23vw))" width="1078" height="682">
+          <img src="../assets/img/skill/skill-ea-hero-card-list-960.webp?v=1" srcset="../assets/img/skill/skill-ea-hero-card-list-960.webp?v=1 559w, ../assets/img/skill/skill-ea-hero-card-list-1920.webp?v=1 1118w" sizes="min(52.40625vw, 559px)" width="1118" height="784" alt="按 EA 规范生成的员工绩效列表" decoding="async" fetchpriority="high">
+        </picture>
+      </div>
     </figure>
   </header>
   <div class="sk-flow"><ol class="sk-flow-row"><li class="sk-flow-step"><span class="sk-flow-k">Platform</span><span class="sk-flow-v"><span class="nw">灵创</span><span class="nw">可生成设计与代码的平台</span></span></li><li class="sk-flow-step"><span class="sk-flow-k">Rules</span><span class="sk-flow-v"><span class="nw">5 份规则文件</span><span class="nw">3 份模板</span></span></li><li class="sk-flow-step"><span class="sk-flow-k">Output</span><span class="sk-flow-v"><span class="nw">语义 HTML + Less</span><span class="nw">1440 × 900 页面</span></span></li></ol></div>
@@ -52,7 +61,7 @@
       <h3 class="wk-subhead"><small>Challenges</small>规范​里​记录​的<span class="nw">典型偏差</span></h3>
       <div class="wk-challenges">
         <article><span>01</span><h4>细节​凭​经验补全</h4><p>人员列的姓名被做成<mark class="ec-hl">蓝色链接</mark>，无绩效数据时显示破折号，临近截止的日期被加粗，都与规范要求不符。</p></article>
-        <article><span>02</span><h4>内部​组件​库写错</h4><p>模型缺少 @toft/react 的训练数据，容易写错 <mark class="ec-hl">prop</mark>，导致样式失效或渲染异常。</p></article>
+        <article><span>02</span><h4>内部​组件​库写错</h4><p>模型没学过部门内部 EA 的组件库，常把组件的<mark class="ec-hl">用法写错</mark>，页面样式就会失效或显示异常。</p></article>
         <article><span>03</span><h4>容器选错</h4><p>需要右侧打开的内容被画成<mark class="ec-hl">居中弹窗</mark>，复杂内容被塞进弹窗，或者直接生成没有页面容器的裸表格。</p></article>
       </div>
       <p class="wk-hand wk-hand--note">让规范变成流程 ✓</p>
@@ -63,7 +72,7 @@
   <section class="wk-section" id="design" aria-labelledby="s2">
     <div class="wk-section-head">
       <span class="wk-num" aria-hidden="true">02</span>
-      <h2 id="s2">规范分层<span class="wk-colon">：</span><span class="wk-h2-sub">从流程到业务组件</span></h2>
+      <h2 id="s2">规范分层</h2>
       <p>五份规则文件按职责分层，上层约束下层：流程层规定怎么生成，变量层规定能用哪些值，容器层规定页面骨架，组件层与业务层给出必须照写的 HTML + Less 模板。</p>
     </div>
     <div class="wk-block">
