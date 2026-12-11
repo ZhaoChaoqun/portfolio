@@ -1,0 +1,46 @@
+body:is(.home, .about-page, .skills-page)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  pointer-events: none;
+  background: url("img/ambient-grain.png") repeat center / 240px 180px;
+  opacity: .035;
+  transform: translateZ(0);
+}
+
+/* Keep the Home washes on one surface so neither the hero nor the bridge clips them. */
+.home main {
+  background:
+    radial-gradient(ellipse clamp(280px, 39vw, 620px) clamp(160px, 19vw, 320px) at 91% clamp(85px, 10vw, 160px), #fde8da, transparent),
+    radial-gradient(ellipse clamp(230px, 37vw, 560px) clamp(175px, 26vw, 420px) at 4% clamp(245px, 36vw, 600px), #e1e7fa, transparent),
+    radial-gradient(ellipse clamp(240px, 32vw, 500px) clamp(150px, 17vw, 270px) at 95% clamp(390px, 54vw, 950px), #f8ecdf, transparent)
+    #faf8f9;
+}
+
+.home :is(.hx, .bridge) {
+  background: transparent;
+}
+
+.about-page .about-main > :is(.about-intro, .approach, .about-outro) {
+  --ambient-warm-x: 90%;
+  --ambient-cool-x: 3%;
+  --ambient-fade: clamp(48px, 9vw, 120px);
+  background:
+    radial-gradient(ellipse clamp(230px, 35vw, 540px) 28% at var(--ambient-warm-x) 29%, #f8e9de, transparent),
+    radial-gradient(ellipse clamp(200px, 32vw, 500px) 28% at var(--ambient-cool-x) 71%, #e0e6f4, transparent),
+    linear-gradient(#fff, #ececee var(--ambient-fade), #ececee calc(100% - var(--ambient-fade)), #fff)
+    #fff;
+}
+
+.about-page .about-main > .about-intro {
+  background-image:
+    radial-gradient(ellipse clamp(230px, 35vw, 540px) 43% at 90% 15%, #f8e9de, transparent),
+    radial-gradient(ellipse clamp(200px, 32vw, 500px) 28% at 3% 71%, #e0e6f4, transparent),
+    linear-gradient(#ececee calc(100% - var(--ambient-fade)), #fff);
+}
+
+.about-page .about-main > .approach {
+  --ambient-warm-x: 1%;
+  --ambient-cool-x: 95%;
+}

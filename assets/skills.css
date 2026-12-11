@@ -30,9 +30,9 @@
   --folder-finish: .35;
   --folder-start: 0;
   --portal-start: .35;
-  --portal-end: .85;
-  --collection-fade-start: .85;
-  --collection-fade-end: .91;
+  --portal-end: .82;
+  --collection-fade-start: .79;
+  --collection-fade-end: .89;
   /* rAF equivalents of the native 86% keyframe and its two easings. */
   --portal-round-end: .86;
   --portal-round-scale: .991;
@@ -333,7 +333,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: min(var(--skills-screen), max(500px, 45.6vw));
+  height: min(calc(var(--skills-screen) * .56), clamp(360px, 36vw, 480px));
 }
 .skills-play-surface::before {
   content: "";
@@ -381,14 +381,14 @@
   color: var(--paint);
   transform: rotate(var(--angle, 0deg));
 }
-.skills-shape--cloud { --x: 11%; --size: 24%; --paint: var(--skills-yellow); --angle: 9deg; bottom: 80%; }
-.skills-shape--asterisk { --x: -9%; --size: 30%; --paint: var(--skills-blue); --angle: -8deg; bottom: 64%; }
-.skills-shape--ellipses { --x: 77%; --size: 26%; --paint: var(--skills-lavender); --angle: -19deg; bottom: 72%; }
-.skills-shape--trefoil { --x: 89%; --y: 28%; --size: 8%; --paint: var(--skills-orange); --angle: 18deg; }
-.skills-shape--hill { --x: -17%; --y: 77%; --size: 55%; --paint: var(--skills-green); }
-.skills-shape--thin-flower { --x: 18%; --y: 74%; --size: 16%; --paint: var(--skills-blush); --angle: -14deg; }
-.skills-shape--bloom { --x: 62%; --y: 68%; --size: 52%; --paint: var(--skills-lime); --angle: -12deg; }
-.skills-shape--round-flower { --x: 57%; --y: 80%; --size: 13%; --paint: var(--skills-pink); --angle: 10deg; }
+.skills-shape--cloud { --x: 12%; --size: min(18%, 225px); --paint: var(--skills-yellow); --angle: 9deg; bottom: 78%; }
+.skills-shape--asterisk { --x: -5%; --size: min(21%, 280px); --paint: var(--skills-blue); --angle: -8deg; bottom: 68%; }
+.skills-shape--ellipses { --x: 81%; --size: min(20%, 280px); --paint: var(--skills-lavender); --angle: -19deg; bottom: 72%; }
+.skills-shape--trefoil { --x: 88%; --y: 34%; --size: min(7%, 90px); --paint: var(--skills-orange); --angle: 18deg; }
+.skills-shape--hill { --x: -9%; --y: 76%; --size: min(38%, 570px); --paint: var(--skills-green); }
+.skills-shape--thin-flower { --x: 19%; --y: 74%; --size: min(10%, 135px); --paint: var(--skills-blush); --angle: -14deg; }
+.skills-shape--bloom { --x: 72%; --y: 67%; --size: min(35%, 500px); --paint: var(--skills-lime); --angle: -12deg; }
+.skills-shape--round-flower { --x: 64%; --y: 80%; --size: min(9%, 122px); --paint: var(--skills-pink); --angle: 10deg; }
 @media (prefers-reduced-motion: no-preference) {
   .skills-playground[data-art-ready] .skills-shape use {
     pointer-events: visiblePainted;
@@ -582,14 +582,14 @@
     text-wrap: balance;
   }
   .skills-deck { justify-self: end; text-align: right; }
-  .skills-play-surface { height: min(var(--skills-screen), clamp(330px, 110vw, 520px)); }
+  .skills-play-surface { height: min(calc(var(--skills-screen) * .56), clamp(290px, 87vw, 410px)); }
   .skills-playground #skills-slogan { font-size: min(9.25vw, 64px); }
   :is(.skills-shape--cloud, .skills-shape--trefoil, .skills-shape--thin-flower) { display: none; }
-  .skills-shape--asterisk { --x: -16%; --size: 53%; bottom: 68%; }
-  .skills-shape--ellipses { --x: 63%; --size: 51%; bottom: 73%; }
-  .skills-shape--hill { --x: -35%; --y: 81%; --size: 104%; }
-  .skills-shape--bloom { --x: 55%; --y: 72%; --size: 79%; }
-  .skills-shape--round-flower { --x: 42%; --y: 80%; --size: 27%; }
+  .skills-shape--asterisk { --x: -12%; --size: 44%; bottom: 70%; }
+  .skills-shape--ellipses { --x: 67%; --size: 42%; bottom: 74%; }
+  .skills-shape--hill { --x: -25%; --y: 81%; --size: 86%; }
+  .skills-shape--bloom { --x: 58%; --y: 71%; --size: 68%; }
+  .skills-shape--round-flower { --x: 44%; --y: 79%; --size: 21%; }
   .skills-card-copy { grid-template-columns: minmax(0, 1fr); row-gap: var(--v2-space-3); }
   .skills-collection { padding-bottom: var(--v2-group-near); }
   .skills-pile { min-block-size: clamp(206px, 55vw, 232px); }

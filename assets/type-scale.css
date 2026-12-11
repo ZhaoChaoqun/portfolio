@@ -582,3 +582,10 @@ html:has(body.wk), body.wk { overflow-x: clip; }
 
 /* EA #system: no top divider (owner request). */
 body.wk section#system.wk-section--key { border-top: 0 !important; }
+
+/* Home footer: phone and email replace the intro line; the right-hand contact list is gone. */
+body.home .site-footer { grid-template-columns: minmax(0, 1fr); }
+body.home .site-footer .footer-contact { display: flex; flex-wrap: wrap; column-gap: 2em; max-width: none; }
+body.home .site-footer .footer-contact a { color: inherit; text-decoration: none !important; border-bottom: 0 !important; white-space: nowrap; }
+body.home .site-footer .footer-contact a::after { content: none !important; }
+@media (hover: hover) { body.home .site-footer .footer-contact a:hover { color: #fff !important; text-shadow: -.16px 0 0 #fff, .16px 0 0 #fff; } }
