@@ -618,3 +618,36 @@ body.home .site-footer .footer-contact a::after { content: none !important; }
   mask-composite: intersect;
 }
 .wk .sk-flow { position: relative; z-index: 2; }
+
+/* Two-line chapter titles (span + span): 4px more leading than the single-line token. */
+.case-page.case-v2 h2:has(> span + span) > span { line-height: 40px !important; }
+@media (max-width: 560px) { .case-page.case-v2 h2:has(> span + span) > span { line-height: calc(1.32em + 4px) !important; } }
+
+/* KPI rows: LUMOS #results and Wanxiang #compare follow Recruiting's .rc-kpis exactly. */
+.case-page.case-v2 :is(.lx--chapters #results .lx-metrics, #compare .metrics.fig) {
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  column-gap: var(--info-gutter-increase); align-items: stretch;
+  margin-top: var(--v2-block); padding: 0; border: 0;
+}
+.case-page.case-v2 :is(.lx--chapters #results .lx-metrics, #compare .metrics.fig) > div {
+  display: grid; align-content: start; gap: 10px; min-height: 0;
+  padding: 24px clamp(16px, 2.4vw, 32px); border: 0; border-right: .5px solid var(--hair);
+}
+.case-page.case-v2 :is(.lx--chapters #results .lx-metrics, #compare .metrics.fig) > div:first-child { padding-left: 0; }
+.case-page.case-v2 :is(.lx--chapters #results .lx-metrics, #compare .metrics.fig) > div:last-child { padding-right: 0; border-right: 0; }
+.case-page.case-v2 :is(.lx--chapters #results .lx-metrics, #compare .metrics.fig) strong {
+  margin: 0; padding: 0; color: var(--ink); font-family: var(--en); font-size: clamp(40px, 4.4vw, 56px); font-weight: 300; line-height: 1; white-space: nowrap;
+}
+.case-page.case-v2 :is(.lx--chapters #results .lx-metrics, #compare .metrics.fig) strong small { margin-left: 6px; font-family: var(--zh); font-size: 16px; font-weight: 400; }
+.case-page.case-v2 :is(.lx--chapters #results .lx-metrics, #compare .metrics.fig) > div > span { color: var(--ink); font: 500 15px/1.5 var(--zh); }
+/* A word in place of a number: lighter Han glyphs on the same line box as the numerals. */
+.case-page.case-v2 #compare .metrics.fig strong.t { font-family: var(--zh); font-size: clamp(29px, 3.2vw, 40px); line-height: clamp(40px, 4.4vw, 56px); }
+@media (max-width: 560px) {
+  .case-page.case-v2.lx--chapters #results .lx-metrics { grid-template-columns: 1fr; }
+  .case-page.case-v2.lx--chapters #results .lx-metrics > div { padding: 20px 0; border-right: 0; border-bottom: 0; }
+  .case-page.case-v2.lx--chapters #results .lx-metrics > div + div { border-top: .5px solid var(--hair); }
+  .case-page.case-v2 #compare .metrics.fig { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; row-gap: 0; }
+  .case-page.case-v2 #compare .metrics.fig > div { padding: 20px 16px 20px 0; border-right: .5px solid var(--hair); }
+  .case-page.case-v2 #compare .metrics.fig > div:nth-child(even) { padding: 20px 0 20px 16px; border-right: 0; }
+  .case-page.case-v2 #compare .metrics.fig > div:nth-child(n + 3) { border-top: .5px solid var(--hair); }
+}

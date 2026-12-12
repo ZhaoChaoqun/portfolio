@@ -199,7 +199,7 @@
     if (r.top < vh || u.group?.some(onScreen) || (hashTarget && (hashTarget.contains(u.el) || u.el.contains(hashTarget)))) continue;
     u.opacity = getComputedStyle(u.el).opacity;
     if (u.opacity === '0') continue;
-    if (u.media) u.drift = u.media.filter((m) => getComputedStyle(m).animationName.includes('m-parallax'));
+    if (u.media) u.drift = u.media.filter((m) => [m, m.parentElement].some((x) => x && getComputedStyle(x).animationName.includes('m-parallax')));
     // Drifting video covers stay put: their parallax is motion enough, and fading a frame whose video is
     // about to start decoding costs a long frame. They are still observed, so their copy enters with them.
     u.still = u.kind === 'cover' && u.drift.length === u.media.length && u.media.every((m) => m.tagName === 'VIDEO');

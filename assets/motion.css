@@ -20,9 +20,7 @@
   --m-trigger: .96;      /* entrances start when an element's top crosses 96% of the viewport height */
   --m-trigger-phone: 24; /* ≤ 760px wide: start 24px before the element enters */
   --m-trigger-lead: .25; /* Home video covers (no fade) trigger their story a quarter screen early */
-  --m-parallax: 2.5%;    /* of the media height, capped at --m-parallax-max */
-  --m-parallax-max: 24px;
-  --m-overscan: 1.055;   /* > 1 + 2 × --m-parallax, so moving media never shows an edge */
+  --m-parallax: 12px;    /* frame drift each way */
 }
 
 /* Clip wrapper motion.js puts around case-page images, so the settle scale and parallax stay inside the frame. */
@@ -52,17 +50,13 @@ main .mm-shell img { display: block; }
   .home .hx-in { animation-duration: var(--m-dur-first); animation-timing-function: var(--m-ease); }
   .home .hx-row--2 .hx-in { animation-delay: 0s; }
 
-  /* Gentle parallax on a few large covers: the image drifts inside its clipped frame. The frame owns the
-     view timeline (a clipping frame is itself a scroll container, so view() on the image would never move). */
+  /* Gentle parallax on a few large covers. The whole frame drifts (±12px) rather than the image inside it,
+     so the image is never overscanned or cropped and no edge can show. */
   @supports (animation-timeline: view()) {
-    .case-page :is(.lx-hero-cover, .rc-hero-cover, .cover--img) { overflow: hidden; }
     .home :is(.story, .work-index) .story-media,
-    .case-page :is(.lx-hero-cover, .rc-hero-cover, .cover--img) { view-timeline: --m-frame block; }
-    .home :is(.story, .work-index) .story-media > :is(video, img),
-    .case-page :is(.lx-hero-cover, .rc-hero-cover, .cover--img) img {
-      scale: var(--m-overscan);
+    .case-page :is(.lx-hero-cover, .rc-hero-cover, .cover--img) {
       animation: m-parallax linear both;
-      animation-timeline: --m-frame;
+      animation-timeline: view();
       animation-range: cover;
     }
   }
@@ -70,8 +64,8 @@ main .mm-shell img { display: block; }
 
 @keyframes hx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes m-parallax {
-  from { translate: 0 calc(-1 * min(var(--m-parallax), var(--m-parallax-max))); }
-  to { translate: 0 min(var(--m-parallax), var(--m-parallax-max)); }
+  from { translate: 0 var(--m-parallax); }
+  to { translate: 0 calc(-1 * var(--m-parallax)); }
 }
 
 @media print {
